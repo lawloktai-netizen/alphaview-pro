@@ -659,6 +659,163 @@ details dd { margin: 2px 0 0; color: var(--muted); }
 
 .noscript { color: var(--red-dark); }
 
+#panel-price { scroll-margin-top: 140px; }
+
+.scan {
+  margin: 0 0 12px;
+  padding: 10px 12px 12px;
+}
+
+.scan-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 16px;
+  margin-top: 8px;
+}
+
+.scan-group { min-width: 0; }
+
+.scan-label {
+  margin: 0 0 4px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.scan-base { margin-left: 4px; font-size: 11px; }
+
+.scan-chips, .scan-sorts, .scan-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.scan-chip, .scan-sort, .scan-clear {
+  border: 1px solid var(--line-strong);
+  background: #fff;
+  padding: 4px 8px;
+  border-radius: 2px;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.scan-chip .scan-count {
+  margin-left: 4px;
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.scan-chip.is-on, .scan-sort.is-on,
+.scan-chip[aria-pressed="true"], .scan-sort[aria-pressed="true"] {
+  background: var(--red-soft);
+  border-color: var(--red);
+  color: var(--red-dark);
+}
+
+.scan-chip.is-on.up, .scan-chip.up.is-on { color: var(--red); }
+.scan-chip.is-on.down, .scan-chip.down.is-on { color: var(--down); }
+
+.scan-missing { margin-top: 8px; }
+
+.scan-toolbar {
+  margin-top: 10px;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+
+.scan-filter-note { margin: 0; font-size: 12px; color: var(--muted); }
+
+.scan-clear {
+  border-color: var(--red);
+  color: var(--red-dark);
+}
+
+.scan-list-wrap {
+  margin-top: 8px;
+  border: 1px solid var(--line);
+  max-height: min(22rem, 58vh);
+  overflow: auto;
+  background: #fff;
+}
+
+.scan-head, .scan-row {
+  display: grid;
+  grid-template-columns: minmax(8.6rem, 1.5fr) 5.6rem 5.8rem 5.2rem 6rem 5.6rem 4.4rem;
+  gap: 6px 8px;
+  align-items: baseline;
+  width: 100%;
+}
+
+.scan-head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 6px 10px;
+  background: var(--chip);
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+}
+
+.scan-row {
+  border: 0;
+  border-top: 1px solid #f6eeee;
+  background: #fff;
+  text-align: left;
+  padding: 8px 10px;
+  font-size: 12px;
+}
+
+.scan-row:first-child { border-top: 0; }
+
+.scan-row:hover { background: var(--red-soft); }
+
+.scan-row.is-current {
+  box-shadow: inset 3px 0 0 var(--red);
+  background: var(--red-soft);
+}
+
+.scan-id {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.25;
+}
+
+.scan-id b {
+  font-family: var(--mono);
+  font-weight: 650;
+}
+
+.scan-id i {
+  color: var(--muted);
+  font-style: normal;
+  font-size: 11px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.scan-cell {
+  font-size: 12px;
+  min-width: 0;
+}
+
+.scan-chg {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.scan-mtf { font-weight: 650; color: var(--red-dark); }
+
+.scan-empty {
+  margin: 0;
+  padding: 12px 10px;
+  color: var(--muted);
+}
+
 @media (max-width: 800px) {
   .topbar-row, .price-block { flex-direction: column; align-items: flex-start; }
   .updated, .price-figures { text-align: left; }
@@ -688,4 +845,18 @@ details dd { margin: 2px 0 0; color: var(--muted); }
     align-items: flex-start;
     gap: 8px;
   }
+  #panel-price { scroll-margin-top: 220px; }
+  .scan-stats { grid-template-columns: 1fr; }
+  .scan-head { display: none; }
+  .scan-list-wrap { max-height: min(26rem, 62vh); }
+  .scan-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 10px;
+    align-items: baseline;
+  }
+  .scan-id { flex: 1 1 58%; }
+  .scan-chg { margin-left: auto; font-size: 13px; }
+  .scan-cell:not(.scan-chg) { font-size: 11px; }
+  .scan-chip, .scan-sort, .scan-clear { padding: 6px 10px; }
 }
