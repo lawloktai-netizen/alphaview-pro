@@ -334,6 +334,27 @@ let chartMountId = 0;
 let activeCustom = null;
 const picker = { open: false, active: 0 };
 
+const BIAS_WORD = { up: "上升結構", down: "下跌結構", range: "橫行", transition: "過渡" };
+const MA_ALIGN_WORD = { all_above: "全高於均線", all_below: "全低於均線", mixed: "均線混雜", missing: "均線暫缺" };
+const ATR_WORD = { expansion: "擴張", contraction: "收縮", neutral: "中性", missing: "ATR暫缺" };
+const AVWAP_WORD = { above: "高於AVWAP", below: "低於AVWAP", at: "貼着AVWAP", missing: "AVWAP暫缺" };
+const BIAS_ORDER = { up: 0, transition: 1, range: 2, down: 3, missing: 4 };
+const MA_ORDER = { all_above: 0, mixed: 1, all_below: 2, missing: 3 };
+const ATR_ORDER = { expansion: 0, neutral: 1, contraction: 2, missing: 3 };
+
+const scan = {
+  daily: "",
+  ma: "",
+  atr: "",
+  avwap: "",
+  market: "",
+  mtf: false,
+  sortKey: "watchlist",
+  sortDir: "asc",
+  jumpToPrice: false,
+};
+
+
 document.getElementById("symbol-picker").addEventListener("focusin", (event) => {
   if (!doc || event.target.id !== "symbol-query") return;
   openPicker();
@@ -408,8 +429,29 @@ window.addEventListener("hashchange", () => {
 });
 
 document.getElementById("main").addEventListener("click", (event) => {
+  if (!doc) return;
+  const filterBtn = event.target.closest("[data-scan-filter]");
+  if (filterBtn) {
+    applyScanFilter(filterBtn.dataset.scanFilter, filterBtn.dataset.scanValue);
+    return;
+  }
+  const sortBtn = event.target.closest("[data-scan-sort]");
+  if (sortBtn) {
+    applyScanSort(sortBtn.dataset.scanSort);
+    return;
+  }
+  if (event.target.closest("[data-scan-clear]")) {
+    clearScanFilters();
+    return;
+  }
+  const pick = event.target.closest("[data-scan-symbol]");
+  if (pick) {
+    scan.jumpToPrice = true;
+    location.hash = `#${pick.dataset.scanMarket}/${encodeURIComponent(pick.dataset.scanSymbol)}`;
+    return;
+  }
   const button = event.target.closest("[data-chart-frame]");
-  if (!button || !doc) return;
+  if (!button) return;
   setChartInterval(button.dataset.chartFrame);
 });
 
@@ -528,6 +570,11 @@ function render() {
   document.body.dataset.tv = plan.mode === "unavailable" ? "unavailable" : plan.tv;
   document.body.dataset.chartMode = plan.mode;
   mountChart(symbol);
+  if (scan.jumpToPrice) {
+    scan.jumpToPrice = false;
+    const price = document.getElementById("panel-price");
+    if (price) price.scrollIntoView({ block: "start", behavior: "auto" });
+  }
 }
 
 function fillChrome() {
@@ -828,6 +875,7 @@ function renderMain(symbol) {
     <p class="legend">顏色按港股習慣：紅色代表上升或淨流入，綠色代表下跌或淨流出。方向同時用文字標出。資金流若寫明示範，就不是真實大單。</p>
     ${watchNote}
     ${renderPrice(symbol)}
+    ${renderOverview()}
     ${renderChart(symbol)}
     <section class="grid-3" id="panel-structure" aria-label="市場結構">${renderFrames(symbol)}</section>
     ${symbol.structure ? `<p class="quiet structure-hint">點選日線、4小時或 1小時結構區塊，圖表會切換至同一週期。</p>` : ""}
@@ -1056,32 +1104,549 @@ function renderConnect(symbol) {
   `;
 }
 
-function renderAlerts(symbol) {
-  const alerts = Array.isArray(symbol.alerts) ? symbol.alerts : null;
-  if (!alerts) {
-    return `
-      <article class="card" id="panel-alerts">
-        <div class="card-head">
-          <h2>背離提示</h2>
-          <span class="badge">示範</span>
-        </div>
-        <p class="missing">本代號暫無資金流示範</p>
-        <p class="quiet">沒有為這個代號編寫背離例子，也不會套用其他代號的旗標。</p>
-      </article>
-    `;
+function frameBias(symbol, key) {
+  const frame = symbol && symbol.structure && symbol.structure[key];
+  if (!frame || !frame.bias) return "missing";
+  return frame.bias;
+}
+
+function frameLabel(symbol, key) {
+  const frame = symbol && symbol.structure && symbol.structure[key];
+  if (!frame) return "暫缺";
+  return frame.label || BIAS_WORD[frame.bias] || "未提供";
+}
+
+function maAlignment(symbol) {
+  const block = symbol && symbol.movingAverages;
+  if (!block || !block.ma20 || !block.ma50 || !block.ma250) return "missing";
+  const versus = ["ma20", "ma50", "ma250"].map((key) => block[key].priceVersus);
+  if (versus.some((value) => value !== "above" && value !== "below" && value !== "at")) return "missing";
+  if (versus.every((value) => value === "above")) return "all_above";
+  if (versus.every((value) => value === "below")) return "all_below";
+  return "mixed";
+}
+
+function atrState(symbol) {
+  const state = symbol && symbol.atr && symbol.atr.state;
+  if (state === "expansion" || state === "contraction" || state === "neutral") return state;
+  return "missing";
+}
+
+function avwapState(symbol) {
+  const versus = symbol && symbol.avwap && symbol.avwap.priceVersus;
+  if (versus === "above" || versus === "below" || versus === "at") return versus;
+  return "missing";
+}
+
+function mtfConflict(symbol) {
+  const biases = ["daily", "h4", "h1"].map((key) => frameBias(symbol, key));
+  if (biases.some((bias) => bias === "missing")) return null;
+  return new Set(biases).size > 1;
+}
+
+function avwapAtrUnits(symbol) {
+  const distance = symbol && symbol.avwap ? Number(symbol.avwap.distanceAbs) : NaN;
+  const atr = symbol && symbol.atr ? Number(symbol.atr.value) : NaN;
+  if (!Number.isFinite(distance) || !Number.isFinite(atr) || atr === 0) return null;
+  return distance / atr;
+}
+
+function versusWord(value) {
+  if (value === "above") return "高於";
+  if (value === "below") return "低於";
+  if (value === "at") return "貼着";
+  return "相對";
+}
+
+function readSymbol(symbol) {
+  return {
+    daily: frameBias(symbol, "daily"),
+    h4: frameBias(symbol, "h4"),
+    h1: frameBias(symbol, "h1"),
+    ma: maAlignment(symbol),
+    atr: atrState(symbol),
+    avwap: avwapState(symbol),
+    mtf: mtfConflict(symbol),
+    changePct: symbol && symbol.quote ? Number(symbol.quote.changePct) : NaN,
+    avwapPct: symbol && symbol.avwap ? Number(symbol.avwap.distancePct) : NaN,
+  };
+}
+
+function maDistanceText(symbol) {
+  const block = symbol.movingAverages;
+  return ["ma20", "ma50", "ma250"].map((key) => {
+    const row = block[key];
+    const period = row.period || Number(key.replace("ma", ""));
+    return `${versusWord(row.priceVersus)} ${period} 日均線 ${fmt(Math.abs(Number(row.distancePct) || 0), 2)}%`;
+  }).join("，");
+}
+
+function ruleCommentary(symbol) {
+  if (!symbol || symbol.custom) {
+    return "此為自訂代號，觀察名單檔沒有這個代號的公開行情結構、均線、AVWAP 或 ATR，短評暫缺，不會套用其他代號的數字。此短評只按已載入欄位規則讀出，不是模型，也不是買賣訊號。";
   }
-  const body = alerts.length
-    ? alerts.map((alert) => `
-        <article class="alert ${sevClass(alert.severity)}">
-          <h3>${esc(alert.title || "未命名提示")}</h3>
-          <p>${esc(alert.detail || "")}</p>
-          <p class="quiet">${esc(alert.timeframe || "")} · ${alertType(alert.type)}</p>
+  const parts = [];
+  const name = symbol.name || "未提供名稱";
+  const id = symbol.symbol || "未提供代號";
+  const quote = symbol.quote;
+  if (quote && Number.isFinite(Number(quote.last))) {
+    const session = quote.session ? `時段 ${quote.session}` : "時段未提供";
+    const change = Number.isFinite(Number(quote.changePct)) ? `，較前收 ${fmtSigned(quote.changePct, 2)}%` : "";
+    parts.push(`${name}（${id}）現價 ${fmt(quote.last, 2)}（${session}${change}）。`);
+  } else {
+    parts.push(`${name}（${id}）未提供現價。`);
+  }
+
+  if (symbol.structure && symbol.structure.daily && symbol.structure.h4 && symbol.structure.h1) {
+    const agree = mtfConflict(symbol) === false
+      ? `三個時段同為${frameLabel(symbol, "daily")}`
+      : "日線、4小時與 1小時方向並不一致";
+    parts.push(`日線為${frameLabel(symbol, "daily")}，4小時為${frameLabel(symbol, "h4")}，1小時為${frameLabel(symbol, "h1")}，${agree}。`);
+  } else {
+    parts.push("日線、4小時與 1小時結構暫缺，不會推算多週期方向。");
+  }
+
+  if (symbol.movingAverages && symbol.movingAverages.ma20 && symbol.movingAverages.ma50 && symbol.movingAverages.ma250) {
+    const align = maAlignment(symbol);
+    const headline = align === "all_below"
+      ? "現價同時低於 20、50、250 日均線"
+      : align === "all_above"
+        ? "現價同時高於 20、50、250 日均線"
+        : "均線排列混雜";
+    parts.push(`${headline}：${maDistanceText(symbol)}。`);
+  } else {
+    parts.push("20／50／250 日均線暫缺，不會推算均線排列。");
+  }
+
+  if (symbol.avwap && Number.isFinite(Number(symbol.avwap.distancePct))) {
+    const units = avwapAtrUnits(symbol);
+    const atrBit = units == null ? "" : `（約 ${fmt(Math.abs(units), 2)} 倍 ATR）`;
+    parts.push(`現價${versusWord(symbol.avwap.priceVersus)} AVWAP ${fmt(Math.abs(Number(symbol.avwap.distancePct)), 2)}%${atrBit}。`);
+  } else {
+    parts.push("AVWAP 暫缺，不會推算相對錨定均價的距離。");
+  }
+
+  if (symbol.atr && symbol.atr.state) {
+    parts.push(`ATR 處於${symbol.atr.label || ATR_WORD[symbol.atr.state] || symbol.atr.state}（比率 ${fmt(symbol.atr.ratio, 2)}）。`);
+  } else {
+    parts.push("ATR 暫缺，不會判斷波動擴張或收縮。");
+  }
+
+  if (symbol.flow || symbol.connectFlow) {
+    const both = Boolean(symbol.flow && symbol.connectFlow);
+    const label = both ? "示範資金流及南北向" : "示範資金流";
+    const extra = symbol.connectFlow ? "或南北向" : "";
+    parts.push(`檔內另有${label}（不是按現價重算的真實大單${extra}），不能當成與現時公開價格的背離訊號。`);
+  }
+
+  parts.push("此短評只按已載入的公開行情欄位規則讀出，不是模型，也不是買賣訊號。");
+  return parts.join("");
+}
+
+function structureFlags(symbol) {
+  if (!symbol || symbol.custom) {
+    return [{
+      tone: "info",
+      title: "分析暫缺",
+      detail: "自訂代號沒有觀察名單檔的結構、均線、AVWAP 或 ATR，不會套用其他代號的數字。",
+    }];
+  }
+
+  const missingAll = !symbol.structure && !symbol.movingAverages && !symbol.avwap && !symbol.atr;
+  if (missingAll) {
+    const flags = [{
+      tone: "info",
+      title: "價格行為欄位暫缺",
+      detail: "本代號只有報價，日線／4小時／1小時結構、均線、AVWAP 與 ATR 均暫缺，不會推算排列、錨定距離或波動狀態。",
+    }];
+    if (symbol.flow || symbol.connectFlow) flags.push(demoFlowFlag());
+    return flags;
+  }
+
+  const flags = [];
+  const conflict = mtfConflict(symbol);
+  if (conflict === true) {
+    const labels = ["daily", "h4", "h1"].map((key) => `${FRAME_LABEL[key]}${frameLabel(symbol, key)}`);
+    flags.push({
+      tone: "medium",
+      title: "多週期不一致",
+      detail: `${labels.join("、")}，三個時段方向並不完全相同。`,
+    });
+  } else if (conflict == null) {
+    flags.push({
+      tone: "info",
+      title: "結構暫缺",
+      detail: "本代號沒有完整的日線、4小時或 1小時結構，不會推算多週期是否一致。",
+    });
+  }
+
+  const align = maAlignment(symbol);
+  if (align === "all_below") {
+    flags.push({ tone: "medium", title: "現價低於三條均線", detail: `${maDistanceText(symbol)}。` });
+  } else if (align === "all_above") {
+    flags.push({ tone: "medium", title: "現價高於三條均線", detail: `${maDistanceText(symbol)}。` });
+  } else if (align === "mixed") {
+    flags.push({ tone: "info", title: "均線排列混雜", detail: `${maDistanceText(symbol)}。` });
+  } else {
+    flags.push({ tone: "info", title: "均線暫缺", detail: "未齊 20、50、250 日均線，不會推算均線排列。" });
+  }
+
+  if (symbol.avwap && Number.isFinite(Number(symbol.avwap.distancePct))) {
+    const units = avwapAtrUnits(symbol);
+    const atrBit = units == null ? "；ATR 暫缺，未換算成 ATR 倍數" : `，約 ${fmt(Math.abs(units), 2)} 倍 ATR`;
+    const word = versusWord(symbol.avwap.priceVersus);
+    flags.push({
+      tone: "info",
+      title: `現價${word} AVWAP`,
+      detail: `${word} ${fmt(Math.abs(Number(symbol.avwap.distancePct)), 2)}%${atrBit}。錨於 ${symbol.avwap.anchorDate || "未提供"}（${symbol.avwap.anchorLabel || "未註明錨點"}）。這是相對公開行情錨定均價的位置，不是機構 AVWAP 穿越訊號。`,
+    });
+  } else {
+    flags.push({ tone: "info", title: "AVWAP 暫缺", detail: "沒有錨定 VWAP，不會判斷現價在其上方或下方。" });
+  }
+
+  if (symbol.atr && symbol.atr.state) {
+    const title = symbol.atr.state === "expansion" ? "ATR 擴張" : symbol.atr.state === "contraction" ? "ATR 收縮" : "ATR 中性";
+    flags.push({
+      tone: symbol.atr.state === "expansion" || symbol.atr.state === "contraction" ? "medium" : "info",
+      title,
+      detail: `ATR(${symbol.atr.period || 14}) 為 ${fmt(symbol.atr.value, 2)}，對照${symbol.atr.baselineLabel || "基準"}，比率 ${fmt(symbol.atr.ratio, 2)}，標成${symbol.atr.label || title}。`,
+    });
+  } else {
+    flags.push({ tone: "info", title: "ATR 暫缺", detail: "沒有 ATR，不會判斷波動擴張或收縮。" });
+  }
+
+  const last = symbol.quote ? Number(symbol.quote.last) : NaN;
+  const daily = symbol.structure && symbol.structure.daily;
+  if (Number.isFinite(last) && daily && Number.isFinite(Number(daily.swingHigh)) && Number.isFinite(Number(daily.swingLow))) {
+    const high = Number(daily.swingHigh);
+    const low = Number(daily.swingLow);
+    const nearHigh = high !== 0 && Math.abs(last - high) / Math.abs(high) <= 0.005;
+    const nearLow = low !== 0 && Math.abs(last - low) / Math.abs(low) <= 0.005;
+    let relation = "";
+    if (last > high) relation = `現價 ${fmt(last, 2)} 高於日線擺動高 ${fmt(high, 2)}`;
+    else if (last < low) relation = `現價 ${fmt(last, 2)} 低於日線擺動低 ${fmt(low, 2)}`;
+    else if (nearHigh) relation = `現價 ${fmt(last, 2)} 接近日線擺動高 ${fmt(high, 2)}`;
+    else if (nearLow) relation = `現價 ${fmt(last, 2)} 接近日線擺動低 ${fmt(low, 2)}`;
+    if (relation) {
+      const summary = daily.summary ? `：${daily.summary}` : "。";
+      flags.push({
+        tone: "info",
+        title: "現價與日線擺動點",
+        detail: `${relation}。日線仍標為${daily.label || BIAS_WORD[daily.bias] || "未提供"}${summary}不會另外改寫成突破或跌破。`,
+      });
+    }
+  }
+
+  if (symbol.flow || symbol.connectFlow) flags.push(demoFlowFlag());
+  return flags;
+}
+
+function demoFlowFlag() {
+  return {
+    tone: "info",
+    title: "示範資金流（非真實背離）",
+    detail: "本代號的大單、散戶或南北向數字是檔內示範，並不是按現時公開價格重算的真實背離訊號，亦不會用來判斷吸籌或派發。",
+  };
+}
+
+function watchlistItems() {
+  const order = Array.isArray(doc.meta.watchlist) ? doc.meta.watchlist : [];
+  const items = doc.symbols.filter((item) => !item.custom).map((item, index) => ({
+    item,
+    read: readSymbol(item),
+    watchIndex: order.indexOf(item.symbol) === -1 ? order.length + index : order.indexOf(item.symbol),
+  }));
+  return items;
+}
+
+function watchlistStats(rows) {
+  const stats = {
+    total: rows.length,
+    daily: { up: 0, down: 0, range: 0, transition: 0, missing: 0 },
+    ma: { all_above: 0, mixed: 0, all_below: 0, missing: 0 },
+    atr: { expansion: 0, contraction: 0, neutral: 0, missing: 0 },
+    avwap: { above: 0, below: 0, at: 0, missing: 0 },
+    mtf: 0,
+    mtfBase: 0,
+    missingDaily: [],
+    missingMa: [],
+    missingAtr: [],
+    missingAvwap: [],
+  };
+  for (const row of rows) {
+    stats.daily[row.read.daily] += 1;
+    stats.ma[row.read.ma] += 1;
+    stats.atr[row.read.atr] += 1;
+    stats.avwap[row.read.avwap] += 1;
+    if (row.read.mtf != null) stats.mtfBase += 1;
+    if (row.read.mtf === true) stats.mtf += 1;
+    if (row.read.daily === "missing") stats.missingDaily.push(row.item.symbol);
+    if (row.read.ma === "missing") stats.missingMa.push(row.item.symbol);
+    if (row.read.atr === "missing") stats.missingAtr.push(row.item.symbol);
+    if (row.read.avwap === "missing") stats.missingAvwap.push(row.item.symbol);
+  }
+  return stats;
+}
+
+function scanFiltered(rows) {
+  return rows.filter((row) => {
+    if (scan.market && row.item.market !== scan.market) return false;
+    if (scan.daily && row.read.daily !== scan.daily) return false;
+    if (scan.ma && row.read.ma !== scan.ma) return false;
+    if (scan.atr && row.read.atr !== scan.atr) return false;
+    if (scan.avwap && row.read.avwap !== scan.avwap) return false;
+    if (scan.mtf && row.read.mtf !== true) return false;
+    return true;
+  });
+}
+
+function scanSorted(rows) {
+  const dir = scan.sortDir === "desc" ? -1 : 1;
+  const key = scan.sortKey;
+  const copy = rows.slice();
+  copy.sort((a, b) => {
+    let cmp = 0;
+    if (key === "symbol") cmp = String(a.item.symbol).localeCompare(String(b.item.symbol), "zh-HK");
+    else if (key === "name") cmp = String(a.item.name || "").localeCompare(String(b.item.name || ""), "zh-HK");
+    else if (key === "daily") cmp = (BIAS_ORDER[a.read.daily] ?? 9) - (BIAS_ORDER[b.read.daily] ?? 9);
+    else if (key === "ma") cmp = (MA_ORDER[a.read.ma] ?? 9) - (MA_ORDER[b.read.ma] ?? 9);
+    else if (key === "atr") cmp = (ATR_ORDER[a.read.atr] ?? 9) - (ATR_ORDER[b.read.atr] ?? 9);
+    else if (key === "avwap") {
+      const av = Number.isFinite(a.read.avwapPct) ? a.read.avwapPct : null;
+      const bv = Number.isFinite(b.read.avwapPct) ? b.read.avwapPct : null;
+      if (av == null && bv == null) cmp = 0;
+      else if (av == null) cmp = 1;
+      else if (bv == null) cmp = -1;
+      else cmp = av - bv;
+    } else if (key === "change") {
+      const av = Number.isFinite(a.read.changePct) ? a.read.changePct : null;
+      const bv = Number.isFinite(b.read.changePct) ? b.read.changePct : null;
+      if (av == null && bv == null) cmp = 0;
+      else if (av == null) cmp = 1;
+      else if (bv == null) cmp = -1;
+      else cmp = av - bv;
+    } else {
+      cmp = a.watchIndex - b.watchIndex;
+    }
+    if (cmp === 0) cmp = a.watchIndex - b.watchIndex;
+    return cmp * dir;
+  });
+  return copy;
+}
+
+function hasScanFilters() {
+  return Boolean(scan.daily || scan.ma || scan.atr || scan.avwap || scan.market || scan.mtf);
+}
+
+function applyScanFilter(field, value) {
+  if (field === "mtf") {
+    scan.mtf = !scan.mtf;
+  } else if (field === "daily" || field === "ma" || field === "atr" || field === "avwap" || field === "market") {
+    scan[field] = scan[field] === value ? "" : value;
+  }
+  paintScan();
+}
+
+function applyScanSort(key) {
+  if (!key) return;
+  if (scan.sortKey === key) scan.sortDir = scan.sortDir === "asc" ? "desc" : "asc";
+  else {
+    scan.sortKey = key;
+    scan.sortDir = key === "change" || key === "avwap" ? "asc" : "asc";
+  }
+  paintScan();
+}
+
+function clearScanFilters() {
+  scan.daily = "";
+  scan.ma = "";
+  scan.atr = "";
+  scan.avwap = "";
+  scan.market = "";
+  scan.mtf = false;
+  paintScan();
+}
+
+function paintScan() {
+  const host = document.getElementById("panel-scan");
+  if (!host) return;
+  const wrap = document.createElement("div");
+  wrap.innerHTML = renderOverview();
+  const next = wrap.firstElementChild;
+  if (next) host.replaceWith(next);
+}
+
+function pressedAttr(on) {
+  return on ? "true" : "false";
+}
+
+function scanChip(field, value, label, count, extraClass) {
+  const on = field === "mtf" ? scan.mtf : scan[field] === value;
+  const countBit = count == null ? "" : `<span class="scan-count">${count}</span>`;
+  const klass = `scan-chip${extraClass ? ` ${extraClass}` : ""}${on ? " is-on" : ""}`;
+  return `<button type="button" class="${klass}" data-scan-filter="${field}" data-scan-value="${esc(value)}" aria-pressed="${pressedAttr(on)}">${esc(label)}${countBit}</button>`;
+}
+
+function missingNote(label, ids) {
+  if (!ids.length) return "";
+  return `${label} ${ids.length} 隻（${ids.join("、")}）`;
+}
+
+function renderOverview() {
+  const rows = watchlistItems();
+  const stats = watchlistStats(rows);
+  const visible = scanSorted(scanFiltered(rows));
+  const dailyHave = stats.total - stats.daily.missing;
+  const maHave = stats.total - stats.ma.missing;
+  const atrHave = stats.total - stats.atr.missing;
+  const avwapHave = stats.total - stats.avwap.missing;
+  const dirMark = scan.sortDir === "desc" ? "↓" : "↑";
+  const sortHead = (key, label) => {
+    const on = scan.sortKey === key;
+    return `<button type="button" class="scan-sort${on ? " is-on" : ""}" data-scan-sort="${key}" aria-pressed="${pressedAttr(on)}">${esc(label)}${on ? dirMark : ""}</button>`;
+  };
+  const missingBits = [
+    missingNote("結構暫缺", stats.missingDaily),
+    missingNote("均線暫缺", stats.missingMa),
+    missingNote("ATR 暫缺", stats.missingAtr),
+    missingNote("AVWAP 暫缺", stats.missingAvwap),
+  ].filter(Boolean);
+  const filterNote = hasScanFilters()
+    ? `${stats.total} 隻之中 ${visible.length} 隻符合現時條件`
+    : `名單共 ${stats.total} 隻`;
+  const clearBtn = hasScanFilters()
+    ? `<button type="button" class="scan-clear" data-scan-clear>清除條件</button>`
+    : "";
+  const body = visible.length
+    ? visible.map((row) => {
+        const current = !activeCustom && row.item.symbol === symbolId && row.item.market === market;
+        const dailyClass = biasClass(row.read.daily === "missing" ? "" : row.read.daily);
+        const maClass = row.read.ma === "all_above" ? "up" : row.read.ma === "all_below" ? "down" : "flat";
+        const avwapClass = row.read.avwap === "above" ? "up" : row.read.avwap === "below" ? "down" : "flat";
+        const chgClass = dirClass(row.read.changePct);
+        const chgText = Number.isFinite(row.read.changePct) ? `${fmtSigned(row.read.changePct, 2)}%` : "暫缺";
+        const mtfText = row.read.mtf === true ? "週期不一致" : row.read.mtf === false ? "週期一致" : "週期暫缺";
+        return `
+          <button type="button" class="scan-row${current ? " is-current" : ""}" role="listitem"
+            data-scan-symbol="${esc(row.item.symbol)}" data-scan-market="${esc(row.item.market)}"
+            aria-current="${current ? "true" : "false"}">
+            <span class="scan-id"><b>${esc(row.item.symbol)}</b><i>${esc(row.item.name || "")}</i></span>
+            <span class="scan-cell ${dailyClass}">${esc(row.read.daily === "missing" ? "日線暫缺" : "日線" + (BIAS_WORD[row.read.daily] || row.read.daily))}</span>
+            <span class="scan-cell ${maClass}">${esc(MA_ALIGN_WORD[row.read.ma])}</span>
+            <span class="scan-cell">${esc(row.read.atr === "missing" ? "ATR暫缺" : "ATR" + (ATR_WORD[row.read.atr] || row.read.atr))}</span>
+            <span class="scan-cell ${avwapClass}">${esc(AVWAP_WORD[row.read.avwap])}</span>
+            <span class="scan-cell${row.read.mtf === true ? " scan-mtf" : ""}">${esc(mtfText)}</span>
+            <span class="scan-cell scan-chg ${chgClass}">${esc(chgText)}</span>
+          </button>
+        `;
+      }).join("")
+    : `<p class="scan-empty">沒有符合現時條件的代號。可清除條件或改選其他篩選。</p>`;
+
+  return `
+    <section class="scan card" id="panel-scan" aria-label="觀察名單總覽">
+      <div class="card-head">
+        <h2>觀察名單總覽</h2>
+        <span class="badge">公開行情</span>
+      </div>
+      <p class="quiet">數字按已載入檔案即時統計，不是固定結果。點選條件可篩選，點選代號會打開該股詳情。缺欄只標暫缺，不補數字。</p>
+      <div class="scan-stats">
+        <div class="scan-group">
+          <p class="scan-label">日線結構<span class="scan-base">（${dailyHave} 隻有結構）</span></p>
+          <div class="scan-chips">
+            ${scanChip("daily", "down", "下跌", stats.daily.down, "down")}
+            ${scanChip("daily", "range", "橫行", stats.daily.range, "")}
+            ${scanChip("daily", "transition", "過渡", stats.daily.transition, "")}
+            ${scanChip("daily", "up", "上升", stats.daily.up, "up")}
+            ${stats.daily.missing ? scanChip("daily", "missing", "暫缺", stats.daily.missing, "") : ""}
+          </div>
+        </div>
+        <div class="scan-group">
+          <p class="scan-label">均線排列<span class="scan-base">（${maHave} 隻齊 20／50／250）</span></p>
+          <div class="scan-chips">
+            ${scanChip("ma", "all_below", "全低於", stats.ma.all_below, "down")}
+            ${scanChip("ma", "mixed", "混雜", stats.ma.mixed, "")}
+            ${scanChip("ma", "all_above", "全高於", stats.ma.all_above, "up")}
+            ${stats.ma.missing ? scanChip("ma", "missing", "暫缺", stats.ma.missing, "") : ""}
+          </div>
+        </div>
+        <div class="scan-group">
+          <p class="scan-label">ATR 狀態<span class="scan-base">（${atrHave} 隻有 ATR）</span></p>
+          <div class="scan-chips">
+            ${scanChip("atr", "expansion", "擴張", stats.atr.expansion, "")}
+            ${scanChip("atr", "neutral", "中性", stats.atr.neutral, "")}
+            ${scanChip("atr", "contraction", "收縮", stats.atr.contraction, "")}
+            ${stats.atr.missing ? scanChip("atr", "missing", "暫缺", stats.atr.missing, "") : ""}
+          </div>
+        </div>
+        <div class="scan-group">
+          <p class="scan-label">AVWAP<span class="scan-base">（${avwapHave} 隻有 AVWAP）</span></p>
+          <div class="scan-chips">
+            ${scanChip("avwap", "above", "高於", stats.avwap.above, "up")}
+            ${scanChip("avwap", "below", "低於", stats.avwap.below, "down")}
+            ${stats.avwap.at ? scanChip("avwap", "at", "貼着", stats.avwap.at, "") : ""}
+            ${stats.avwap.missing ? scanChip("avwap", "missing", "暫缺", stats.avwap.missing, "") : ""}
+          </div>
+        </div>
+        <div class="scan-group">
+          <p class="scan-label">多週期<span class="scan-base">（${stats.mtfBase} 隻可比較日線／4小時／1小時）</span></p>
+          <div class="scan-chips">
+            ${scanChip("mtf", "1", "方向不一致", stats.mtf, "")}
+          </div>
+        </div>
+        <div class="scan-group">
+          <p class="scan-label">市場</p>
+          <div class="scan-chips">
+            ${scanChip("market", "US", "美股", rows.filter((row) => row.item.market === "US").length, "")}
+            ${scanChip("market", "HK", "港股", rows.filter((row) => row.item.market === "HK").length, "")}
+            ${scanChip("market", "CN", "中國", rows.filter((row) => row.item.market === "CN").length, "")}
+          </div>
+        </div>
+      </div>
+      ${missingBits.length ? `<p class="quiet scan-missing">${esc(missingBits.join("；"))}。</p>` : ""}
+      <div class="scan-toolbar">
+        <p class="scan-filter-note">${esc(filterNote)}</p>
+        <div class="scan-sorts" aria-label="排序">
+          <span class="scan-label">排序</span>
+          ${sortHead("watchlist", "名單")}
+          ${sortHead("symbol", "代號")}
+          ${sortHead("daily", "日線")}
+          ${sortHead("ma", "均線")}
+          ${sortHead("atr", "ATR")}
+          ${sortHead("avwap", "AVWAP")}
+          ${sortHead("change", "升跌")}
+        </div>
+        ${clearBtn}
+      </div>
+      <div class="scan-list-wrap">
+        <div class="scan-head" aria-hidden="true">
+          <span>代號</span><span>日線</span><span>均線</span><span>ATR</span><span>AVWAP</span><span>週期</span><span>升跌</span>
+        </div>
+        <div class="scan-list" role="list">${body}</div>
+      </div>
+    </section>
+  `;
+}
+
+function renderAlerts(symbol) {
+  const flags = structureFlags(symbol);
+  const body = flags.length
+    ? flags.map((flag) => `
+        <article class="alert ${sevClass(flag.tone)}">
+          <h3>${esc(flag.title)}</h3>
+          <p>${esc(flag.detail)}</p>
         </article>
       `).join("")
-    : `<p class="missing">此代號未有背離提示。</p>`;
-  const hints = consistencyHints(symbol);
-  const hintHtml = hints.map((hint) => `<p class="hint">${esc(hint)}</p>`).join("");
-  return `<article class="card" id="panel-alerts"><h2>背離提示</h2>${body}${hintHtml}<p class="quiet">背離旗標來自資料檔。示範檔裏的派發與吸籌是預先寫好的例子。</p></article>`;
+    : `<p class="missing">沒有可根據現有欄位標出的結構提示。</p>`;
+  return `
+    <article class="card" id="panel-alerts">
+      <div class="card-head">
+        <h2>結構提示</h2>
+        <span class="badge">規則標示</span>
+      </div>
+      ${body}
+      <p class="quiet">以上為按已載入公開行情欄位規則標出的價格結構提示，不是資金流背離，也不是買賣訊號。資料檔內舊有的示範背離旗標（例如過時價格或錯誤結構）不會在此顯示。</p>
+    </article>
+  `;
 }
 
 function consistencyHints(symbol) {
@@ -1109,23 +1674,15 @@ function consistencyHints(symbol) {
 }
 
 function renderCommentary(symbol) {
-  const note = symbol.commentary;
-  if (!note) return `<article class="card" id="panel-commentary"><h2>短評</h2><p class="missing">未提供短評。</p></article>`;
-  const model = note.origin === "model" && note.modelId
-    ? `<p class="model-id">模型 ${esc(note.modelId)}${note.generatedAt ? " · " + esc(formatHkt(note.generatedAt)) : ""}</p>`
-    : "";
-  const foot = note.origin === "model"
-    ? "這則短評由模型生成，並標明模型 id。若資金流仍是示範，模型文字不能把它變成真實大單。"
-    : "這則短評預填在 JSON，標明為示範或尚未重算。頁面沒有金鑰欄。要刷新短評，只能在本機以環境變數 GEMINI_API_KEY 執行預覽程式。";
+  const text = ruleCommentary(symbol);
   return `
     <article class="card commentary" id="panel-commentary">
       <div class="card-head">
         <h2>短評</h2>
-        <span class="badge">${esc(note.label || (note.origin === "model" ? "模型生成" : "示範預填"))}</span>
+        <span class="badge">規則短評（公開行情欄位）</span>
       </div>
-      ${model}
-      <p class="comment">${esc(note.text || "")}</p>
-      <p class="quiet">${foot}</p>
+      <p class="comment">${esc(text)}</p>
+      <p class="quiet">這則短評由頁面按已載入的公開行情欄位即時寫出，會隨數據檔更新，不是模型生成，也不是買賣訊號。資料檔內未重算的示範短評不會在此顯示。頁面沒有金鑰欄。</p>
     </article>
   `;
 }
@@ -1145,6 +1702,15 @@ function renderSources(symbol) {
       title: "TradingView 官方圖表嵌入",
       detail: "價格圖表使用 TradingView 官方 Advanced Chart（以 s3.tradingview.com/tv.js 載入）。這是公開行情圖表元件，不是資金流數據來源，也不是暗池、機構或富途資金流。",
       appliesTo: ["price"],
+    });
+  }
+  if (!list.some((source) => source.id === "rule-commentary")) {
+    list.push({
+      id: "rule-commentary",
+      kind: "manual",
+      title: "規則短評與結構提示",
+      detail: "觀察名單總覽、短評與結構提示由頁面按已載入 JSON 的公開行情欄位規則計算，不是模型，也不是資金流、暗池或機構流向。示範資金流與南北向只原樣顯示在資金流區塊，並註明不能當成與現價的真實背離。",
+      appliesTo: ["commentary", "alerts"],
     });
   }
   const items = list.length
@@ -1177,6 +1743,8 @@ function renderMethods() {
     ["AVWAP", methods.avwap],
     ["結構", methods.structure],
     ["資金流", methods.flow],
+    ["短評", "短評由頁面按已載入的公開行情欄位規則寫出（日線／4小時／1小時結構、現價相對 20／50／250 日均線、相對 AVWAP 的百分比與 ATR 倍數、ATR 狀態，以及多週期是否一致）。缺欄只標暫缺，不補數字。這不是模型生成，也不是買賣訊號。"],
+    ["結構提示", "結構提示同樣只讀上述公開行情欄位，例如多週期不一致、均線全高於或全低於、現價相對 AVWAP、ATR 擴張或收縮，以及現價與日線擺動點的相對位置。不會用示範資金流去標吸籌或派發，也不會把公開 K 線寫成資金流。"],
   ];
   return `
     <details id="panel-methods">
