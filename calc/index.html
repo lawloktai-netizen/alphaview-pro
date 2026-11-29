@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>期權計算機 | Ricky's Investment</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📊</text></svg>">
-<link rel="stylesheet" href="style.css?v=20261109cboe">
+<link rel="stylesheet" href="style.css?v=20261129delta">
 
 <script>
 (function(){
@@ -105,9 +105,14 @@
       <div class="tabs" id="tplTabs"></div>
       <div class="tplgrid" id="tplGrid"></div>
       <div class="tpldesc" id="tplDesc"></div>
+      <div class="sopbar" id="sopBar" hidden>
+        <label for="sopVariant">SOP／指南規則</label>
+        <select id="sopVariant"></select>
+        <p class="soprule" id="sopRule"></p>
+      </div>
       <div class="fields f3 small">
         <div class="field"><label for="lots">組數 <span class="hint">(模板 × 幾多組)</span></label><input id="lots" type="number" min="1" step="1" value="1" inputmode="numeric"></div>
-        <div class="field"><label for="width">行使價闊度 <span class="hint">% 現價</span></label><input id="width" type="number" step="any" value="5" inputmode="decimal"></div>
+        <div class="field"><label for="width">行使價闊度 <span class="hint">% 現價，冇 SOP Delta 先用</span></label><input id="width" type="number" step="any" value="5" inputmode="decimal"></div>
         <div class="field"><label>&nbsp;</label><button class="btn" id="btnReapply">↺ 重新套用模板</button></div>
       </div>
     </section>
@@ -123,7 +128,7 @@
         <button class="btn ghost" id="btnReprice">⟳ 重新報價 (未鎖定腳)</button>
         <button class="btn ghost danger" id="btnClear">🗑 清空</button>
       </div>
-      <div class="note">💡 改「期權金」會自動 🔒 鎖定並反推 IV；改 IV 會用 Black-Scholes 重算期權金。有市場期權鏈時，未鎖定嘅腳用 Bid/Ask 中間價同 IV。冇鏈就會標明係理論價，唔係市場報價。</div>
+      <div class="note">💡 改「期權金」會自動 🔒 鎖定並反推 IV；改 IV 會用 Black-Scholes 重算期權金。有市場期權鏈時，未鎖定嘅腳用 Bid/Ask 中間價同 IV。冇鏈就會標明係理論價，唔係市場報價。有 SOP Delta 的策略會喺已載入的鏈入面揀最接近目標的合約；鏈上有 Delta 就用鏈上數字，否則用報價同 IV 估算並標明估算。估算唔會取代已有市場報價。</div>
     </section>
   </div>
 
@@ -166,7 +171,7 @@
       <ol>
         <li>輸入股票代號（美股如 <b>AAPL</b>，港股打 <b>700</b> 或 <b>0700.HK</b>），撳「攞報價」→ 自動填現價、股息率、每張股數、歷史波幅。攞唔到就人手輸入。</li>
         <li>揀到期日（日曆／快速掣／Yahoo 到期日），系統自動計距離今日日數。</li>
-        <li>揀策略模板（賣方策略喺「收期權金」分頁），或者自己加腳。每隻腳都可以改：買／沽、Call／Put／正股、行使價、張數、到期日、IV、期權金。</li>
+        <li>揀策略模板（賣方策略喺「收期權金」分頁）。有 SOP／指南 Delta 的策略會按目標或區間揀合約，每隻腳顯示實際 Delta 同目標。可以改規則（例如懶人／進階指數 SOP、保護性認沽三檔）。或者自己加腳。每隻腳都可以改：買／沽、Call／Put／正股、行使價、張數、到期日、IV、期權金。</li>
         <li>右邊即時顯示淨收支、最大盈利／虧損、打和點、獲利機率、回報率（年化）、Greeks、盈虧圖同盈虧表。</li>
       </ol>
     </details>
@@ -179,7 +184,7 @@
         <li><b>所需本金</b>（有限風險）= 最大虧損 + 期權金收入（例：Short Put = 行使價 × 股數，同原版「準備接貨本金」一致）；有無限風險嘅策略用 Reg-T 粗略保證金估算（20% 正股價 − 價外金額，最少 10%）＋ 期權金</li>
         <li><b>回報率</b> = 期權金收入（或最大盈利）÷ 所需本金；<b>年化</b> = 回報率 ÷ DTE × 365；<b>複利年化</b> = (1+回報率)^(365/DTE) − 1</li>
         <li><b>獲利機率 POP</b>：假設到期股價對數常態分佈（用各腳平均 IV），計到期時盈利 &gt; 0 嘅機率</li>
-        <li><b>Greeks</b>：Delta（股數等值）、Gamma、Theta（每日）、Vega（IV 每 1%）、已乘數量同每張股數</li>
+        <li><b>Greeks</b>：Delta（股數等值）、Gamma、Theta（每日）、Vega（IV 每 1%）、已乘數量同每張股數。每隻腳的合約 Delta：期權鏈有提供就標「鏈上」，否則用 Black-Scholes 同該腳 IV／市場價標「估算」。</li>
       </ul>
     </details>
     <details><summary>Short Put 三大原則（原版）</summary>
@@ -206,8 +211,9 @@
 <script src="chart.umd.min.js"></script>
 <script src="hk_options.js"></script>
 <script src="optmath.js"></script>
-<script src="templates.js"></script>
-<script src="chain.js?v=20261109hkex"></script>
-<script src="app.js?v=20261109hkex2"></script>
+<script src="templates.js?v=20261129delta"></script>
+<script src="chain.js?v=20261129delta"></script>
+<script src="sopdelta.js?v=20261129delta"></script>
+<script src="app.js?v=20261129delta"></script>
 </body>
 </html>

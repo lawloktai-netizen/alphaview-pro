@@ -65,6 +65,11 @@ background:var(--field);color:var(--ink);cursor:pointer;white-space:nowrap}
 .tag.debit{background:color-mix(in srgb,var(--blue) 18%,transparent);color:var(--blue)}
 .tpldesc{font-size:13px;margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--bg);display:none}
 .tpldesc.show{display:block}
+.sopbar{margin-top:10px}
+.sopbar label{display:block;font-size:13px;font-weight:700;margin-bottom:5px}
+.sopbar .soprule{font-size:12.5px;color:var(--muted);margin:6px 0 0;line-height:1.45}
+.deltaoff{color:var(--warn);font-weight:700}
+.src.est{color:var(--warn);background:color-mix(in srgb,var(--warn) 16%,transparent)}
 .fields.small{margin-top:10px}
 .leg{border:1.5px solid var(--line);border-left:5px solid var(--muted);border-radius:12px;padding:10px;margin-bottom:10px}
 .leg.buy{border-left-color:var(--blue)}.leg.sell{border-left-color:var(--orange)}

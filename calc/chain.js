@@ -4,6 +4,9 @@
    { "symbol":"NVDA", "source":"CBOE delayed", "asOf":"2026-11-09 15:40:07", "spot":178.8,
      "expiries": { "2026-12-24": { "c":[[strike,bid,ask,iv,last],...], "p":[...] } } }
 
+   A sixth number, when the live quote includes it, is the exchange delta.
+   Baked files omit it. Missing delta is estimated in the calculator and labelled.
+
    HK files use the same shape with source "HKEX delayed" (0700.HK.json, ATS code TCH).
    iv is a decimal (0.62 = 62%). bid/ask/last are per share. 0 means missing.
    US chains keep only the standard root (NVDA, not an adjusted deliverable). */
@@ -53,8 +56,9 @@
     else if (quoteScore(row) >= quoteScore(list[i])) list[i] = row;
   }
 
-  /** bid/ask per share. mid only when both sides exist; one-sided quotes fall through as last. */
-  function rowFromQuote(strike, bid, ask, iv, last) {
+  /** bid/ask per share. mid only when both sides exist; one-sided quotes fall through as last.
+      Optional delta is the exchange greek when the quote actually carries one. */
+  function rowFromQuote(strike, bid, ask, iv, last, delta) {
     strike = num(strike);
     bid = num(bid); ask = num(ask); last = num(last); iv = num(iv);
     if (!(strike > 0)) return null;
@@ -69,7 +73,16 @@
     if (bid > 0 && ask > 0) row.mid = (bid + ask) / 2;
     else if (!(row.last > 0)) row.last = bid > 0 ? bid : ask;
     if (viv) row.iv = viv;
+    if (arguments.length > 5 && delta != null && delta !== '' && Number.isFinite(+delta)) row.delta = +delta;
     return row;
+  }
+  function quoteDelta(o) {
+    if (!o) return undefined;
+    if (o.delta != null && o.delta !== '') return o.delta;
+    if (o.Delta != null && o.Delta !== '') return o.Delta;
+    const g = o.greeks || o.greeks_values;
+    if (g && g.delta != null && g.delta !== '') return g.delta;
+    return undefined;
   }
 
   function finish(symbol, asOf, spot, chains) {
@@ -123,7 +136,7 @@
           const q = row[key] || {};
           let iv = commaNum(q.iv);
           if (iv > 0) iv = iv / 100;
-          const parsed = rowFromQuote(strike, commaNum(q.bd), commaNum(q.as), iv, commaNum(q.ls));
+          const parsed = rowFromQuote(strike, commaNum(q.bd), commaNum(q.as), iv, commaNum(q.ls), quoteDelta(q));
           if (!parsed) continue;
           upsert(type === 'call' ? bucket.calls : bucket.puts, parsed);
         }
@@ -147,7 +160,7 @@
     for (const o of options) {
       const p = occParts(o.option || o.symbol);
       if (!p || normRoot(p.root) !== want) continue;
-      const row = rowFromQuote(p.strike, o.bid, o.ask, o.iv, o.last_trade_price);
+      const row = rowFromQuote(p.strike, o.bid, o.ask, o.iv, o.last_trade_price, quoteDelta(o));
       if (!row) continue;
       const bucket = chains[p.expiry] || (chains[p.expiry] = { calls: [], puts: [] });
       upsert(p.type === 'call' ? bucket.calls : bucket.puts, row);
@@ -162,7 +175,7 @@
     const chains = {};
     for (const exp of Object.keys(j.expiries)) {
       const sides = j.expiries[exp] || {};
-      const conv = arr => (Array.isArray(arr) ? arr : []).map(x => rowFromQuote(x[0], x[1], x[2], x[3], x[4])).filter(Boolean);
+      const conv = arr => (Array.isArray(arr) ? arr : []).map(x => rowFromQuote(x[0], x[1], x[2], x[3], x[4], x.length > 5 ? x[5] : undefined)).filter(Boolean);
       const bucket = { calls: [], puts: [] };
       for (const row of conv(sides.c || sides.calls)) upsert(bucket.calls, row);
       for (const row of conv(sides.p || sides.puts)) upsert(bucket.puts, row);
@@ -179,13 +192,17 @@
 
   function toCompact(parsed) {
     const expiries = {};
-    const pack = rows => rows.map(r => [
-      round4(r.strike),
-      r.bid > 0 ? round4(r.bid) : 0,
-      r.ask > 0 ? round4(r.ask) : 0,
-      r.iv > 0 ? round4(r.iv) : 0,
-      r.last > 0 ? round4(r.last) : 0,
-    ]);
+    const pack = rows => rows.map(r => {
+      const row = [
+        round4(r.strike),
+        r.bid > 0 ? round4(r.bid) : 0,
+        r.ask > 0 ? round4(r.ask) : 0,
+        r.iv > 0 ? round4(r.iv) : 0,
+        r.last > 0 ? round4(r.last) : 0,
+      ];
+      if (r.delta != null && Number.isFinite(+r.delta)) row.push(round4(r.delta));
+      return row;
+    });
     for (const e of parsed.expirations) {
       expiries[e] = { c: pack(parsed.chains[e].calls), p: pack(parsed.chains[e].puts) };
     }

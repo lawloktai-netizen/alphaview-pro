@@ -17,7 +17,7 @@ const PUBLIC_PROXIES = [
 
 const state = {
   symbol: '', quote: null, spot: null, divYield: 0, rate: 4, mult: 100, currency: 'USD', ivDefault: 30,
-  expiry: null, legs: [], lots: 1, width: 5, tpl: null, cat: 'short', evalDays: 0, ivShift: 0, range: 25,
+  expiry: null, legs: [], lots: 1, width: 5, tpl: null, cat: 'short', sopPick: {}, evalDays: 0, ivShift: 0, range: 25,
   expirations: [], proxy: '', multManual: false,
 };
 let chainCache = {};
@@ -468,8 +468,11 @@ function applyLiveUpdate() {
     state.expiry = snapExpiry(state.expiry);
     updateLegExpiries();
   }
-  state.legs.forEach(l => {
+  const upgrade = state.legs.some(l => l.sopSpec && !l.sopLock && l.sopDeltaSrc !== 'chain' && chainHasDelta(l));
+  if (upgrade || state.legs.some(l => l.sopNeedsChain && !l.sopLock)) alignOpenStrikes();
+  else state.legs.forEach(l => {
     if (l.type === 'stock' || l.locked) return;
+    if (l.sopSpec && !l.sopLock && !l.sopNeedsChain) return;
     if (chainCache[l.expiry] && !chainRow(l)) l.strike = snapStrike(l.strike, l.expiry);
   });
   priceAll();
@@ -552,9 +555,86 @@ function ctx() {
 }
 function newLeg(o) {
   return Object.assign({ id: legSeq++, side: 1, type: 'call', strike: null, qty: 1, premium: 0, iv: state.ivDefault / 100,
-    expiry: state.expiry, tag: 'near', farDays: 0, locked: false, src: 'bs' }, o);
+    expiry: state.expiry, tag: 'near', farDays: 0, locked: false, src: 'bs',
+    sopSpec: null, sopLock: false, sopNeedsChain: false, sopDeltaSrc: null }, o);
+}
+function variantOf(id) {
+  const list = window.SopDelta ? SopDelta.variantList(id) : [];
+  if (!list.length) return null;
+  const pick = state.sopPick && state.sopPick[id];
+  if (pick && list.some(v => v.id === pick)) return pick;
+  const preferred = { protective_put: 'atm' }[id];
+  if (preferred && list.some(v => v.id === preferred)) return preferred;
+  return list[0].id;
+}
+function activeRule(id) {
+  if (!window.SopDelta || !id) return null;
+  return SopDelta.resolve(id, variantOf(id), state.symbol);
+}
+function snapRuleExpiry(rule) {
+  if (!rule || !rule.nearDte || !state.expirations.length || !window.SopDelta) return;
+  const hit = SopDelta.chooseExpiry(state.expirations.map(iso => ({ iso, dte: M.daysBetween(todayISO(), iso) })), rule.nearDte);
+  if (hit) state.expiry = hit.iso;
+}
+function sopChain(exp) {
+  const c = chainCache[exp];
+  return c ? { calls: c.calls || [], puts: c.puts || [] } : null;
+}
+function copySopSpec(spec) {
+  if (!spec || spec.mode === 'none') return null;
+  return {
+    mode: spec.mode, label: spec.label || '', range: spec.range || null, target: spec.target,
+    guidance: spec.guidance || '', guidanceBelow: spec.guidanceBelow, dte: spec.dte || null,
+  };
+}
+function applySopPlan(legs, tpl, opts) {
+  const rule = activeRule(state.tpl);
+  if (!rule || !window.SopDelta || !tpl) {
+    legs.forEach(l => { if (!l.sopLock) { l.sopSpec = null; l.sopNeedsChain = false; l.sopDeltaSrc = null; } });
+    return null;
+  }
+  const planned = SopDelta.plan({
+    templateLegs: tpl.legs, rule, expirations: state.expirations, today: todayISO(), nearExpiry: state.expiry,
+    spot: state.spot, r: state.rate / 100, q: state.divYield / 100, iv: state.ivDefault / 100,
+    chain: sopChain, bs: M.bs, impliedVol: M.impliedVol, daysBetween: M.daysBetween,
+    farExpiry: (near, days) => farExpiry(near, days),
+    lockNear: !!(opts && opts.lockNear),
+  });
+  planned.legs.forEach((p, i) => {
+    const l = legs[i];
+    if (!l || l.sopLock) return;
+    l.sopSpec = copySopSpec(p.spec);
+    if (p.type === 'stock') return;
+    const shaped = tpl.legs[i] || {};
+    if (shaped.far) { l.tag = 'far'; l.farDays = shaped.far; }
+    if (p.expiry) l.expiry = p.expiry;
+    if (p.strike != null && !p.fallback) {
+      l.strike = p.strike;
+      l.sopNeedsChain = false;
+      l.sopDeltaSrc = p.measured ? p.measured.src : 'est';
+    } else {
+      l.sopNeedsChain = true;
+      l.sopDeltaSrc = null;
+    }
+  });
+  return planned;
+}
+function alignOpenStrikes() {
+  const tpl = TEMPLATES.find(t => t.id === state.tpl);
+  if (tpl && templateMatchesLegs()) applySopPlan(state.legs, tpl, { lockNear: true });
+  state.legs.forEach(l => {
+    if (l.type === 'stock' || l.locked) return;
+    if (l.sopSpec && !l.sopLock && !l.sopNeedsChain) return;
+    if (chainCache[l.expiry] && !chainRow(l)) l.strike = snapStrike(l.strike, l.expiry);
+  });
 }
 function legT(l) { return Math.max(0, M.daysBetween(todayISO(), l.expiry)) / 365; }
+function chainHasDelta(l) {
+  const c = l && chainCache[l.expiry];
+  if (!c || l.type === 'stock') return false;
+  const rows = l.type === 'call' ? c.calls : c.puts;
+  return (rows || []).some(r => r.delta != null && Number.isFinite(+r.delta));
+}
 function chainRow(l) {
   const c = chainCache[l.expiry]; if (!c || l.strike == null) return null;
   return (l.type === 'call' ? c.calls : c.puts).find(r => Math.abs(r.strike - l.strike) < 1e-6) || null;
@@ -589,14 +669,16 @@ function applyTemplate(id, silent) {
   const tpl = TEMPLATES.find(t => t.id === id); if (!tpl) return;
   if (!(state.spot > 0)) { toast('請先攞報價或者輸入現價'); return; }
   state.tpl = id;
+  const rule = activeRule(id);
+  snapRuleExpiry(rule);
   const w = (state.width || 5) / 100, lots = Math.max(1, state.lots | 0);
   const legs = tpl.legs.map(d => {
     if (d.t === 'stock') return newLeg({ side: d.s, type: 'stock', qty: state.mult * lots, premium: state.spot, strike: null });
     const exp = d.far ? farExpiry(state.expiry, d.far) : state.expiry;
     return newLeg({ side: d.s, type: d.t, qty: (d.n || 1) * lots, expiry: exp, tag: d.far ? 'far' : 'near', farDays: d.far || 0,
-      _k: d.k, strike: snapStrike(state.spot * (1 + d.k * w), exp) });
+      _k: d.k, strike: snapStrike(state.spot * (1 + (d.k || 0) * w), exp) });
   });
-  // 確保唔同 k 嘅腳唔會撞同一行使價
+  // 冇 SOP Delta 的策略先用闊度 %，並確保唔同 k 嘅腳唔會撞同一行使價
   const opt = legs.filter(l => l.type !== 'stock').sort((a, b) => a._k - b._k);
   for (let i = 1; i < opt.length; i++) {
     const a = opt[i - 1], b = opt[i];
@@ -605,11 +687,14 @@ function applyTemplate(id, silent) {
     }
   }
   legs.forEach(l => delete l._k);
+  applySopPlan(legs, tpl);
   state.legs = legs;
+  if ($('expiry') && state.expiry) $('expiry').value = state.expiry;
+  renderExpChips(); renderExpSelect();
   priceAll(); renderTemplates(); renderLegs(); recalc(true);
   loadChains().then(() => {
-    // 期權鏈載入後，將行使價對齊真實行使價，再用鏈報價
-    state.legs.forEach(l => { if (l.type !== 'stock' && chainCache[l.expiry] && !chainRow(l)) l.strike = snapStrike(l.strike, l.expiry); });
+    if (state.tpl !== id) return;
+    alignOpenStrikes();
     priceAll(); updateLegFields(true); recalc(true);
   });
   if (!silent) toast(`已套用：${tpl.name} ${tpl.en}`);
@@ -780,7 +865,9 @@ async function setExpiry(iso) {
   if (state.expirations.length && !state.expirations.includes(iso)) iso = snapExpiry(iso);
   state.expiry = iso; updateLegExpiries();
   renderDte(); renderExpChips(); renderExpSelect(); $('expiry').value = iso;
-  await loadChains(); priceAll(); renderLegs(); recalc(true);
+  await loadChains();
+  alignOpenStrikes();
+  priceAll(); renderLegs(); recalc(true);
 }
 
 // ================= 介面：模板 =================
@@ -797,9 +884,39 @@ function renderTemplates() {
   $('tplTabs').innerHTML = TEMPLATE_CATS.map(c => `<button class="tab${c.id === state.cat ? ' on' : ''}" data-cat="${c.id}">${c.name}</button>`).join('');
   $('tplGrid').innerHTML = TEMPLATES.filter(t => t.cats.includes(state.cat)).map(t =>
     `<button class="tpl${matched && t.id === state.tpl ? ' on' : ''}" data-tpl="${t.id}"><b>${t.name}</b><span>${t.en}</span><br><span class="tag ${t.type}">${t.type === 'credit' ? '收錢 Credit' : '付錢 Debit'}</span></button>`).join('');
-  const t = matched ? TEMPLATES.find(x => x.id === state.tpl) : null;
+  const picked = TEMPLATES.find(x => x.id === state.tpl);
+  const t = matched ? picked : null;
   $('tplDesc').className = 'tpldesc' + (t ? ' show' : '');
   $('tplDesc').innerHTML = t ? `<b>${t.name} ${t.en}</b>：${t.desc}` : '';
+  renderSopBar(picked, matched);
+}
+function renderSopBar(t, matched) {
+  const bar = $('sopBar'); if (!bar) return;
+  const id = t && t.id;
+  const list = id && window.SopDelta ? SopDelta.variantList(id) : [];
+  const rule = id ? activeRule(id) : null;
+  const sel = $('sopVariant');
+  if (!id || (!rule && !list.length)) {
+    bar.hidden = !state.tpl;
+    if (sel) { sel.innerHTML = ''; sel.hidden = true; }
+    const lab = bar.querySelector('label');
+    if (lab) lab.hidden = true;
+    $('sopRule').textContent = state.tpl ? '呢個策略嘅筆記未列 Delta 目標，行使價用闊度 %。每隻腳仍會顯示實際 Delta。' : '';
+    return;
+  }
+  bar.hidden = false;
+    if (sel) {
+    sel.hidden = list.length < 2;
+    const lab = bar.querySelector('label');
+    if (lab) lab.hidden = list.length < 2;
+    sel.innerHTML = list.map(v => `<option value="${v.id}">${esc(v.name)}</option>`).join('');
+    if (list.length) sel.value = variantOf(id);
+  }
+  const bits = [];
+  if (!matched) bits.push('腳已人手改過類型。撳「重新套用」先會按呢條規則再揀。');
+  else if (state.legs.some(l => l.sopLock)) bits.push('有腳已改行使價，未再自動對齊。撳「重新套用」會再揀。');
+  if (rule) bits.push(rule.summary + (rule.source ? ' 來源：' + rule.source + '。' : ''));
+  $('sopRule').textContent = bits.join(' ');
 }
 
 // ================= 介面：期權腳 =================
@@ -854,21 +971,53 @@ function updateLegFields(force) {
       info.push(`理論價 <b>${fmt(g.price, 3)}</b>`);
       if (l.bid != null || l.ask != null) info.push(`Bid/Ask <b>${fmt(l.bid)} / ${fmt(l.ask)}</b>`);
       info.push(`${Math.abs(mny) < 0.005 ? '平價 ATM' : mny > 0 ? '價內 ITM' : '價外 OTM'} <b>${pct(Math.abs(mny), 1)}</b>`);
-      info.push(`Δ <b>${(g.delta * l.side).toFixed(3)}</b>`);
+      info.push(deltaInfo(l, c));
       info.push(`Θ/日 <b class="${cls(g.theta * l.side)}">${money(g.theta * l.side * l.qty * mult)}</b>`);
       info.push(`${M.daysBetween(c.today, l.expiry)} 日`);
-    }
+    } else info.push('Δ <b>1.000</b> · 正股');
     info.push(`${cash >= 0 ? '收' : '付'} <b class="${cls(cash)}">${money(Math.abs(cash))}</b>`);
     root.querySelector('.info').innerHTML = info.join('');
     root.querySelector('[data-act="lock"]').textContent = l.locked ? '🔒' : '🔓';
     root.querySelector('[data-act="lock"]').classList.toggle('locked', l.locked);
   }
 }
+function deltaInfo(l, c) {
+  const row = chainRow(l);
+  const measured = window.SopDelta ? SopDelta.measureRow({
+    row: row, type: l.type, strike: l.strike, spot: c.spot, T: legT(l), r: c.r, q: c.q, iv: l.iv,
+    bs: M.bs, impliedVol: M.impliedVol,
+  }) : null;
+  if (!measured || !Number.isFinite(measured.delta)) return 'Δ —';
+  const mag = Math.abs(measured.delta);
+  const src = measured.src === 'chain'
+    ? '<span class="src mkt">鏈上</span>'
+    : '<span class="src est">估算</span>';
+  const spec = l.sopSpec;
+  let target = '筆記未列目標';
+  if (spec && spec.label) target = 'SOP ' + spec.label;
+  let flag = '';
+  if (spec && spec.range && window.SopDelta && SopDelta.outsideRange(mag, spec)) flag = ' <span class="deltaoff">偏離區間</span>';
+  else if (spec && spec.mode === 'delta' && !spec.range && spec.target != null && Math.abs(mag - spec.target) > 0.03) {
+    flag = ` <span class="deltaoff">差 ${Math.abs(mag - spec.target).toFixed(3)}</span>`;
+  }
+  let extra = '';
+  if (spec && spec.guidance && spec.guidanceBelow != null && mag < spec.guidanceBelow) extra = ` · <span class="deltaoff">${spec.guidance}</span>`;
+  if (spec && spec.dte && l.expiry) {
+    const dte = M.daysBetween(c.today, l.expiry);
+    const win = spec.dte;
+    const outside = win.max != null ? (dte < win.min || dte > win.max) : (win.min != null && dte < win.min);
+    if (outside) extra += ` · <span class="deltaoff">到期 ${dte} 日，SOP ${win.label}</span>`;
+  }
+  return `合約Δ <b>${mag.toFixed(3)}</b> ${src} · ${target}${flag}${extra}`;
+}
 function onLegInput(e) {
   const root = e.target.closest('.leg'); if (!root) return;
   const l = state.legs.find(x => x.id === +root.dataset.id); if (!l) return;
   const f = e.target.dataset.f; const v = e.target.value; const c = ctx();
-  if (f === 'strike') { l.strike = parseFloat(v); priceLeg(l); }
+  if (f === 'strike') {
+    l.strike = parseFloat(v); l.sopLock = true; priceLeg(l);
+    renderSopBar(TEMPLATES.find(x => x.id === state.tpl), templateMatchesLegs());
+  }
   else if (f === 'qty') { l.qty = Math.max(0, parseFloat(v) || 0); }
   else if (f === 'expiry') { if (!v) return; l.expiry = v; l.tag = 'custom'; loadChains().then(() => { priceLeg(l); updateLegFields(); recalc(); }); priceLeg(l); }
   else if (f === 'iv') { const x = parseFloat(v); if (!(x > 0)) return; l.iv = x / 100; if (l.type !== 'stock') { l.premium = r4(M.bs(l.type, c.spot, l.strike, legT(l), c.r, c.q, l.iv).price); l.src = 'bs'; l.locked = false; } }
@@ -876,7 +1025,7 @@ function onLegInput(e) {
     const x = parseFloat(v); if (!(x >= 0)) return; l.premium = x; l.locked = true; l.src = 'manual';
     if (l.type !== 'stock') { const iv = M.impliedVol(l.type, x, c.spot, l.strike, legT(l), c.r, c.q); if (iv) l.iv = iv; }
   } else if (f === 'type') {
-    l.type = v; l.locked = false;
+    l.type = v; l.locked = false; l.sopSpec = null; l.sopLock = true;
     if (v === 'stock') { l.qty = state.mult * Math.max(1, state.lots); l.strike = null; }
     else { if (!(l.strike > 0)) l.strike = snapStrike(c.spot, l.expiry || state.expiry); if (!l.expiry) l.expiry = state.expiry; if (l.qty >= state.mult && state.mult > 1) l.qty = Math.max(1, Math.round(l.qty / state.mult)); }
     priceLeg(l); renderLegs(); recalc(); return;
@@ -1129,6 +1278,13 @@ function bind() {
   $('expChips').onclick = e => { const b = e.target.closest('[data-exp]'); if (b) setExpiry(b.dataset.exp); };
   $('tplTabs').onclick = e => { const b = e.target.closest('[data-cat]'); if (b) { state.cat = b.dataset.cat; renderTemplates(); } };
   $('tplGrid').onclick = e => { const b = e.target.closest('[data-tpl]'); if (b) applyTemplate(b.dataset.tpl); };
+  const sopSel = $('sopVariant');
+  if (sopSel) sopSel.onchange = () => {
+    if (!state.tpl) return;
+    state.sopPick = state.sopPick || {};
+    state.sopPick[state.tpl] = sopSel.value;
+    applyTemplate(state.tpl);
+  };
   $('btnReapply').onclick = () => state.tpl ? applyTemplate(state.tpl) : toast('未揀模板');
   $('legs').addEventListener('input', onLegInput);
   $('legs').addEventListener('change', e => { if (e.target.tagName === 'SELECT') onLegInput(e); });

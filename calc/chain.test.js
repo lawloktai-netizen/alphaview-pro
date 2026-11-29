@@ -40,6 +40,26 @@ const again = OC.chainsFromCompact(OC.toCompact(parsed));
 assert.ok(Math.abs(again.chains['2026-12-24'].puts[0].mid - 4.1) < 1e-9);
 assert.strictEqual(again.via, 'baked');
 assert.strictEqual(again.source, 'CBOE delayed');
+assert.strictEqual(put.delta, undefined, 'missing greek stays unset');
+
+const withGreek = OC.chainsFromCboe({
+  timestamp: '2026-11-09 15:40:07',
+  data: {
+    symbol: 'SPY',
+    current_price: 500,
+    options: [
+      { option: 'SPY261218P00480000', bid: 4.1, ask: 4.3, iv: 0.2, last_trade_price: 4.2, delta: -0.16 },
+      { option: 'SPY261218C00520000', bid: 3, ask: 3.2, iv: 0.2, last_trade_price: 3.1, greeks: { delta: 0.2 } },
+    ],
+  },
+}, 'SPY');
+const gPut = withGreek.chains['2026-12-18'].puts[0];
+const gCall = withGreek.chains['2026-12-18'].calls[0];
+assert.strictEqual(gPut.delta, -0.16);
+assert.strictEqual(gCall.delta, 0.2);
+const gAgain = OC.chainsFromCompact(OC.toCompact(withGreek));
+assert.strictEqual(gAgain.chains['2026-12-18'].puts[0].delta, -0.16);
+assert.strictEqual(gAgain.chains['2026-12-18'].calls[0].delta, 0.2);
 
 assert.strictEqual(OC.expiryFromContractId('112026'), '2026-11-27');
 assert.strictEqual(OC.expiryFromContractId('122026'), '2026-12-30');
@@ -100,16 +120,16 @@ const tencent = OC.chainsFromCompact(JSON.parse(fs.readFileSync(hkPath, 'utf8'))
 assert.strictEqual(tencent.source, 'HKEX delayed');
 assert.ok(tencent.expirations.includes('2026-11-27'), 'Nov 2026 stock-option expiry missing');
 assert.ok(tencent.expirations.includes('2026-12-30'), 'Dec 2026 stock-option expiry missing');
-const nov = tencent.chains['2026-11-27'];
+const dec = tencent.chains['2026-12-30'];
 const tSpot = tencent.spot;
-const twoSided = nov.puts.filter(r => r.bid > 0 && r.ask > 0);
-assert.ok(twoSided.length, 'missing two-sided Nov put');
+const twoSided = dec.puts.filter(r => r.bid > 0 && r.ask > 0);
+assert.ok(twoSided.length, 'missing two-sided Dec put');
 const near = twoSided.reduce((a, b) => (Math.abs(b.strike - tSpot) < Math.abs(a.strike - tSpot) ? b : a));
 const asOfDay = String(tencent.asOf || '2026-11-09').slice(0, 10);
-const dte = Math.max(1, Math.round((Date.parse('2026-11-27T00:00:00Z') - Date.parse(asOfDay + 'T00:00:00Z')) / 86400000));
+const dte = Math.max(1, Math.round((Date.parse('2026-12-30T00:00:00Z') - Date.parse(asOfDay + 'T00:00:00Z')) / 86400000));
 const lowIv = 0.15;
 const bsLow = M.bs('put', tSpot, near.strike, dte / 365, 0.04, 0, lowIv);
-console.log('0700.HK 2026-11-27 put near spot', {
+console.log('0700.HK 2026-12-30 put near spot', {
   spot: tSpot, strike: near.strike, bid: near.bid, ask: near.ask, mid: near.mid, iv: near.iv, asOf: tencent.asOf,
 });
 console.log('old low-IV BS Tencent put', { iv: lowIv, dte, price: Math.round(bsLow.price * 10000) / 10000 });
