@@ -39,7 +39,10 @@ background:var(--field);color:var(--ink);cursor:pointer;white-space:nowrap;trans
 .chip{font:inherit;font-size:13px;font-weight:600;padding:6px 12px;min-height:34px;border-radius:999px;border:1.5px solid var(--fieldline);
 background:var(--field);color:var(--ink);cursor:pointer;white-space:nowrap}
 .chip.on{border-color:var(--brand);color:var(--brand);background:color-mix(in srgb,var(--brand) 12%,transparent)}
+.chip:disabled{opacity:.42;cursor:default}
 .chip small{color:var(--muted);font-weight:400;margin-left:3px}
+#cardExpiry .field{margin-top:0}
+#cardExpiry select{max-width:100%}
 .quotebox{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--bg);border:1px dashed var(--line)}
 .quotebox.loading{opacity:.6}.quotebox.err .qname{color:var(--neg)}
 .qname{font-weight:700;font-size:14px}
@@ -74,6 +77,8 @@ background:var(--field);color:var(--ink);cursor:pointer;white-space:nowrap}
 .leg{border:1.5px solid var(--line);border-left:5px solid var(--muted);border-radius:12px;padding:10px;margin-bottom:10px}
 .leg.buy{border-left-color:var(--blue)}.leg.sell{border-left-color:var(--orange)}
 .leg .row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.leg .row>div{min-width:0}
+@media(max-width:639px){.leg .expfield{grid-column:span 2}}
 @media(min-width:640px){.leg .row{grid-template-columns:.9fr .9fr 1fr .7fr 1.25fr .8fr 1fr auto}}
 .leg label{font-size:11.5px;color:var(--muted);font-weight:600;display:block;margin-bottom:2px}
 .leg input,.leg select{min-height:38px;padding:7px 9px;font-size:14px}

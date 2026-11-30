@@ -464,10 +464,13 @@ function applyLiveUpdate() {
   const parsed = slot && slot.parsed;
   if (!parsed) { renderExpSelect(); return; }
   applyParsed(parsed);
-  if (state.expiry && state.expirations.length && !state.expirations.includes(state.expiry)) {
-    state.expiry = snapExpiry(state.expiry);
+  const live = liveExpirations();
+  if (live.length && (!state.expiry || !live.includes(state.expiry))) {
+    const seed = state.expiry && state.expiry > todayISO() ? state.expiry : M.isoDate(M.addDays(todayISO(), 30));
+    state.expiry = snapExpiry(seed);
     updateLegExpiries();
   }
+  snapUnlistedLegs();
   const upgrade = state.legs.some(l => l.sopSpec && !l.sopLock && l.sopDeltaSrc !== 'chain' && chainHasDelta(l));
   if (upgrade || state.legs.some(l => l.sopNeedsChain && !l.sopLock)) alignOpenStrikes();
   else state.legs.forEach(l => {
@@ -477,7 +480,6 @@ function applyLiveUpdate() {
   });
   priceAll();
   renderExpSelect(); renderExpChips(); renderDte();
-  if ($('expiry') && state.expiry) $('expiry').value = state.expiry;
   updateLegFields(true);
   recalc(true);
 }
@@ -530,22 +532,43 @@ function monthlyExpiry(offset) {
   for (let i = 0; i < offset; i++) { m++; d = f(y, m); }
   return d;
 }
+function liveExpirations() {
+  const t = todayISO();
+  return state.expirations.filter(e => e > t);
+}
 function snapExpiry(iso) {
-  if (!state.expirations.length) { // 冇期權鏈：美股對齊最近嘅星期五；港股避開週末
+  const pool = liveExpirations();
+  if (!pool.length) { // 冇未到期的掛牌日：美股對齊星期五；港股避開週末。畫面唔會俾人揀呢個日子。
     const d = M.parseDate(iso), w = d.getDay();
     if (isHK(state.symbol)) { if (w === 6) d.setDate(d.getDate() - 1); if (w === 0) d.setDate(d.getDate() - 2); }
     else { let k = 5 - w; if (k < -3) k += 7; if (k > 3) k -= 7; d.setDate(d.getDate() + k); }
     if (M.isoDate(d) <= todayISO()) return iso;
     return M.isoDate(d);
   }
-  let best = state.expirations[0], bd = Infinity;
-  for (const e of state.expirations) { const d = Math.abs(M.daysBetween(iso, e)); if (d < bd) { bd = d; best = e; } }
+  let best = pool[0], bd = Infinity;
+  for (const e of pool) { const d = Math.abs(M.daysBetween(iso, e)); if (d < bd) { bd = d; best = e; } }
   return best;
 }
 function farExpiry(near, days) {
-  const target = M.isoDate(M.addDays(near, days));
-  if (state.expirations.length) { const e = state.expirations.find(x => x >= M.isoDate(M.addDays(near, Math.round(days * 0.85)))); if (e) return e; }
-  return target;
+  const live = liveExpirations();
+  if (live.length) {
+    const floor = M.isoDate(M.addDays(near, Math.round(days * 0.85)));
+    const ahead = live.filter(e => e > near);
+    const hit = ahead.find(e => e >= floor);
+    if (hit) return hit;
+    if (ahead.length) return ahead[ahead.length - 1];
+    return snapExpiry(M.isoDate(M.addDays(near, days)));
+  }
+  return M.isoDate(M.addDays(near, days));
+}
+function snapUnlistedLegs() {
+  const live = liveExpirations();
+  if (!live.length) return;
+  state.legs.forEach(l => {
+    if (l.type === 'stock' || !l.expiry || live.includes(l.expiry)) return;
+    const snapped = l.tag === 'far' ? farExpiry(state.expiry, l.farDays || 28) : snapExpiry(l.expiry);
+    l.expiry = live.includes(snapped) ? snapped : snapExpiry(l.expiry);
+  });
 }
 
 // ================= 期權腳 =================
@@ -689,7 +712,6 @@ function applyTemplate(id, silent) {
   legs.forEach(l => delete l._k);
   applySopPlan(legs, tpl);
   state.legs = legs;
-  if ($('expiry') && state.expiry) $('expiry').value = state.expiry;
   renderExpChips(); renderExpSelect();
   priceAll(); renderTemplates(); renderLegs(); recalc(true);
   loadChains().then(() => {
@@ -775,12 +797,14 @@ async function loadQuote(raw, opts = {}) {
     }
     state.expirations = await getExpirations(sym, { refresh: !opts.silent });
     if (gen !== quoteGen) return;
+    const live = liveExpirations();
     if (!state.expiry || state.expiry <= todayISO()) state.expiry = snapExpiry(M.isoDate(M.addDays(todayISO(), 30)));
-    else if (changed || (state.expirations.length && !state.expirations.includes(state.expiry))) state.expiry = snapExpiry(state.expiry);
+    else if (changed || (live.length && !live.includes(state.expiry))) state.expiry = snapExpiry(state.expiry);
+    snapUnlistedLegs();
     renderExpSelect();
     syncInputs();
     if (changed || !state.legs.length) { applyTemplate(state.tpl || 'short_put', true); }
-    else { updateLegExpiries(); await loadChains(); priceAll(); renderLegs(); recalc(true); }
+    else { updateLegExpiries(); snapUnlistedLegs(); await loadChains(); priceAll(); renderLegs(); recalc(true); }
     if (!opts.silent && gen === quoteGen) toast(`${sym} 報價已更新`);
   } finally {
     if (gen !== quoteGen) return;
@@ -794,10 +818,15 @@ async function loadQuote(raw, opts = {}) {
 // ================= 介面：到期日 =================
 function renderExpChips() {
   const t = todayISO();
+  const live = liveExpirations();
   const items = [['7 日', M.addDays(t, 7)], ['14 日', M.addDays(t, 14)], ['30 日', M.addDays(t, 30)], ['45 日', M.addDays(t, 45)],
     ['60 日', M.addDays(t, 60)], ['90 日', M.addDays(t, 90)], ['下個週五', nextFriday(t)],
     ['本月期', monthlyExpiry(0)], ['下月期', monthlyExpiry(1)], ['再下月', monthlyExpiry(2)]];
-  $('expChips').innerHTML = items.map(([n, d]) => { const iso = snapExpiry(M.isoDate(d)); return `<button class="chip${iso === state.expiry ? ' on' : ''}" data-exp="${iso}">${n}<small>${iso.slice(5)}</small></button>`; }).join('');
+  $('expChips').innerHTML = items.map(([n, d]) => {
+    const iso = live.length ? snapExpiry(M.isoDate(d)) : '';
+    if (!iso || !live.includes(iso)) return `<button type="button" class="chip" disabled>${esc(n)}</button>`;
+    return `<button type="button" class="chip${iso === state.expiry ? ' on' : ''}" data-exp="${iso}">${esc(n)}<small>${iso.slice(5)}</small></button>`;
+  }).join('');
 }
 function chainVendor() {
   const src = (chainMeta && chainMeta.source) || '';
@@ -811,7 +840,7 @@ function asOfText(asOf) {
   return /\b(UTC|HKT)\b/.test(asOf) ? asOf : asOf + ' UTC';
 }
 function chainStatusNote() {
-  const n = state.expirations.length;
+  const n = liveExpirations().length;
   if (!n) {
     const text = hkAts(state.symbol)
       ? '⚠️ 攞唔到港交所期權鏈。而家顯示嘅期權金係 Black-Scholes 理論價，唔係市場報價，落盤前請改成券商報價。'
@@ -831,18 +860,20 @@ function chainStatusNote() {
   else if (via === 'session') head = `✅ 快取 ${vendor} 期權鏈`;
   else if (via === 'baked') head = `✅ 內置 ${vendor} 延遲期權鏈`;
   const transport = chainMeta && chainMeta.transport ? '，' + chainMeta.transport : '';
-  let text = `${head}${asOf ? '（截至 ' + asOf + transport + '）' : (transport ? '（' + chainMeta.transport + '）' : '')}：${n} 個到期日，未鎖定嘅腳用 Bid/Ask 中間價同 IV`;
+  let text = `${head}${asOf ? '（截至 ' + asOf + transport + '）' : (transport ? '（' + chainMeta.transport + '）' : '')}：${n} 個未到期日，未鎖定嘅腳用 Bid/Ask 中間價同 IV`;
   if (chainMeta && chainMeta.pending) text += ' · 正在更新';
   else if (chainMeta && chainMeta.failed && via !== 'live') text += ' · 即時更新失敗，用緊呢份鏈';
   return { bad: false, text };
 }
 function renderExpSelect() {
   const sel = $('expSelect');
-  if (!state.expirations.length) {
-    sel.innerHTML = `<option value="">${backend ? '— 冇期權鏈 —' : '— 冇市場期權鏈 —'}</option>`;
+  const live = liveExpirations();
+  if (!live.length) {
+    const empty = state.expirations.length ? '— 冇未到期的掛牌日 —' : (backend ? '— 冇期權鏈 —' : '— 冇市場期權鏈 —');
+    sel.innerHTML = `<option value="">${empty}</option>`;
   } else {
     const t = todayISO();
-    sel.innerHTML = state.expirations.map(e => `<option value="${e}"${e === state.expiry ? ' selected' : ''}>${e}（${M.daysBetween(t, e)} 日）</option>`).join('');
+    sel.innerHTML = live.map(e => `<option value="${e}"${e === state.expiry ? ' selected' : ''}>${e}（${M.daysBetween(t, e)} 日）</option>`).join('');
   }
   const st = chainStatusNote();
   const note = $('chainNote');
@@ -851,20 +882,28 @@ function renderExpSelect() {
 }
 function renderDte() {
   const el = $('dteLine'); const e = state.expiry;
-  if (!e) { el.className = 'dteline bad'; el.innerHTML = '請揀到期日'; return; }
+  const live = liveExpirations();
+  if (!e) { el.className = 'dteline bad'; el.innerHTML = '請揀掛牌到期日'; return; }
   const d = M.daysBetween(todayISO(), e), td = M.tradingDaysBetween(todayISO(), e);
   const wk = '日一二三四五六'[M.parseDate(e).getDay()];
-  el.className = 'dteline' + (d <= 0 ? ' bad' : '');
-  el.innerHTML = d <= 0 ? `⚠️ 到期日要係未來日期（${e}）` : `距離今日 <b>${d}</b> 日（約 ${td} 個交易日）· 星期${wk}`;
+  if (d <= 0) { el.className = 'dteline bad'; el.innerHTML = `⚠️ 到期日要係未來日期（${e}）`; return; }
+  if (live.length && !live.includes(e)) { el.className = 'dteline bad'; el.innerHTML = '請揀掛牌到期日'; return; }
+  el.className = 'dteline';
+  el.innerHTML = live.includes(e)
+    ? `距離今日 <b>${d}</b> 日（約 ${td} 個交易日）· 星期${wk}`
+    : `未有掛牌到期日。理論計算暫用 ${e}（<b>${d}</b> 日，約 ${td} 個交易日，星期${wk}）`;
 }
 function updateLegExpiries() {
   state.legs.forEach(l => { if (l.type === 'stock') return; if (l.tag === 'near') l.expiry = state.expiry; else if (l.tag === 'far') l.expiry = farExpiry(state.expiry, l.farDays || 28); });
 }
 async function setExpiry(iso) {
   if (!iso) return;
-  if (state.expirations.length && !state.expirations.includes(iso)) iso = snapExpiry(iso);
+  const live = liveExpirations();
+  if (!live.length) return;
+  if (!live.includes(iso)) iso = snapExpiry(iso);
+  if (!live.includes(iso)) return;
   state.expiry = iso; updateLegExpiries();
-  renderDte(); renderExpChips(); renderExpSelect(); $('expiry').value = iso;
+  renderDte(); renderExpChips(); renderExpSelect();
   await loadChains();
   alignOpenStrikes();
   priceAll(); renderLegs(); recalc(true);
@@ -928,7 +967,7 @@ function legHTML(l) {
       <div><label>類型</label><select data-f="type"><option value="call"${l.type === 'call' ? ' selected' : ''}>Call 認購</option><option value="put"${l.type === 'put' ? ' selected' : ''}>Put 認沽</option><option value="stock"${l.type === 'stock' ? ' selected' : ''}>正股</option></select></div>
       <div class="optonly"><label>行使價</label><input data-f="strike" type="number" step="any" inputmode="decimal"></div>
       <div><label>${opt ? '張數' : '股數'}</label><input data-f="qty" type="number" step="1" min="0" inputmode="numeric"></div>
-      <div class="optonly"><label>到期日</label><input data-f="expiry" type="date"></div>
+      <div class="optonly expfield"><label>到期日</label><select data-f="expiry"></select></div>
       <div class="optonly"><label>IV %</label><input data-f="iv" type="number" step="any" inputmode="decimal"></div>
       <div><label>${opt ? '期權金/股' : '買入價'}</label><input data-f="premium" type="number" step="any" inputmode="decimal"></div>
       <div class="acts"><button class="btn${l.locked ? ' locked' : ''}" data-act="lock" title="鎖定期權金（唔會自動更新）">${l.locked ? '🔒' : '🔓'}</button><button class="btn" data-act="del" title="刪除">✕</button></div>
@@ -942,12 +981,25 @@ function renderLegs() {
   renderTemplates();
 }
 function setVal(el, v, force) { if (!el || (!force && document.activeElement === el)) return; el.value = v; }
+function syncLegExpiry(sel, selected) {
+  if (!sel) return;
+  const live = liveExpirations();
+  const key = live.join(',');
+  if (document.activeElement !== sel && sel.dataset.live !== key) {
+    sel.innerHTML = live.length
+      ? live.map(e => `<option value="${e}">${e}</option>`).join('')
+      : '<option value="">—</option>';
+    sel.dataset.live = key;
+    sel.disabled = !live.length;
+  }
+  if (document.activeElement !== sel && selected && live.includes(selected)) sel.value = selected;
+}
 function updateLegFields(force) {
   const c = ctx();
   for (const l of state.legs) {
     const root = document.querySelector(`.leg[data-id="${l.id}"]`); if (!root) continue;
     const q = f => root.querySelector(`[data-f="${f}"]`);
-    setVal(q('strike'), l.strike ?? '', force); setVal(q('qty'), l.qty, force); setVal(q('expiry'), l.expiry || '', force);
+    setVal(q('strike'), l.strike ?? '', force); setVal(q('qty'), l.qty, force); syncLegExpiry(q('expiry'), l.expiry);
     setVal(q('iv'), l.iv != null ? Math.round(l.iv * 10000) / 100 : '', force);
     setVal(q('premium'), l.premium != null ? l.premium : '', force);
     const info = [];
@@ -1019,7 +1071,13 @@ function onLegInput(e) {
     renderSopBar(TEMPLATES.find(x => x.id === state.tpl), templateMatchesLegs());
   }
   else if (f === 'qty') { l.qty = Math.max(0, parseFloat(v) || 0); }
-  else if (f === 'expiry') { if (!v) return; l.expiry = v; l.tag = 'custom'; loadChains().then(() => { priceLeg(l); updateLegFields(); recalc(); }); priceLeg(l); }
+  else if (f === 'expiry') {
+    const live = liveExpirations();
+    if (!v || !live.includes(v)) return;
+    l.expiry = v; l.tag = 'custom';
+    loadChains().then(() => { priceLeg(l); updateLegFields(); recalc(); });
+    priceLeg(l);
+  }
   else if (f === 'iv') { const x = parseFloat(v); if (!(x > 0)) return; l.iv = x / 100; if (l.type !== 'stock') { l.premium = r4(M.bs(l.type, c.spot, l.strike, legT(l), c.r, c.q, l.iv).price); l.src = 'bs'; l.locked = false; } }
   else if (f === 'premium') {
     const x = parseFloat(v); if (!(x >= 0)) return; l.premium = x; l.locked = true; l.src = 'manual';
@@ -1244,7 +1302,6 @@ function syncInputs() {
   setVal($('spot'), state.spot ?? ''); setVal($('divYield'), state.divYield ?? 0); setVal($('rate'), state.rate);
   setVal($('mult'), state.mult); setVal($('ivDefault'), state.ivDefault); $('currency').value = state.currency;
   setVal($('lots'), state.lots); setVal($('width'), state.width); setVal($('proxy'), state.proxy || '');
-  if (state.expiry) $('expiry').value = state.expiry;
   $('hvHint').textContent = state.quote && state.quote.hv30 ? `HV30 ${pct(state.quote.hv30, 1)}` : '';
   $('evalDays').value = state.evalDays; $('ivShift').value = state.ivShift; $('range').value = state.range;
   renderDte(); renderExpChips();
@@ -1273,7 +1330,6 @@ function bind() {
   $('width').addEventListener('change', () => state.tpl && applyTemplate(state.tpl, true));
   $('currency').onchange = () => { state.currency = $('currency').value; updateLegFields(); recalc(); };
   $('proxy').addEventListener('change', () => { state.proxy = $('proxy').value.trim(); save(); toast('已儲存 Proxy 設定'); });
-  $('expiry').addEventListener('change', () => setExpiry($('expiry').value));
   $('expSelect').onchange = () => $('expSelect').value && setExpiry($('expSelect').value);
   $('expChips').onclick = e => { const b = e.target.closest('[data-exp]'); if (b) setExpiry(b.dataset.exp); };
   $('tplTabs').onclick = e => { const b = e.target.closest('[data-cat]'); if (b) { state.cat = b.dataset.cat; renderTemplates(); } };
@@ -1312,5 +1368,9 @@ async function init() {
   getRate().then(r => { if (r && r.rate) { state.rate = Math.round(r.rate * 10000) / 100; setVal($('rate'), state.rate); $('rate').title = r.source; priceAll(); updateLegFields(); recalc(); } });
   await loadQuote(sym, { silent: true });
 }
-init();
+const testing = typeof process !== 'undefined' && process.env && process.env.OPTCALC_TEST === '1';
+if (testing && typeof module !== 'undefined' && module.exports) {
+  module.exports = { liveExpirations, snapExpiry, farExpiry, state };
+}
+if (!testing) init();
 })();
