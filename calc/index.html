@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>期權計算機 | Ricky's Investment</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📊</text></svg>">
-<link rel="stylesheet" href="style.css?v=20261129delta">
+<link rel="stylesheet" href="style.css?v=20261130expiry">
 
 <script>
 (function(){
@@ -78,23 +78,17 @@
       </details>
     </section>
 
-    <!-- ② 到期日 -->
-    <section class="card">
+    <!-- ② 到期日：只限期權鏈已掛牌的日子 -->
+    <section class="card" id="cardExpiry">
       <h2>② 到期日 Expiry</h2>
-      <div class="fields f2">
-        <div class="field">
-          <label for="expiry">到期日期 <span class="hint">撳揀日曆或直接打</span></label>
-          <input id="expiry" type="date">
-          <div class="dteline" id="dteLine">—</div>
-        </div>
-        <div class="field">
-          <label for="expSelect">期權到期日 <span class="hint">美股 CBOE、港股 HKEX 延遲鏈</span></label>
-          <select id="expSelect"><option value="">— 未載入 —</option></select>
-          <div class="dteline" id="chainNote"></div>
-        </div>
+      <div class="field">
+        <label for="expSelect">期權到期日 <span class="hint">只限美股 CBOE、港股 HKEX 已掛牌</span></label>
+        <select id="expSelect"><option value="">— 未載入 —</option></select>
+        <div class="dteline" id="dteLine">—</div>
+        <div class="dteline" id="chainNote"></div>
       </div>
       <div class="quick">
-        <div class="qlabel">⚡ 快速揀到期日</div>
+        <div class="qlabel">⚡ 快速揀到期日 <span class="hint">對齊最近的掛牌到期日</span></div>
         <div class="chips" id="expChips"></div>
       </div>
     </section>
@@ -170,14 +164,14 @@
     <details open><summary>點用</summary>
       <ol>
         <li>輸入股票代號（美股如 <b>AAPL</b>，港股打 <b>700</b> 或 <b>0700.HK</b>），撳「攞報價」→ 自動填現價、股息率、每張股數、歷史波幅。攞唔到就人手輸入。</li>
-        <li>揀到期日（日曆／快速掣／Yahoo 到期日），系統自動計距離今日日數。</li>
+        <li>揀到期日（期權鏈下拉選單或快速掣）。快速掣會揀最接近的已掛牌到期日，唔可以打或者用日曆揀一個鏈上冇的日子。系統自動計距離今日日數同大約交易日。</li>
         <li>揀策略模板（賣方策略喺「收期權金」分頁）。有 SOP／指南 Delta 的策略會按目標或區間揀合約，每隻腳顯示實際 Delta 同目標。可以改規則（例如懶人／進階指數 SOP、保護性認沽三檔）。或者自己加腳。每隻腳都可以改：買／沽、Call／Put／正股、行使價、張數、到期日、IV、期權金。</li>
         <li>右邊即時顯示淨收支、最大盈利／虧損、打和點、獲利機率、回報率（年化）、Greeks、盈虧圖同盈虧表。</li>
       </ol>
     </details>
     <details><summary>計算公式</summary>
       <ul>
-        <li><b>到期日數 DTE</b> = 到期日期 − 今日（曆日）；年期 T = DTE ÷ 365</li>
+        <li><b>到期日數 DTE</b> = 所選期權到期日 − 今日（曆日）；年期 T = DTE ÷ 365</li>
         <li><b>理論價</b>：Black-Scholes-Merton（連續股息率 q、無風險利率 r、引伸波幅 IV）</li>
         <li><b>淨期權金</b> = Σ（買入 +／沽出 −）期權金 × 張數 × 每張股數</li>
         <li><b>到期盈虧</b> = Σ 每腳（到期價值 − 入場價）× 方向 × 數量；日曆價差嘅遠期腳以 BS 估值</li>
@@ -214,6 +208,6 @@
 <script src="templates.js?v=20261129delta"></script>
 <script src="chain.js?v=20261129delta"></script>
 <script src="sopdelta.js?v=20261129delta"></script>
-<script src="app.js?v=20261129delta"></script>
+<script src="app.js?v=20261130expiry"></script>
 </body>
 </html>
