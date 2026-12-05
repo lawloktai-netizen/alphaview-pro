@@ -1,6 +1,6 @@
 {
   "source": "CBOE delayed + HKEX delayed",
-  "generated": "2026-12-04 10:46:08",
+  "generated": "2026-12-05 02:59:45",
   "symbols": {
     "0005.HK": {
       "asOf": "2026-12-04 15:59 HKT",
@@ -13,46 +13,46 @@
       "asOf": "2026-12-04 15:59 HKT",
       "expirations": 7,
       "quotes": 161,
-      "bytes": 3906,
+      "bytes": 3900,
       "source": "HKEX delayed"
     },
     "0700.HK": {
       "asOf": "2026-12-04 16:00 HKT",
       "expirations": 7,
       "quotes": 445,
-      "bytes": 10123,
+      "bytes": 10121,
       "source": "HKEX delayed"
     },
     "0823.HK": {
-      "asOf": "2026-12-04 18:46 HKT",
+      "asOf": "2026-12-05 10:59 HKT",
       "expirations": 7,
       "quotes": 121,
-      "bytes": 2916,
+      "bytes": 2908,
       "source": "HKEX delayed"
     },
     "0883.HK": {
-      "asOf": "2026-12-04 18:45 HKT",
+      "asOf": "2026-12-05 10:59 HKT",
       "expirations": 7,
       "quotes": 120,
-      "bytes": 2781,
+      "bytes": 2785,
       "source": "HKEX delayed"
     },
     "0941.HK": {
       "asOf": "2026-12-04 15:59 HKT",
       "expirations": 7,
       "quotes": 106,
-      "bytes": 2720,
+      "bytes": 2721,
       "source": "HKEX delayed"
     },
     "1211.HK": {
       "asOf": "2026-12-04 15:58 HKT",
       "expirations": 7,
       "quotes": 255,
-      "bytes": 5904,
+      "bytes": 5912,
       "source": "HKEX delayed"
     },
     "1299.HK": {
-      "asOf": "2026-12-04 18:45 HKT",
+      "asOf": "2026-12-05 10:59 HKT",
       "expirations": 7,
       "quotes": 184,
       "bytes": 4699,
@@ -62,42 +62,42 @@
       "asOf": "2026-12-04 15:59 HKT",
       "expirations": 7,
       "quotes": 262,
-      "bytes": 6027,
+      "bytes": 6037,
       "source": "HKEX delayed"
     },
     "1833.HK": {
-      "asOf": "2026-12-04 18:46 HKT",
+      "asOf": "2026-12-05 10:59 HKT",
       "expirations": 5,
       "quotes": 8,
-      "bytes": 418,
+      "bytes": 416,
       "source": "HKEX delayed"
     },
     "2800.HK": {
       "asOf": "2026-12-04 15:58 HKT",
       "expirations": 7,
       "quotes": 73,
-      "bytes": 1783,
+      "bytes": 1790,
       "source": "HKEX delayed"
     },
     "2823.HK": {
-      "asOf": "2026-12-04 18:46 HKT",
+      "asOf": "2026-12-05 10:59 HKT",
       "expirations": 5,
       "quotes": 27,
-      "bytes": 828,
+      "bytes": 831,
       "source": "HKEX delayed"
     },
     "3690.HK": {
       "asOf": "2026-12-04 15:59 HKT",
       "expirations": 7,
       "quotes": 264,
-      "bytes": 6172,
+      "bytes": 6180,
       "source": "HKEX delayed"
     },
     "9988.HK": {
       "asOf": "2026-12-04 15:59 HKT",
       "expirations": 7,
       "quotes": 362,
-      "bytes": 8517,
+      "bytes": 8506,
       "source": "HKEX delayed"
     },
     "AAPL": {
