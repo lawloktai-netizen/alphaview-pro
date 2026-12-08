@@ -1,28 +1,28 @@
 const PAGE_INFO = {
-  "/option-class-summary/": { label: "總覽", blurb: "進入懶人版、進階版同統計的首頁" },
-  "/option-class-summary/lazy/": { label: "懶人版", blurb: "指數收租開倉檢查同持倉離場判斷" },
-  "/option-class-summary/advanced/": { label: "進階版", blurb: "升勢／跌勢波段開倉檢查同持倉離場判斷" },
-  "/option-class-summary/strategies/": { label: "策略卡", blurb: "各策略與 SOP、講義的對照說明" },
-  "/option-class-summary/strategies/bull-put/": { label: "牛市看跌價差", blurb: "指數收租與升勢波段會用到的看好價差" },
-  "/option-class-summary/strategies/bear-call/": { label: "熊市看漲價差", blurb: "進階版跌勢會用到的看淡價差" },
-  "/option-class-summary/strategies/long-call/": { label: "認購期權多頭", blurb: "L7 升勢波段的買入認購說明" },
-  "/option-class-summary/strategies/bull-call/": { label: "牛市看漲價差", blurb: "L7 升勢波段的付費看好價差" },
-  "/option-class-summary/strategies/long-put/": { label: "認沽期權多頭", blurb: "L6 跌勢波段的買入認沽說明" },
-  "/option-class-summary/strategies/bear-put/": { label: "熊市看跌價差", blurb: "L6 跌勢波段的付費看淡價差" },
-  "/option-class-summary/strategies/iron-condor/": { label: "鐵兀鷹", blurb: "L10 把牛市看跌價差與熊市看漲價差疊在一起" },
-  "/option-class-summary/strategies/iron-fly/": { label: "鐵蝴蝶", blurb: "舊站有這張卡，但 L10 未見獨立章節" },
-  "/option-class-summary/strategies/short-strangle/": { label: "短跨", blurb: "舊站有這張卡，但 L10 未見獨立章節" },
-  "/option-class-summary/strategies/short-put/": { label: "賣出認沽", blurb: "滾輪第一步：收租，並預備資金接貨" },
-  "/option-class-summary/strategies/covered-call/": { label: "備兌認購", blurb: "滾輪第三步：已持有正股後再賣出認購" },
-  "/option-class-summary/strategies/collar/": { label: "領口", blurb: "持有正股，再買 Put 做保險、賣 Call 抵消保費" },
-  "/option-class-summary/calc/": { label: "期權計算機", blurb: "Short Put 年利率，全部離線計算" },
-  "/option-class-summary/pnl/": { label: "損益圖", blurb: "策略損益圖與希臘值，全部離線計算" },
-  "/option-class-summary/wheel/": { label: "風火輪", blurb: "賣出認沽到備兌認購一圈的離線計算" },
-  "/option-class-summary/momentum/": { label: "動能", blurb: "標普、納指、道指成分股收市快照，開市只更新現價" },
-  "/option-class-summary/reports/": { label: "盤前／盤後報告", blurb: "客戶版盤前報告與盤後總結的入口，連到 Notion 與最新 PDF" },
-  "/option-class-summary/reports/pre/": { label: "盤前報告", blurb: "客戶版盤前報告入口，連到 Notion 與最新 PDF" },
-  "/option-class-summary/reports/post/": { label: "盤後總結", blurb: "客戶版盤後總結入口，連到 Notion 與最新 PDF" },
-  "/option-class-summary/stats/": { label: "統計", blurb: "各頁瀏覽次數" },
+  "/alphaview-pro/option-class-summary/": { label: "總覽", blurb: "進入懶人版、進階版同統計的首頁" },
+  "/alphaview-pro/option-class-summary/lazy/": { label: "懶人版", blurb: "指數收租開倉檢查同持倉離場判斷" },
+  "/alphaview-pro/option-class-summary/advanced/": { label: "進階版", blurb: "升勢／跌勢波段開倉檢查同持倉離場判斷" },
+  "/alphaview-pro/option-class-summary/strategies/": { label: "策略卡", blurb: "各策略與 SOP、講義的對照說明" },
+  "/alphaview-pro/option-class-summary/strategies/bull-put/": { label: "牛市看跌價差", blurb: "指數收租與升勢波段會用到的看好價差" },
+  "/alphaview-pro/option-class-summary/strategies/bear-call/": { label: "熊市看漲價差", blurb: "進階版跌勢會用到的看淡價差" },
+  "/alphaview-pro/option-class-summary/strategies/long-call/": { label: "認購期權多頭", blurb: "L7 升勢波段的買入認購說明" },
+  "/alphaview-pro/option-class-summary/strategies/bull-call/": { label: "牛市看漲價差", blurb: "L7 升勢波段的付費看好價差" },
+  "/alphaview-pro/option-class-summary/strategies/long-put/": { label: "認沽期權多頭", blurb: "L6 跌勢波段的買入認沽說明" },
+  "/alphaview-pro/option-class-summary/strategies/bear-put/": { label: "熊市看跌價差", blurb: "L6 跌勢波段的付費看淡價差" },
+  "/alphaview-pro/option-class-summary/strategies/iron-condor/": { label: "鐵兀鷹", blurb: "L10 把牛市看跌價差與熊市看漲價差疊在一起" },
+  "/alphaview-pro/option-class-summary/strategies/iron-fly/": { label: "鐵蝴蝶", blurb: "舊站有這張卡，但 L10 未見獨立章節" },
+  "/alphaview-pro/option-class-summary/strategies/short-strangle/": { label: "短跨", blurb: "舊站有這張卡，但 L10 未見獨立章節" },
+  "/alphaview-pro/option-class-summary/strategies/short-put/": { label: "賣出認沽", blurb: "滾輪第一步：收租，並預備資金接貨" },
+  "/alphaview-pro/option-class-summary/strategies/covered-call/": { label: "備兌認購", blurb: "滾輪第三步：已持有正股後再賣出認購" },
+  "/alphaview-pro/option-class-summary/strategies/collar/": { label: "領口", blurb: "持有正股，再買 Put 做保險、賣 Call 抵消保費" },
+  "/alphaview-pro/option-class-summary/calc/": { label: "期權計算機", blurb: "Short Put 年利率，全部離線計算" },
+  "/alphaview-pro/option-class-summary/pnl/": { label: "損益圖", blurb: "策略損益圖與希臘值，全部離線計算" },
+  "/alphaview-pro/option-class-summary/wheel/": { label: "風火輪", blurb: "賣出認沽到備兌認購一圈的離線計算" },
+  "/alphaview-pro/option-class-summary/momentum/": { label: "動能", blurb: "標普、納指、道指成分股收市快照，開市只更新現價" },
+  "/alphaview-pro/option-class-summary/reports/": { label: "盤前／盤後報告", blurb: "客戶版盤前報告與盤後總結的入口，連到 Notion 與最新 PDF" },
+  "/alphaview-pro/option-class-summary/reports/pre/": { label: "盤前報告", blurb: "客戶版盤前報告入口，連到 Notion 與最新 PDF" },
+  "/alphaview-pro/option-class-summary/reports/post/": { label: "盤後總結", blurb: "客戶版盤後總結入口，連到 Notion 與最新 PDF" },
+  "/alphaview-pro/option-class-summary/stats/": { label: "統計", blurb: "各頁瀏覽次數" },
 };
 
 function describePage(path) {
@@ -123,7 +123,7 @@ function renderError(message) {
 
 async function loadStats() {
   try {
-    const res = await fetch("/option-class-summary/api/stats", { cache: "no-store" });
+    const res = await fetch("/alphaview-pro/option-class-summary/api/stats", { cache: "no-store" });
     const data = await res.json().catch(() => null);
     if (!res.ok || !data || data.error) {
       renderError((data && data.error) || `讀取失敗（HTTP ${res.status}）`);

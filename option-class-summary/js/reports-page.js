@@ -28,11 +28,11 @@ function paneFromLocation() {
 }
 
 function pathFor(pane) {
-  return pane === "post" ? "/option-class-summary/reports/post/" : "/option-class-summary/reports/pre/";
+  return pane === "post" ? "/alphaview-pro/option-class-summary/reports/post/" : "/alphaview-pro/option-class-summary/reports/pre/";
 }
 
 function sameOriginPdf(pane) {
-  return `/option-class-summary/api/report-pdf?type=${encodeURIComponent(pane)}`;
+  return `/alphaview-pro/option-class-summary/api/report-pdf?type=${encodeURIComponent(pane)}`;
 }
 
 function hideViewer() {
@@ -94,7 +94,7 @@ function setPane(pane, push) {
 }
 
 function loadDate(pane) {
-  fetch(`/option-class-summary/api/report-pdf?type=${encodeURIComponent(pane)}&json=1`, { cache: "no-store" })
+  fetch(`/alphaview-pro/option-class-summary/api/report-pdf?type=${encodeURIComponent(pane)}&json=1`, { cache: "no-store" })
     .then((r) => r.json().catch(() => null).then((j) => ({ okHttp: r.ok, j })))
     .then(({ j }) => {
       if (pane !== state.pane) return;

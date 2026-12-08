@@ -1,6 +1,6 @@
 const SCREEN_API = "https://momentum-api.dicsal.workers.dev/api/screen";
 const QUOTES_API = "https://momentum-api.dicsal.workers.dev/api/quotes";
-const UNIVERSE_URL = "/option-class-summary/data/universe-518.json";
+const UNIVERSE_URL = "/alphaview-pro/option-class-summary/data/universe-518.json";
 const CHUNK = 15;
 const QUOTE_MS = 60000;
 const EXTREME_6M = 200;
