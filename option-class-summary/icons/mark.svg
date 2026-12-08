@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Option Class Summary">
+  <rect width="32" height="32" rx="7" fill="#1f1b16"/>
+  <rect x="6.2" y="6.2" width="19.6" height="19.6" rx="3.2" fill="none" stroke="#f3efe6" stroke-width="1.2"/>
+  <path d="M10 9.2h2.1L16 18.6 19.9 9.2H22L16.7 22h-1.4L10 9.2z" fill="#f3efe6"/>
+</svg>
