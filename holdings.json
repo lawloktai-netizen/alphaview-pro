@@ -1,16 +1,16 @@
 {
   "baseCurrency": "HKD",
-  "syncedAt": "2026-12-11 16:23 HKT",
-  "syncedAtISO": "2026-12-11T16:23:01+08:00",
-  "note": "Positions/qty/cost/prices snapshot from Futu+IBKR at sync time. Page load uses broker snapshot prices for holdings P&L (no Yahoo/Tencent for normal holdings). TradingView widgets stay live for indices/calendar/earnings. Republish/sync always refreshes broker prices even if composition unchanged. Futu positions/funds/crypto live this sync. IBKR positions, summary, and cash-by-currency/FX live this sync from the balances API. BTC mark from Futu CC.BTCUSD (46298.81). Futu funds_assets 3971.1041 plus pending_asset 1764.5403 stored together in futuFundsAssetsHKD so in-transit fund value is not dropped from cash+funds.",
+  "syncedAt": "2026-12-14 08:14 HKT",
+  "syncedAtISO": "2026-12-14T08:14:08+08:00",
+  "note": "Positions/qty/cost/prices snapshot from Futu+IBKR at sync time. Page load uses broker snapshot prices for holdings P&L (no Yahoo/Tencent for normal holdings). TradingView widgets stay live for indices/calendar/earnings. Republish/sync always refreshes broker prices even if composition unchanged. Futu positions/funds/crypto live this sync. IBKR positions, summary, and cash-by-currency/FX live this sync from the balances API. BTC mark from Futu CC.BTCUSD (47720.89). Futu funds_assets 3971.3707 plus pending_asset 1764.4402 stored together in futuFundsAssetsHKD so in-transit fund value is not dropped from cash+funds.",
   "fxSeed": {
-    "CNYHKD": 1.1713853,
-    "JPYHKD": 0.04853145,
-    "USDHKD": 7.8312359
+    "CNYHKD": 1.1715485,
+    "JPYHKD": 0.0485105,
+    "USDHKD": 7.83087445
   },
   "cash": {
-    "futuSecuritiesCashHKD": 110142.43,
-    "futuFundsAssetsHKD": 5735.6444,
+    "futuSecuritiesCashHKD": 111290.56,
+    "futuFundsAssetsHKD": 5735.8109,
     "futuCryptoCash": [
       {
         "currency": "USD",
@@ -39,13 +39,38 @@
         "amount": 914.8667
       }
     ],
-    "futuTotalAssetsHKD": 734644.6497,
-    "futuUnrealizedPLHKD": -240197.91857260346,
-    "ibkrNetLiquidationHKD": 393519.38,
-    "ibkrCashValueHKD": 12205.02,
+    "futuTotalAssetsHKD": 733933.3489,
+    "futuUnrealizedPLHKD": -240811.98726000715,
+    "ibkrNetLiquidationHKD": 391417.81,
+    "ibkrCashValueHKD": 12192.38,
     "ibkrLeverage": 0.97
   },
   "holdings": [
+    {
+      "id": "futu-US.IBKR270108C83000",
+      "broker": "Futu",
+      "code": "US.IBKR270108C83000",
+      "symbol": "IBKR",
+      "display": "IBKR 83.00 C",
+      "name": "IBKR 83.00 C",
+      "yahoo": null,
+      "tencent": null,
+      "currency": "USD",
+      "market": "OPT",
+      "type": "OPT",
+      "multiplier": 100,
+      "quoteKind": "option",
+      "underlying": "IBKR",
+      "strike": 83.0,
+      "right": "C",
+      "expiry": "2027-01-08",
+      "qty": -1.0,
+      "cost": 1.5,
+      "seedPrice": 1.804,
+      "seedMv": -180.37,
+      "seedPl": -30.37,
+      "seedTodayPl": 0.0
+    },
     {
       "id": "futu-HK.CNC261230C23000",
       "broker": "Futu",
@@ -69,7 +94,7 @@
       "seedPrice": 0.03,
       "seedMv": -30.0,
       "seedPl": 170.0,
-      "seedTodayPl": 50.0
+      "seedTodayPl": 0.0
     },
     {
       "id": "futu-HK.TCH270128C420000",
@@ -94,7 +119,7 @@
       "seedPrice": 1.3,
       "seedMv": -260.0,
       "seedPl": 496.0,
-      "seedTodayPl": 46.0
+      "seedTodayPl": 0.0
     },
     {
       "id": "futu-US.WM",
@@ -112,9 +137,9 @@
       "quoteKind": "equity",
       "qty": 10.0,
       "cost": 248.91,
-      "seedPrice": 242.45,
-      "seedMv": 2424.5,
-      "seedPl": -64.6,
+      "seedPrice": 240.53,
+      "seedMv": 2405.3,
+      "seedPl": -83.8,
       "seedTodayPl": 0.0
     },
     {
@@ -133,9 +158,9 @@
       "quoteKind": "equity",
       "qty": 40.0,
       "cost": 53.058,
-      "seedPrice": 35.07,
-      "seedMv": 1402.8,
-      "seedPl": -719.5,
+      "seedPrice": 35.61,
+      "seedMv": 1424.4,
+      "seedPl": -697.9,
       "seedTodayPl": 0.0
     },
     {
@@ -154,9 +179,9 @@
       "quoteKind": "equity",
       "qty": 7.9416,
       "cost": 417.941,
-      "seedPrice": 324.26,
-      "seedMv": 2575.14,
-      "seedPl": -743.9768,
+      "seedPrice": 330.97,
+      "seedMv": 2628.43,
+      "seedPl": -690.6886,
       "seedTodayPl": 0.0
     },
     {
@@ -175,9 +200,9 @@
       "quoteKind": "equity",
       "qty": 35.8204,
       "cost": 63.909,
-      "seedPrice": 44.38,
-      "seedMv": 1589.71,
-      "seedPl": -699.5306,
+      "seedPrice": 45.92,
+      "seedMv": 1644.87,
+      "seedPl": -644.3672,
       "seedTodayPl": 0.0
     },
     {
@@ -196,9 +221,9 @@
       "quoteKind": "equity",
       "qty": 8.0,
       "cost": 170.9,
-      "seedPrice": 139.22,
-      "seedMv": 1113.76,
-      "seedPl": -253.44,
+      "seedPrice": 144.76,
+      "seedMv": 1158.08,
+      "seedPl": -209.12,
       "seedTodayPl": 0.0
     },
     {
@@ -217,9 +242,9 @@
       "quoteKind": "equity",
       "qty": 15.0,
       "cost": 134.35,
-      "seedPrice": 128.74,
-      "seedMv": 1931.1,
-      "seedPl": -84.15,
+      "seedPrice": 133.75,
+      "seedMv": 2006.25,
+      "seedPl": -9.0,
       "seedTodayPl": 0.0
     },
     {
@@ -238,9 +263,9 @@
       "quoteKind": "equity",
       "qty": 1500.0,
       "cost": 6.493,
-      "seedPrice": 5.97,
-      "seedMv": 8955.0,
-      "seedPl": -784.5,
+      "seedPrice": 5.91,
+      "seedMv": 8865.0,
+      "seedPl": -874.5,
       "seedTodayPl": 0.0
     },
     {
@@ -259,9 +284,9 @@
       "quoteKind": "equity",
       "qty": 700.0,
       "cost": 10.904,
-      "seedPrice": 10.03,
-      "seedMv": 7021.0,
-      "seedPl": -611.61,
+      "seedPrice": 9.9,
+      "seedMv": 6930.0,
+      "seedPl": -702.61,
       "seedTodayPl": 0.0
     },
     {
@@ -280,9 +305,9 @@
       "quoteKind": "equity",
       "qty": 10.0,
       "cost": 211.15,
-      "seedPrice": 125.57,
-      "seedMv": 1255.7,
-      "seedPl": -855.8,
+      "seedPrice": 127.53,
+      "seedMv": 1275.3,
+      "seedPl": -836.2,
       "seedTodayPl": 0.0
     },
     {
@@ -301,9 +326,9 @@
       "quoteKind": "equity",
       "qty": 3.0,
       "cost": 447.48,
-      "seedPrice": 441.6,
-      "seedMv": 1324.8,
-      "seedPl": -17.64,
+      "seedPrice": 439.91,
+      "seedMv": 1319.73,
+      "seedPl": -22.71,
       "seedTodayPl": 0.0
     },
     {
@@ -322,9 +347,9 @@
       "quoteKind": "equity",
       "qty": 2.0,
       "cost": 1365.07,
-      "seedPrice": 1369.98,
-      "seedMv": 2739.96,
-      "seedPl": 9.82,
+      "seedPrice": 1374.86,
+      "seedMv": 2749.72,
+      "seedPl": 19.58,
       "seedTodayPl": 0.0
     },
     {
@@ -343,9 +368,9 @@
       "quoteKind": "equity",
       "qty": 50.0,
       "cost": 28.75,
-      "seedPrice": 6.76,
-      "seedMv": 338.0,
-      "seedPl": -1099.5,
+      "seedPrice": 6.64,
+      "seedMv": 332.0,
+      "seedPl": -1105.5,
       "seedTodayPl": 0.0
     },
     {
@@ -364,9 +389,9 @@
       "quoteKind": "equity",
       "qty": 300.0,
       "cost": 11.167,
-      "seedPrice": 0.6444,
-      "seedMv": 193.32,
-      "seedPl": -3156.64,
+      "seedPrice": 0.487,
+      "seedMv": 146.1,
+      "seedPl": -3203.86,
       "seedTodayPl": 0.0
     },
     {
@@ -385,9 +410,9 @@
       "quoteKind": "equity",
       "qty": 100.0,
       "cost": 80.2,
-      "seedPrice": 77.33,
-      "seedMv": 7733.0,
-      "seedPl": -287.0,
+      "seedPrice": 77.12,
+      "seedMv": 7712.0,
+      "seedPl": -308.0,
       "seedTodayPl": 0.0
     },
     {
@@ -406,9 +431,9 @@
       "quoteKind": "equity",
       "qty": 8.0,
       "cost": 363.745,
-      "seedPrice": 268.34,
-      "seedMv": 2146.72,
-      "seedPl": -763.24,
+      "seedPrice": 264.8,
+      "seedMv": 2118.4,
+      "seedPl": -791.56,
       "seedTodayPl": 0.0
     },
     {
@@ -427,9 +452,9 @@
       "quoteKind": "equity",
       "qty": 3.2116,
       "cost": 373.618,
-      "seedPrice": 338.14,
-      "seedMv": 1085.97,
-      "seedPl": -113.9396,
+      "seedPrice": 340.79,
+      "seedMv": 1094.48,
+      "seedPl": -105.4288,
       "seedTodayPl": 0.0
     },
     {
@@ -448,9 +473,9 @@
       "quoteKind": "equity",
       "qty": 4.0,
       "cost": 924.76,
-      "seedPrice": 1066.32,
-      "seedMv": 4265.28,
-      "seedPl": 566.24,
+      "seedPrice": 1048.88,
+      "seedMv": 4195.52,
+      "seedPl": 496.48,
       "seedTodayPl": 0.0
     },
     {
@@ -469,9 +494,9 @@
       "quoteKind": "equity",
       "qty": 3.0,
       "cost": 544.28,
-      "seedPrice": 296.9,
-      "seedMv": 890.7,
-      "seedPl": -742.14,
+      "seedPrice": 309.87,
+      "seedMv": 929.61,
+      "seedPl": -703.23,
       "seedTodayPl": 0.0
     },
     {
@@ -493,7 +518,7 @@
       "seedPrice": 8.16,
       "seedMv": 5712.0,
       "seedPl": -4777.5,
-      "seedTodayPl": -49.0
+      "seedTodayPl": 0.0
     },
     {
       "id": "futu-SH.601615",
@@ -514,7 +539,7 @@
       "seedPrice": 7.2,
       "seedMv": 1440.0,
       "seedPl": -5844.7,
-      "seedTodayPl": -22.0
+      "seedTodayPl": 0.0
     },
     {
       "id": "futu-SH.601012",
@@ -535,7 +560,7 @@
       "seedPrice": 10.55,
       "seedMv": 2110.0,
       "seedPl": -4420.0,
-      "seedTodayPl": -34.0
+      "seedTodayPl": 0.0
     },
     {
       "id": "futu-SH.600779",
@@ -556,7 +581,7 @@
       "seedPrice": 27.23,
       "seedMv": 5446.0,
       "seedPl": -11379.5,
-      "seedTodayPl": -156.0
+      "seedTodayPl": 0.0
     },
     {
       "id": "futu-SH.600764",
@@ -577,7 +602,7 @@
       "seedPrice": 14.91,
       "seedMv": 1491.0,
       "seedPl": -2277.39,
-      "seedTodayPl": -44.0
+      "seedTodayPl": 0.0
     },
     {
       "id": "futu-SH.600598",
@@ -598,7 +623,7 @@
       "seedPrice": 13.29,
       "seedMv": 10632.0,
       "seedPl": -4556.0,
-      "seedTodayPl": 312.0
+      "seedTodayPl": 0.0
     },
     {
       "id": "futu-HK.08269",
@@ -640,7 +665,7 @@
       "seedPrice": 2.99,
       "seedMv": 2990.0,
       "seedPl": -12730.0,
-      "seedTodayPl": 100.0
+      "seedTodayPl": 0.0
     },
     {
       "id": "futu-HK.03800",
@@ -661,7 +686,7 @@
       "seedPrice": 0.47,
       "seedMv": 940.0,
       "seedPl": -8230.0,
-      "seedTodayPl": 20.0
+      "seedTodayPl": 0.0
     },
     {
       "id": "futu-HK.03419",
@@ -682,7 +707,7 @@
       "seedPrice": 7.965,
       "seedMv": 17523.0,
       "seedPl": -1892.0,
-      "seedTodayPl": -154.0
+      "seedTodayPl": 0.0
     },
     {
       "id": "futu-HK.02823",
@@ -703,7 +728,7 @@
       "seedPrice": 14.27,
       "seedMv": 21405.0,
       "seedPl": -5156.01,
-      "seedTodayPl": -15.0
+      "seedTodayPl": 0.0
     },
     {
       "id": "futu-HK.02806",
@@ -724,7 +749,7 @@
       "seedPrice": 38.2,
       "seedMv": 5730.0,
       "seedPl": -8604.0,
-      "seedTodayPl": -21.0
+      "seedTodayPl": 0.0
     },
     {
       "id": "futu-HK.01833",
@@ -745,7 +770,7 @@
       "seedPrice": 4.82,
       "seedMv": 482.0,
       "seedPl": -11878.0,
-      "seedTodayPl": 5.5
+      "seedTodayPl": 0.0
     },
     {
       "id": "futu-HK.01610",
@@ -766,7 +791,7 @@
       "seedPrice": 1.145,
       "seedMv": 1145.0,
       "seedPl": -3445.0,
-      "seedTodayPl": -15.0
+      "seedTodayPl": 0.0
     },
     {
       "id": "futu-HK.00941",
@@ -787,7 +812,7 @@
       "seedPrice": 77.15,
       "seedMv": 38575.0,
       "seedPl": -2044.87,
-      "seedTodayPl": -200.0
+      "seedTodayPl": 0.0
     },
     {
       "id": "futu-HK.00883",
@@ -808,7 +833,7 @@
       "seedPrice": 21.04,
       "seedMv": 21040.0,
       "seedPl": -2274.0,
-      "seedTodayPl": -440.0
+      "seedTodayPl": 0.0
     },
     {
       "id": "futu-HK.00823",
@@ -850,7 +875,7 @@
       "seedPrice": 347.2,
       "seedMv": 69440.0,
       "seedPl": -13960.0,
-      "seedTodayPl": -440.0
+      "seedTodayPl": 0.0
     },
     {
       "id": "futu-HK.00357",
@@ -871,7 +896,7 @@
       "seedPrice": 3.465,
       "seedMv": 3465.0,
       "seedPl": -34785.0,
-      "seedTodayPl": 75.0
+      "seedTodayPl": 0.0
     },
     {
       "id": "futu-SZ.000089",
@@ -892,7 +917,7 @@
       "seedPrice": 6.73,
       "seedMv": 10095.0,
       "seedPl": -1689.0,
-      "seedTodayPl": 30.0
+      "seedTodayPl": 0.0
     },
     {
       "id": "futu-crypto-BTC",
@@ -911,8 +936,8 @@
       "costUnknown": true,
       "qty": 0.06667,
       "cost": 0,
-      "seedPrice": 46298.81,
-      "seedMv": 3086.7416626999993,
+      "seedPrice": 47720.89,
+      "seedMv": 3181.5517362999994,
       "seedPl": 0,
       "seedTodayPl": 0
     },
@@ -932,10 +957,10 @@
       "quoteKind": "equity",
       "qty": 15.0,
       "cost": 71477.136,
-      "seedPrice": 60050.0,
-      "seedMv": 900750.0,
-      "seedPl": -171407.04,
-      "seedTodayPl": 0.0
+      "seedPrice": 61170.0,
+      "seedMv": 917550.0,
+      "seedPl": -154607.04,
+      "seedTodayPl": 16800.0
     },
     {
       "id": "ibkr-1475-JPY",
@@ -953,10 +978,10 @@
       "quoteKind": "equity",
       "qty": 3000.0,
       "cost": 430.14384,
-      "seedPrice": 391.0,
-      "seedMv": 1173000.0,
-      "seedPl": -117431.52,
-      "seedTodayPl": 0.0
+      "seedPrice": 394.7999878,
+      "seedMv": 1184399.9634,
+      "seedPl": -106031.5566,
+      "seedTodayPl": 11399.9634
     },
     {
       "id": "ibkr-JEPI-USD",
@@ -974,10 +999,10 @@
       "quoteKind": "equity",
       "qty": 100.0,
       "cost": 57.930003,
-      "seedPrice": 55.15999985,
-      "seedMv": 5515.999985,
-      "seedPl": -277.000315,
-      "seedTodayPl": 2.999985
+      "seedPrice": 55.22999955,
+      "seedMv": 5522.999955,
+      "seedPl": -270.000345,
+      "seedTodayPl": 8e-07
     },
     {
       "id": "ibkr-PCN-USD",
@@ -995,10 +1020,10 @@
       "quoteKind": "equity",
       "qty": 60.0,
       "cost": 11.75167,
-      "seedPrice": 9.91749955,
-      "seedMv": 595.049973,
-      "seedPl": -110.050227,
-      "seedTodayPl": 0.0
+      "seedPrice": 9.8999996,
+      "seedMv": 593.999976,
+      "seedPl": -111.100224,
+      "seedTodayPl": -1.1e-06
     },
     {
       "id": "ibkr-PFN-USD",
@@ -1016,10 +1041,10 @@
       "quoteKind": "equity",
       "qty": 3000.0,
       "cost": 10.26933333,
-      "seedPrice": 5.89820005,
-      "seedMv": 17694.60015,
-      "seedPl": -13113.39985,
-      "seedTodayPl": 4.47e-05
+      "seedPrice": 5.90999985,
+      "seedMv": 17729.99955,
+      "seedPl": -13078.00045,
+      "seedTodayPl": 7.75e-06
     },
     {
       "id": "ibkr-TLT-USD",
@@ -1037,10 +1062,10 @@
       "quoteKind": "equity",
       "qty": 145.0,
       "cost": 95.40722897,
-      "seedPrice": 81.91999815,
-      "seedMv": 11878.39973175,
-      "seedPl": -1955.64846825,
-      "seedTodayPl": 53.64973175
+      "seedPrice": 81.7799988,
+      "seedMv": 11858.099826,
+      "seedPl": -1975.948374,
+      "seedTodayPl": 3e-06
     }
   ]
 }
