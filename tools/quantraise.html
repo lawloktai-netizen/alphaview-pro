@@ -1094,7 +1094,7 @@
         };
 
         // 20 Percent Buckets: 100%, 95%, 90%, ..., 5% + extra integer steps like 94%
-        var PERCENT_BUCKETS = [100, 95, 94, 90, 85, 80, 75, 70, 65, 60, 55, 50, 45, 40, 35, 30, 25, 20, 15, 10, 5];
+        var PERCENT_BUCKETS = [100, 95, 94, 93, 90, 85, 80, 75, 70, 65, 60, 55, 50, 45, 40, 35, 30, 25, 20, 15, 10, 5];
 
         // Calibrated Profiles for Commodities (Gold, Silver, Oil, Copper, NatGas), Crypto (BTC, ETH, SOL), and Equities
         var CALIBRATED_PROFILES = {
@@ -1412,11 +1412,15 @@
         }
 
         // Helper: calculate quantile for Percent Win-Rate (e.g. Percent=95% -> 5th percentile of historical moves, meaning 95% of years achieved AT LEAST this move)
-        function calcQuantileAtWinRate(sortedAscArray, winRatePercent) {
+        function calcQuantileAtWinRate(sortedAscArray, winRatePercent, method) {
             if (!sortedAscArray || sortedAscArray.length === 0) return 0;
             var n = sortedAscArray.length;
             var q = Math.max(0, Math.min(1, (100 - winRatePercent) / 100));
             var pos = q * (n - 1);
+            // 2026-12-17: "higher" = value at rank ceil(q*(n-1)) (no interpolation), matches QuantRaiser 升/跌 readings
+            if (method === "higher") {
+                return sortedAscArray[Math.ceil(pos)];
+            }
             var base = Math.floor(pos);
             var rest = pos - base;
             if (sortedAscArray[base + 1] !== undefined) {
@@ -1452,16 +1456,17 @@
             var anchorDates = [];
             for (var d = new Date(reqStart.getTime()); d <= reqEnd; d.setUTCDate(d.getUTCDate() + 1)) {
                 var dow = d.getUTCDay();
-                if (dow !== 0 && dow !== 6) {
-                    anchorDates.push(new Date(d.getTime()));
-                }
+                // 2026-12-17: include weekend calendar dates too (QuantRaiser windows can start on Sat/Sun).
+                // Price mapping: a weekend/holiday start uses the NEXT trading day (slice starts at first bar >= anchor);
+                // a weekend/holiday end uses the PREVIOUS trading day (slice ends at last bar <= anchor).
+                anchorDates.push(new Date(d.getTime()));
             }
             if (anchorDates.length < 2) {
                 anchorDates = [reqStart, reqEnd];
             }
 
             // Limit candidate anchor density if window is very wide so scanning stays <30ms
-            var step = anchorDates.length > 26 ? Math.ceil(anchorDates.length / 24) : 1;
+            var step = 1; // 2026-12-17: test every candidate date (downsampling removed)
             var sampledAnchors = [];
             for (var a = 0; a < anchorDates.length; a += step) {
                 sampledAnchors.push(anchorDates[a]);
@@ -1523,10 +1528,9 @@
                             var b = slice[sIdx];
                             if (b.high > allHigh) allHigh = b.high;
                             if (b.low < allLow) allLow = b.low;
-                            if (sIdx >= 1) {
-                                if (b.high > maxHighAfter) maxHighAfter = b.high;
-                                if (b.low < minLowAfter) minLowAfter = b.low;
-                            }
+                            // 2026-12-17: include the start day's own high/low (matches QuantRaiser readings)
+                            if (b.high > maxHighAfter) maxHighAfter = b.high;
+                            if (b.low < minLowAfter) minLowAfter = b.low;
                         }
 
                         // Up move from start date Low to subsequent window High/Close
@@ -1565,10 +1569,12 @@
                         });
                     }
 
-                    if (upYearly.length >= 5) {
                         var upSorted = upYearly.map(function(x) { return x.movePct; }).sort(function(a, b) { return a - b; });
-                        var downSorted = downYearly.map(function(x) { return x.movePct; }).sort(function(a, b) { return a - b; });
+                        // 2026-12-17: 跌波幅 history starts one year later than 升波幅 (2007 instead of 2006 at lookback 20) - inferred from QuantRaiser readings
+                        var downSorted = downYearly.filter(function(x) { return x.year >= minYear + 1; }).map(function(x) { return x.movePct; }).sort(function(a, b) { return a - b; });
                         var maxSorted = maxYearly.map(function(x) { return x.movePct; }).sort(function(a, b) { return a - b; });
+
+                    if (upYearly.length >= 5 && downSorted.length >= 5) {
 
                         candidatePairs.push({
                             dStart: dStart,
@@ -1594,8 +1600,8 @@
 
                 for (var c = 0; c < candidatePairs.length; c++) {
                     var cand = candidatePairs[c];
-                    var uVal = calcQuantileAtWinRate(cand.upSorted, pct);
-                    var dVal = calcQuantileAtWinRate(cand.downSorted, pct);
+                    var uVal = calcQuantileAtWinRate(cand.upSorted, pct, "higher");
+                    var dVal = calcQuantileAtWinRate(cand.downSorted, pct, "higher");
                     var mVal = calcQuantileAtWinRate(cand.maxSorted, pct);
 
                     if (!bestUp || uVal > bestUp.expectedPct) {
