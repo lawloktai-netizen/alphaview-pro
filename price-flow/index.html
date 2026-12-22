@@ -30,7 +30,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261222f">
+  <link rel="stylesheet" href="style.css?v=20261222j">
 </head>
 <body>
   <main class="wrap">
@@ -46,6 +46,7 @@
         <input id="symbol" autocomplete="off" autocapitalize="characters" placeholder="例如 00700、騰訊、NVDA、黃金" inputmode="search">
         <button type="button" id="go">查看</button>
       </div>
+      <div class="group-jumps" id="groupJumps"></div>
       <div class="picker" id="picker" role="listbox" aria-label="代號列表"></div>
       <div class="controls" id="controls" hidden>
         <div class="field">
@@ -74,6 +75,7 @@
 
     <section class="card" id="chartCard" hidden>
       <h2 class="chart-title">價格流向</h2>
+      <p class="def" id="chartSource"></p>
       <div class="legend">
         <span><i class="swatch" style="background:#1D4ED8"></i>Call 價內</span>
         <span><i class="swatch" style="background:#93C5FD"></i>Call 價外</span>
@@ -91,6 +93,6 @@
 
     <footer>只讀公開市場快照。瀏覽器不會連接券商，也不會顯示持倉。</footer>
   </main>
-  <script src="app.js?v=20261222g"></script>
+  <script src="app.js?v=20261222k"></script>
 </body>
 </html>

@@ -216,6 +216,9 @@ def write_snapshot(page_sym: str, rows: list[dict], spot: float | None, as_of: s
             old = json.loads(path.read_text(encoding="utf-8"))
         except (OSError, json.JSONDecodeError):
             old = {}
+        old_source = str(old.get("source") or "")
+        if any(tag in old_source for tag in ("HKEX DTOP", "Cboe", "Yahoo Finance")):
+            raise RuntimeError(f"{page_sym}: keeping existing HKEX/Cboe/Yahoo snapshot")
         old_turnover = any(float(c.get("turnover") or 0) > 0 for c in old.get("contracts") or [])
         new_turnover = any(float(c.get("turnover") or 0) > 0 for c in contracts)
         if old_turnover and not new_turnover:

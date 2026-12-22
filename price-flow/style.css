@@ -75,6 +75,18 @@ select {
   color: var(--ink);
   min-height: 44px;
 }
+.group-jumps { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.group-jumps button {
+  background: #fff;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 6px 10px;
+  min-height: 36px;
+  font-size: 13px;
+  font-weight: 700;
+}
+.group-jumps button.on { border-color: #93C5FD; background: #EFF6FF; color: #1D4ED8; }
 .picker {
   margin-top: 10px;
   max-height: 280px;
@@ -133,7 +145,7 @@ select {
 .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; background: #0F766E; }
 .meta div { overflow-wrap: anywhere; }
 .chart-title { margin: 0; font-size: 16px; }
-.chart-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.chart-wrap { max-height: 520px; overflow: auto; -webkit-overflow-scrolling: touch; }
 svg.chart { display: block; width: 100%; height: auto; }
 .notes { display: grid; gap: 8px; margin-top: 10px; }
 .note {

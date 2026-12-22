@@ -75,7 +75,12 @@
   }
 
   function moneyOf(contract, definition) {
+    // Snapshots already store money: turnover and oi_money include the multiplier.
     if (definition === 'oi') {
+      if (contract.oi_money != null && contract.oi_money !== '') {
+        var stored = num(contract.oi_money);
+        return stored > 0 ? stored : 0;
+      }
       var oi = num(contract.open_interest != null ? contract.open_interest : contract.oi);
       var last = num(contract.last_price != null ? contract.last_price : contract.last);
       var mult = num(contract.multiplier) || 100;
@@ -84,6 +89,27 @@
     }
     var turnover = num(contract.turnover);
     return turnover > 0 ? turnover : 0;
+  }
+
+  function snapshotMarket(snapshot) {
+    var sym = String(snapshot.symbol || '');
+    if (snapshot.market) return snapshot.market;
+    if (sym.indexOf('HK.') === 0 || snapshot.group === '港股' || sym === 'HK.HSI') return 'HK';
+    return 'US';
+  }
+
+  function snapshotCurrency(snapshot) {
+    if (snapshot.currency) return snapshot.currency;
+    return snapshotMarket(snapshot) === 'HK' ? 'HKD' : 'USD';
+  }
+
+  function expiryHasMoney(snapshot, expiry, definition) {
+    var rows = snapshot.contracts || [];
+    for (var i = 0; i < rows.length; i++) {
+      if (expiry !== '全部' && rows[i].expiry !== expiry) continue;
+      if (moneyOf(rows[i], definition) > 0) return true;
+    }
+    return false;
   }
 
   function parseDay(iso) {
@@ -116,10 +142,13 @@
     if (snapshot.defaultExpiry && (snapshot.defaultExpiry === '全部' || expiries.indexOf(snapshot.defaultExpiry) >= 0)) {
       return snapshot.defaultExpiry;
     }
+    var market = snapshotMarket(snapshot);
     var monthlies = expiries.filter(function (e) {
-      return snapshot.market === 'HK' ? isHkMonthly(e) : isUsMonthly(e);
-    });
-    if (monthlies.length) return monthlies.slice().sort()[0];
+      return market === 'HK' ? isHkMonthly(e) : isUsMonthly(e);
+    }).sort();
+    for (var i = 0; i < monthlies.length; i++) {
+      if (expiryHasMoney(snapshot, monthlies[i], 'turnover')) return monthlies[i];
+    }
     return '全部';
   }
 
@@ -166,11 +195,10 @@
     var maxCallRow = maxCall && maxCall.call > 0 ? maxCall : null;
     var band = 0.35;
     var shown = allRows.filter(function (r) {
-      if (maxPutRow && r.strike === maxPutRow.strike) return true;
-      if (maxCallRow && r.strike === maxCallRow.strike) return true;
       if (!(spot > 0)) return true;
       return Math.abs(r.strike - spot) / spot <= band;
     });
+    if (!shown.length) shown = allRows;
     return {
       spot: spot,
       rows: shown,
@@ -196,15 +224,18 @@
 
   function displayAsOf(raw) {
     var s = String(raw || '');
-    var m = s.match(/(\d{4}-\d{2}-\d{2} \d{2}:\d{2})(?::\d{2})?\s*(HKT)?/);
+    var m = s.match(/(\d{4}-\d{2}-\d{2})(?:[ T](\d{2}:\d{2})(?::\d{2})?)?/);
     if (!m) return s || '—';
-    return m[1] + (m[2] ? ' HKT' : '');
+    return m[2] ? (m[1] + ' ' + m[2]) : m[1];
   }
 
   function displaySource(raw) {
-    var s = String(raw || '快照');
+    var s = String(raw || '');
+    if (/yahoo/i.test(s)) return 'Yahoo Finance';
+    if (/cboe/i.test(s)) return 'Cboe';
+    if (/hkex|港交/i.test(s)) return '港交所';
     if (/futu/i.test(s)) return 'Futu';
-    return s;
+    return s || '快照';
   }
 
   function fmtStrike(n) {
@@ -231,9 +262,37 @@
     el.innerHTML = html || '';
   }
 
+  function renderGroupJumps() {
+    var box = $('groupJumps');
+    if (!box) return;
+    var groups = (state.index && state.index.groups) || [];
+    box.innerHTML = '';
+    var all = document.createElement('button');
+    all.type = 'button';
+    all.className = !state.groupFilter ? 'on' : '';
+    all.textContent = '全部';
+    all.addEventListener('click', function () {
+      state.groupFilter = '';
+      renderPicker(state.selectedId || '', '');
+    });
+    box.appendChild(all);
+    groups.forEach(function (group) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = state.groupFilter === group.id ? 'on' : '';
+      btn.textContent = group.label;
+      btn.addEventListener('click', function () {
+        state.groupFilter = group.id;
+        renderPicker(state.selectedId || '', '');
+      });
+      box.appendChild(btn);
+    });
+  }
+
   function renderPicker(active, query) {
     var box = $('picker');
     if (!box) return;
+    renderGroupJumps();
     if (query == null) query = String(($('symbol') && $('symbol').value) || '');
     query = String(query || '').trim().toLowerCase();
     var groups = (state.index && state.index.groups) || [];
@@ -241,6 +300,7 @@
     box.innerHTML = '';
     var shown = 0;
     groups.forEach(function (group) {
+      if (state.groupFilter && group.id !== state.groupFilter) return;
       var rows = list.filter(function (meta) {
         if (meta.group !== group.id) return false;
         if (!query) return true;
@@ -257,7 +317,7 @@
         btn.type = 'button';
         btn.className = 'pick' + (meta.id === active ? ' on' : '');
         btn.setAttribute('role', 'option');
-        var tag = meta.noOptions ? '沒有期權數據' : (meta.optionLabel || '');
+        var tag = meta.noOptions ? '沒有期權數據' : (meta.label && meta.label !== meta.name ? meta.label : (meta.optionLabel || ''));
         btn.innerHTML = '<b>' + (meta.name || '') + ' ' + (meta.displayCode || meta.id) + '</b><span>' + tag + '</span>';
         btn.addEventListener('click', function () {
           $('symbol').value = meta.displayCode || meta.id;
@@ -346,6 +406,16 @@
     }
     parts.push('<text x="' + left + '" y="' + (height - 6) + '" font-size="9" fill="#94A3B8">金額</text>');
     svg.innerHTML = parts.join('');
+    var wrap = svg.parentNode;
+    if (wrap && spotY != null) {
+      var svgH = svg.getBoundingClientRect().height;
+      var spotPx = (spotY / height) * svgH;
+      if (svgH > wrap.clientHeight + 8 && (spotPx < 8 || spotPx > wrap.clientHeight - 8)) {
+        wrap.scrollTop = Math.max(0, spotPx - wrap.clientHeight / 2);
+      } else {
+        wrap.scrollTop = 0;
+      }
+    }
   }
 
   function renderNotes(snapshot, agg) {
@@ -364,32 +434,45 @@
         + '<p>好淡分界線</p>'
         + '<p>' + fmtMoney(agg.maxCall.call, snapshot.currency) + '</p></div>';
     }
+    function outside(row) {
+      return row && agg.spot > 0 && Math.abs(row.strike - agg.spot) / agg.spot > 0.35;
+    }
+    if (outside(agg.maxPut) || outside(agg.maxCall)) {
+      html += '<div class="note"><strong>標註行使價不在下圖範圍內</strong><p>下圖只畫現價上下 35% 的行使價。標註仍按全部行使價計算。</p></div>';
+    }
     box.innerHTML = html;
   }
 
   function renderCurrent() {
     var snapshot = state.current;
     if (!snapshot) return;
+    if ($('symbol')) $('symbol').value = '';
     var agg = aggregate(snapshot, state.expiry, state.definition);
     $('result').hidden = false;
-    $('nameLine').textContent = (snapshot.name || '') + ' ' + (snapshot.symbol || '');
-    $('spotLine').textContent = (snapshot.currency === 'HKD' ? 'HK$' : '$') + fmtSpot(snapshot.spot);
-    $('asofLine').innerHTML = '數據時間 <b>' + displayAsOf(snapshot.asOf) + '</b>';
-    $('sourceLine').innerHTML = '來源 <b>' + displaySource(snapshot.source) + '</b>';
+    var selectedNow = findSymbol(state.selectedId || snapshot.symbol);
+    $('nameLine').textContent = (selectedNow && selectedNow.label) || snapshot.label || ((snapshot.name || '') + ' ' + (snapshot.symbol || ''));
+    $('spotLine').textContent = (snapshotCurrency(snapshot) === 'HKD' ? 'HK$' : '$') + fmtSpot(snapshot.spot);
+    $('asofLine').innerHTML = '數據時間 <b>' + displayAsOf(snapshot.source_as_of || snapshot.asOf) + '</b>';
+    $('sourceLine').innerHTML = '來源：<b>' + displaySource(snapshot.source) + '</b>';
     $('viewLine').innerHTML = '正在顯示 <b>' + definitionLabel(state.definition) + '</b>　到期日 <b>'
       + (state.expiry === '全部' ? '全部（快照內到期日合計）' : state.expiry) + '</b>';
+    var basis = '';
+    var first = (snapshot.contracts || [])[0];
+    if (first && /settlement|結算/.test(String(first.price_basis || ''))) basis = '價格用港交所結算價。';
+    else if (first && first.price_basis) basis = '價格用最後成交價。';
     var defText = state.definition === 'oi'
-      ? '定義：未平倉 × 期權價 × 合約乘數。期權價用快照內的最後成交價。'
-      : '定義：成交額。使用快照內各合約的成交額，按行使價加總。';
+      ? '定義：未平倉 × 期權價。直接加總快照內的 oi_money，不再乘合約乘數。'
+      : '定義：成交額。直接加總快照內的 turnover，不再乘合約乘數。';
+    defText += basis;
     $('defLine').textContent = defText
       + '認購價內為行使價低於現價，認沽價內為行使價高於現價。'
       + (state.expiry === '全部' ? '全部是把快照內各到期日加總。' : ('只計到期日 ' + state.expiry + '。'));
     renderPicker(state.selectedId || snapshot.symbol, '');
     var selected = findSymbol(state.selectedId || snapshot.symbol);
     $('proxyLine').textContent = selected && selected.note ? selected.note : '';
-    if (selected && selected.optionLabel) {
-      $('nameLine').textContent = (selected.name || snapshot.name || '') + ' ' + (selected.displayCode || '')
-        + '　' + selected.optionLabel;
+    if ($('chartSource')) {
+      $('chartSource').textContent = '來源：' + displaySource(snapshot.source)
+        + '　數據時間 ' + displayAsOf(snapshot.source_as_of || snapshot.asOf);
     }
     fillExpirySelect(snapshot);
     if (!agg.rows.length) {
@@ -401,7 +484,7 @@
     $('chartCard').hidden = false;
     renderChart(agg);
     renderNotes(snapshot, agg);
-    $('rangeLine').textContent = '圖上顯示現價上下 35% 內、以及 Put錢最多與 Call錢最多的行使價。標註與佔比按目前選擇的到期日和定義計算。';
+    $('rangeLine').textContent = '圖上顯示現價上下 35% 內的行使價。標註與佔比按目前選擇的到期日和定義，用全部行使價計算。';
   }
 
   function setQuery(symbol) {
@@ -474,9 +557,11 @@
       if (!res.ok) throw new Error('missing');
       return res.json();
     }).then(function (snapshot) {
-      if (!snapshot || !Array.isArray(snapshot.contracts) || !(num(snapshot.spot) > 0)) {
-        throw new Error('bad');
+      if (!snapshot || snapshot.status === 'no_options' || !Array.isArray(snapshot.contracts) || !(num(snapshot.spot) > 0)) {
+        throw new Error(snapshot && snapshot.status === 'no_options' ? 'noOptions' : 'bad');
       }
+      snapshot.market = snapshotMarket(snapshot);
+      snapshot.currency = snapshotCurrency(snapshot);
       state.current = snapshot;
       if (fromUrl) applyQueryDefaults(snapshot);
       else {
@@ -485,10 +570,10 @@
       }
       setStatus('');
       renderCurrent();
-      $('symbol').value = (meta && (meta.displayCode || meta.id)) || snapshot.symbol || symbol;
+      $('symbol').value = '';
       setQuery(symbol);
-    }).catch(function () {
-      showUnavailable(symbol);
+    }).catch(function (err) {
+      showUnavailable(symbol, err && err.message === 'noOptions' ? 'noOptions' : '');
     });
   }
 

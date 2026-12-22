@@ -1,0 +1,24 @@
+{
+ "symbol": "HK.00945",
+ "name": "宏利金融-S",
+ "label": "宏利金融-S",
+ "group": "港股",
+ "source": null,
+ "source_as_of": null,
+ "stale": false,
+ "spot": 315,
+ "spot_as_of": "2026-12-22 (Futu underlying quote, saved in universe/raw/underlying_quotes.json)",
+ "multiplier": null,
+ "expiries": [],
+ "expiry_window": [
+  "2026-12-23",
+  "2027-01-22"
+ ],
+ "money_definition": {
+  "default_turnover": "volume x price x multiplier",
+  "alternative_oi_money": "open_interest x price x multiplier (field oi_money)"
+ },
+ "contracts": [],
+ "status": "no_options",
+ "note": "HKEX 股票期權名單（2026-12-09）冇此股票嘅期權類別"
+}
