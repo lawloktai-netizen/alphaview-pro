@@ -75,6 +75,42 @@ select {
   color: var(--ink);
   min-height: 44px;
 }
+.picker {
+  margin-top: 10px;
+  max-height: 280px;
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+}
+.pick-group {
+  position: sticky;
+  top: 0;
+  padding: 6px 10px;
+  background: #F8FAFC;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+.pick {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  text-align: left;
+  background: #fff;
+  color: var(--ink);
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  padding: 10px;
+  min-height: 44px;
+  font-weight: 600;
+}
+.pick span { color: var(--muted); font-weight: 500; font-size: 12px; }
+.pick.on { background: #EFF6FF; color: #1D4ED8; }
+.pick-empty { padding: 12px; color: var(--muted); font-size: 13px; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 .chip {
   font: inherit;

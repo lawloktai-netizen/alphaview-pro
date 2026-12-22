@@ -245,7 +245,7 @@ def main(argv: list[str]) -> int:
     raw = [s for s in argv if s.strip()] or ["NVDA", "00700"]
     symbols = [page_symbol(s) for s in raw]
     index = load_index()
-    meta = dict(index.get("symbols") or {})
+    meta = {}
     failed = []
     for page_sym in symbols:
         try:
@@ -264,13 +264,28 @@ def main(argv: list[str]) -> int:
         print("all symbols failed; leaving existing snapshots unchanged", file=sys.stderr)
         return 1
     OUT.mkdir(parents=True, exist_ok=True)
-    sources = sorted({(meta[s] or {}).get("source") or "" for s in meta})
-    (OUT / "index.json").write_text(json.dumps({
-        "generated": datetime.now(HKT).strftime("%Y-%m-%d %H:%M HKT"),
-        "source": " + ".join(s for s in sources if s) or "CBOE delayed + HKEX delayed",
-        "defaultDefinition": "turnover",
-        "symbols": dict(sorted(meta.items())),
-    }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    # Keep the universe list. A refresh only updates snapshot files that were rewritten.
+    if isinstance(index.get("symbols"), list):
+        by_id = {row.get("id"): row for row in index["symbols"] if isinstance(row, dict)}
+        for page_sym, info in meta.items():
+            row = by_id.get(page_sym)
+            if not row:
+                continue
+            row["hasSnapshot"] = True
+            if info.get("asOf"):
+                row["asOf"] = info["asOf"]
+            if info.get("spot") is not None:
+                row["spot"] = info["spot"]
+        index["generated"] = datetime.now(HKT).strftime("%Y-%m-%d %H:%M HKT")
+        (OUT / "index.json").write_text(json.dumps(index, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    else:
+        sources = sorted({(meta[s] or {}).get("source") or "" for s in meta})
+        (OUT / "index.json").write_text(json.dumps({
+            "generated": datetime.now(HKT).strftime("%Y-%m-%d %H:%M HKT"),
+            "source": " + ".join(s for s in sources if s) or "CBOE delayed + HKEX delayed",
+            "defaultDefinition": "turnover",
+            "symbols": dict(sorted(meta.items())),
+        }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     if failed:
         print("partial failure: " + ", ".join(failed), file=sys.stderr)
     return 0

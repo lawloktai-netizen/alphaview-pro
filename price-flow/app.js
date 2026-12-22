@@ -32,19 +32,39 @@
     return s.replace(/[^A-Z0-9.\-]/g, '');
   }
 
-  function fileFor(symbol) {
-    var symbols = (state.index && state.index.symbols) || {};
-    if (symbols[symbol]) return symbols[symbol].file || (symbol + '.json');
-    var keys = Object.keys(symbols);
-    for (var i = 0; i < keys.length; i++) {
-      var meta = symbols[keys[i]] || {};
-      var aliases = meta.aliases || [];
-      if (keys[i] === symbol || meta.displayCode === symbol) return meta.file || (keys[i] + '.json');
-      for (var j = 0; j < aliases.length; j++) {
-        if (normalizeSymbol(aliases[j]) === symbol) return meta.file || (keys[i] + '.json');
-      }
+  function symbolList() {
+    var symbols = state.index && state.index.symbols;
+    if (Array.isArray(symbols)) return symbols;
+    if (symbols && typeof symbols === 'object') {
+      return Object.keys(symbols).map(function (id) {
+        var meta = symbols[id] || {};
+        meta.id = meta.id || id;
+        return meta;
+      });
     }
-    return symbol + '.json';
+    return [];
+  }
+
+  function findSymbol(raw) {
+    var symbol = normalizeSymbol(raw);
+    var typed = String(raw || '').trim();
+    var list = symbolList();
+    for (var i = 0; i < list.length; i++) {
+      var meta = list[i];
+      if (meta.id === symbol || meta.displayCode === symbol || meta.id === typed) return meta;
+      var aliases = meta.aliases || [];
+      for (var j = 0; j < aliases.length; j++) {
+        if (normalizeSymbol(aliases[j]) === symbol || aliases[j] === typed) return meta;
+      }
+      if (meta.name && meta.name === typed) return meta;
+    }
+    return null;
+  }
+
+  function fileFor(symbol) {
+    var meta = findSymbol(symbol);
+    if (meta && meta.file) return meta.file;
+    return normalizeSymbol(symbol) + '.json';
   }
 
   function contractRight(c) {
@@ -211,22 +231,48 @@
     el.innerHTML = html || '';
   }
 
-  function renderChips(active) {
-    var box = $('chips');
-    var symbols = (state.index && state.index.symbols) || {};
+  function renderPicker(active, query) {
+    var box = $('picker');
+    if (!box) return;
+    if (query == null) query = String(($('symbol') && $('symbol').value) || '');
+    query = String(query || '').trim().toLowerCase();
+    var groups = (state.index && state.index.groups) || [];
+    var list = symbolList();
     box.innerHTML = '';
-    Object.keys(symbols).forEach(function (sym) {
-      var meta = symbols[sym];
-      var btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'chip' + (sym === active ? ' on' : '');
-      btn.textContent = (meta.name || '') + ' ' + (meta.displayCode || sym);
-      btn.addEventListener('click', function () {
-        $('symbol').value = meta.displayCode || sym;
-        loadSymbol(sym);
+    var shown = 0;
+    groups.forEach(function (group) {
+      var rows = list.filter(function (meta) {
+        if (meta.group !== group.id) return false;
+        if (!query) return true;
+        var hay = [meta.id, meta.displayCode, meta.name, meta.optionSymbol].concat(meta.aliases || []).join(' ').toLowerCase();
+        return hay.indexOf(query) >= 0;
       });
-      box.appendChild(btn);
+      if (!rows.length) return;
+      var head = document.createElement('div');
+      head.className = 'pick-group';
+      head.textContent = group.label;
+      box.appendChild(head);
+      rows.forEach(function (meta) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'pick' + (meta.id === active ? ' on' : '');
+        btn.setAttribute('role', 'option');
+        var tag = meta.noOptions ? '沒有期權數據' : (meta.optionLabel || '');
+        btn.innerHTML = '<b>' + (meta.name || '') + ' ' + (meta.displayCode || meta.id) + '</b><span>' + tag + '</span>';
+        btn.addEventListener('click', function () {
+          $('symbol').value = meta.displayCode || meta.id;
+          loadSymbol(meta.id);
+        });
+        box.appendChild(btn);
+        shown += 1;
+      });
     });
+    if (!shown) {
+      var empty = document.createElement('div');
+      empty.className = 'pick-empty';
+      empty.textContent = '沒有符合的代號';
+      box.appendChild(empty);
+    }
   }
 
   function fillExpirySelect(snapshot) {
@@ -338,7 +384,13 @@
     $('defLine').textContent = defText
       + '認購價內為行使價低於現價，認沽價內為行使價高於現價。'
       + (state.expiry === '全部' ? '全部是把快照內各到期日加總。' : ('只計到期日 ' + state.expiry + '。'));
-    renderChips(snapshot.symbol);
+    renderPicker(state.selectedId || snapshot.symbol, '');
+    var selected = findSymbol(state.selectedId || snapshot.symbol);
+    $('proxyLine').textContent = selected && selected.note ? selected.note : '';
+    if (selected && selected.optionLabel) {
+      $('nameLine').textContent = (selected.name || snapshot.name || '') + ' ' + (selected.displayCode || '')
+        + '　' + selected.optionLabel;
+    }
     fillExpirySelect(snapshot);
     if (!agg.rows.length) {
       $('chartCard').hidden = true;
@@ -363,21 +415,28 @@
     else history.replaceState(null, '', next);
   }
 
-  function showUnavailable(symbol) {
+  function showUnavailable(symbol, kind) {
     state.current = null;
     $('result').hidden = true;
     $('controls').hidden = true;
     $('chartCard').hidden = true;
-    renderChips('');
+    renderPicker(symbol || '', '');
     if (!symbol) {
-      setStatus('<strong>請輸入股票代號</strong>港股例如 00700，美股例如 NVDA。', true);
+      setStatus('<strong>請選擇代號</strong>可從列表選擇，或搜尋名稱與代號。', true);
       return;
     }
-    var known = Object.keys((state.index && state.index.symbols) || {}).join('、') || '暫無';
-    setStatus('<strong>未有此代號的期權快照</strong>「' + symbol + '」尚未提供期權快照，因此不顯示圖表，也不使用估算數字。目前可查看：' + known + '。', true);
+    var meta = findSymbol(symbol);
+    var label = meta ? ((meta.name || '') + ' ' + (meta.displayCode || meta.id)) : symbol;
+    if (kind === 'noOptions' || (meta && meta.noOptions)) {
+      setStatus('<strong>沒有期權數據</strong>「' + label + '」沒有上市期權，因此不顯示圖表，也不使用估算數字。', true);
+    } else if (meta && meta.optionSymbol && meta.optionSymbol !== meta.id) {
+      setStatus('<strong>未有此代號的期權快照</strong>「' + label + '」。' + (meta.note || '') + '目前尚未提供 ' + meta.optionSymbol + ' 期權快照，因此不顯示圖表，也不使用估算數字。', true);
+    } else {
+      setStatus('<strong>未有此代號的期權快照</strong>「' + label + '」尚未提供期權快照，因此不顯示圖表，也不使用估算數字。', true);
+    }
     state.expiry = '';
     state.definition = '';
-    setQuery(symbol);
+    setQuery(meta ? meta.id : symbol);
   }
 
   function applyQueryDefaults(snapshot) {
@@ -390,9 +449,23 @@
   }
 
   function loadSymbol(raw, fromUrl) {
-    var symbol = normalizeSymbol(raw);
+    var meta = findSymbol(raw);
+    if (!meta) {
+      var q = String(raw || '').trim().toLowerCase();
+      var hits = symbolList().filter(function (row) {
+        var hay = [row.id, row.displayCode, row.name, row.optionSymbol].concat(row.aliases || []).join(' ').toLowerCase();
+        return q && hay.indexOf(q) >= 0;
+      });
+      if (hits.length === 1) meta = hits[0];
+    }
+    var symbol = meta ? meta.id : normalizeSymbol(raw);
     if (!symbol) {
       showUnavailable('');
+      return;
+    }
+    state.selectedId = symbol;
+    if (meta && meta.noOptions) {
+      showUnavailable(symbol, 'noOptions');
       return;
     }
     var file = fileFor(symbol);
@@ -412,8 +485,8 @@
       }
       setStatus('');
       renderCurrent();
-      $('symbol').value = snapshot.symbol || symbol;
-      setQuery(snapshot.symbol || symbol);
+      $('symbol').value = (meta && (meta.displayCode || meta.id)) || snapshot.symbol || symbol;
+      setQuery(symbol);
     }).catch(function () {
       showUnavailable(symbol);
     });
@@ -424,8 +497,8 @@
       if (!res.ok) throw new Error('index');
       return res.json();
     }).then(function (index) {
-      state.index = index || { symbols: {} };
-      renderChips('');
+      state.index = index || { symbols: [] };
+      renderPicker('');
       var params = new URLSearchParams(location.search);
       var initial = params.get('symbol') || '00700';
       $('symbol').value = initial;
@@ -452,6 +525,7 @@
     loadSymbol(symbol, true);
   });
   $('go').addEventListener('click', function () { loadSymbol($('symbol').value); });
+  $('symbol').addEventListener('input', function () { renderPicker(state.selectedId || ''); });
   $('symbol').addEventListener('keydown', function (ev) {
     if (ev.key === 'Enter') loadSymbol($('symbol').value);
   });

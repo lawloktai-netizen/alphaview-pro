@@ -30,7 +30,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261222e">
+  <link rel="stylesheet" href="style.css?v=20261222f">
 </head>
 <body>
   <main class="wrap">
@@ -41,16 +41,12 @@
     </header>
 
     <section class="card">
-      <label for="symbol">股票代號 <span style="font-weight:400;color:#5B677A">港股例如 00700，美股例如 NVDA</span></label>
+      <label for="symbol">選擇代號 <span style="font-weight:400;color:#5B677A">可搜尋名稱或代號</span></label>
       <div class="row">
-        <input id="symbol" list="symbolList" autocomplete="off" autocapitalize="characters" placeholder="00700 或 NVDA" inputmode="text">
+        <input id="symbol" autocomplete="off" autocapitalize="characters" placeholder="例如 00700、騰訊、NVDA、黃金" inputmode="search">
         <button type="button" id="go">查看</button>
       </div>
-      <datalist id="symbolList">
-        <option value="00700"></option>
-        <option value="NVDA"></option>
-      </datalist>
-      <div class="chips" id="chips"></div>
+      <div class="picker" id="picker" role="listbox" aria-label="代號列表"></div>
       <div class="controls" id="controls" hidden>
         <div class="field">
           <label for="expiry">到期日</label>
@@ -70,6 +66,7 @@
         <div id="asofLine"></div>
         <div id="sourceLine"></div>
         <div id="viewLine"></div>
+        <div id="proxyLine"></div>
       </div>
     </section>
 
@@ -94,6 +91,6 @@
 
     <footer>只讀公開市場快照。瀏覽器不會連接券商，也不會顯示持倉。</footer>
   </main>
-  <script src="app.js?v=20261222e"></script>
+  <script src="app.js?v=20261222g"></script>
 </body>
 </html>
