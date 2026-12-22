@@ -1,0 +1,24 @@
+{
+ "symbol": "510300.SH",
+ "name": "滬深300ETF",
+ "label": "滬深300ETF",
+ "group": "指數",
+ "source": null,
+ "source_as_of": null,
+ "stale": false,
+ "spot": null,
+ "spot_as_of": null,
+ "multiplier": null,
+ "expiries": [],
+ "expiry_window": [
+  "2026-12-23",
+  "2027-01-22"
+ ],
+ "money_definition": {
+  "default_turnover": "volume x price x multiplier",
+  "alternative_oi_money": "open_interest x price x multiplier (field oi_money)"
+ },
+ "contracts": [],
+ "status": "no_options",
+ "note": "unavailable: 510300.SH 喺港交所股票期權名單同 Cboe 都冇對應期權來源"
+}

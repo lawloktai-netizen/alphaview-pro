@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+  <meta charset="UTF-8">
+<script>
+(function(){
+  var PASS_HASH = '21f3dc4db237caf55464ec97e07ecf20d5031b8e3a934436d00651b1e4b02614';
+  var SESSION_KEY = 'ricky_invest_unlocked_v2';
+  if (sessionStorage.getItem(SESSION_KEY) === PASS_HASH) return;
+  document.documentElement.style.visibility = 'hidden';
+  document.addEventListener('DOMContentLoaded', function(){
+    document.body.innerHTML = '<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;background:#F4F6F8;color:#0F172A;font-family:system-ui,sans-serif;padding:16px"><form id="g" style="max-width:360px;width:100%;background:#fff;border:1px solid #E2E8F0;border-radius:16px;padding:24px;box-shadow:0 8px 24px rgba(15,23,42,.06)"><h1 style="margin:0 0 4px;font-size:18px">Ricky\'s Investment</h1><p style="margin:0 0 16px;font-size:12px;color:#5B677A">期權計算機 · 請輸入通行密碼</p><input id="p" type="password" required autofocus placeholder="通行密碼" style="width:100%;box-sizing:border-box;padding:10px;border-radius:8px;border:1px solid #E2E8F0;background:#fff;color:#0F172A;margin-bottom:8px"><p id="e" style="color:#BE123C;font-size:12px;display:none">密碼不正確</p><button style="width:100%;padding:10px;border:0;border-radius:8px;background:#2563EB;color:#fff;font-weight:600;cursor:pointer">解鎖</button><p style="margin-top:12px;font-size:11px"><a href="../" style="color:#1D4ED8">← 返回儀表板</a></p></form></div>';
+    document.documentElement.style.visibility = 'visible';
+    document.getElementById('g').onsubmit = async function(ev){
+      ev.preventDefault();
+      var pwd = document.getElementById('p').value||'';
+      var buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(pwd));
+      var h = [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');
+      if (h === PASS_HASH) { sessionStorage.setItem(SESSION_KEY, PASS_HASH); location.reload(); }
+      else { document.getElementById('e').style.display='block'; document.getElementById('p').value=''; }
+    };
+  });
+})();
+</script>
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light only">
+  <meta name="theme-color" content="#F4F6F8">
+  <title>價格流向 | Ricky's Investment</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=20261222j">
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <a class="back" href="../">← Ricky's Investment</a>
+      <h1>價格流向</h1>
+      <p class="lead">按行使價查看認購與認沽金額。預設用成交額。數據來自預先寫入的期權快照。</p>
+    </header>
+
+    <section class="card">
+      <label for="symbol">選擇代號 <span style="font-weight:400;color:#5B677A">可搜尋名稱或代號</span></label>
+      <div class="row">
+        <input id="symbol" autocomplete="off" autocapitalize="characters" placeholder="例如 00700、騰訊、NVDA、黃金" inputmode="search">
+        <button type="button" id="go">查看</button>
+      </div>
+      <div class="group-jumps" id="groupJumps"></div>
+      <div class="picker" id="picker" role="listbox" aria-label="代號列表"></div>
+      <div class="controls" id="controls" hidden>
+        <div class="field">
+          <label for="expiry">到期日</label>
+          <select id="expiry"></select>
+        </div>
+        <div class="field">
+          <label for="definition">金額定義</label>
+          <select id="definition">
+            <option value="turnover">成交額</option>
+            <option value="oi">未平倉 × 期權價</option>
+          </select>
+        </div>
+      </div>
+      <div class="meta" id="result" hidden>
+        <div id="nameLine"></div>
+        <div class="spot" id="spotLine"></div>
+        <div id="asofLine"></div>
+        <div id="sourceLine"></div>
+        <div id="viewLine"></div>
+        <div id="proxyLine"></div>
+      </div>
+    </section>
+
+    <div class="empty" id="status">正在讀取快照…</div>
+
+    <section class="card" id="chartCard" hidden>
+      <h2 class="chart-title">價格流向</h2>
+      <p class="def" id="chartSource"></p>
+      <div class="legend">
+        <span><i class="swatch" style="background:#1D4ED8"></i>Call 價內</span>
+        <span><i class="swatch" style="background:#93C5FD"></i>Call 價外</span>
+        <span><i class="swatch" style="background:#DC2626"></i>Put 價內</span>
+        <span><i class="swatch" style="background:#F9A8D4"></i>Put 價外</span>
+        <span><i class="dot"></i>圓點標示 Put錢最多與 Call錢最多的行使價</span>
+      </div>
+      <div class="notes" id="notes"></div>
+      <div class="chart-wrap">
+        <svg class="chart" id="chart" role="img" aria-label="價格流向橫條圖"></svg>
+      </div>
+      <p class="def" id="rangeLine"></p>
+      <p class="def" id="defLine"></p>
+    </section>
+
+    <footer>只讀公開市場快照。瀏覽器不會連接券商，也不會顯示持倉。</footer>
+  </main>
+  <script src="app.js?v=20261222k"></script>
+</body>
+</html>

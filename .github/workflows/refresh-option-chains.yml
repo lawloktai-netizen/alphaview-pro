@@ -23,11 +23,13 @@ jobs:
           python-version: "3.12"
       - name: Download CBOE and HKEX delayed chains
         run: python3 tools/refresh_option_chains.py
+      - name: Download price-flow open interest snapshots
+        run: python3 tools/refresh_price_flow.py
       - name: Commit baked chains
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add calc/data/chains calc/data/hkex_calendar.json
+          git add calc/data/chains calc/data/hkex_calendar.json price-flow/data
           if git diff --cached --quiet; then
             echo "No chain changes"
             exit 0
