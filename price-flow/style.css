@@ -62,6 +62,19 @@ button {
   min-height: 44px;
   cursor: pointer;
 }
+.controls { display: grid; gap: 10px; margin-top: 12px; }
+.field label { margin-bottom: 4px; }
+select {
+  width: 100%;
+  font: inherit;
+  font-size: 16px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--ink);
+  min-height: 44px;
+}
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 .chip {
   font: inherit;
@@ -112,4 +125,5 @@ footer { margin: 18px 0 8px; color: #64748B; font-size: 12px; }
 @media (min-width: 760px) {
   body { padding-left: 16px; padding-right: 16px; }
   .notes { grid-template-columns: 1fr 1fr; }
+  .controls { grid-template-columns: 1fr 1fr; }
 }

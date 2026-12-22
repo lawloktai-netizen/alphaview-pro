@@ -5,8 +5,10 @@ The 價格流向 page is static and cannot call a broker API. It reads the JSON
 snapshots written here. US names come from CBOE delayed quotes; HK names come
 from the HKEX delayed widget, the same sources as tools/refresh_option_chains.py.
 
-Money on the page is open interest × last price × contract multiplier.
-Contracts with missing last price are stored with last 0 and ignored by the page.
+The page defaults to contract turnover (成交額). It can also show
+open interest × last price × contract multiplier. A refresh must keep
+turnover when the source publishes it. If a download has no turnover,
+the script leaves an existing turnover snapshot in place.
 
 Usage:
   python3 tools/refresh_price_flow.py
@@ -95,12 +97,16 @@ def fetch_cboe_contracts(sym: str) -> tuple[list[dict], float | None, str]:
         bid = float(o.get("bid") or 0)
         ask = float(o.get("ask") or 0)
         oi = int(float(o.get("open_interest") or 0))
+        turnover = float(o.get("turnover") or o.get("trade_value") or 0)
         rows.append({
             "expiry": exp,
+            "type": "CALL" if m.group(3) == "C" else "PUT",
             "strike": strike,
-            "right": m.group(3),
-            "oi": oi,
-            "last": chosen_price(last, bid, ask),
+            "open_interest": oi,
+            "last_price": chosen_price(last, bid, ask),
+            "multiplier": 100,
+            "volume": int(float(o.get("volume") or 0)),
+            "turnover": chains.numish(turnover) if turnover > 0 else 0,
         })
     if not rows:
         raise RuntimeError(f"{sym}: no CBOE contracts")
@@ -156,10 +162,13 @@ def fetch_hk_contracts(sym: str) -> tuple[list[dict], float | None, str]:
                 oi = int(chains.comma_num(q.get("oi")))
                 rows.append({
                     "expiry": exp,
+                    "type": "CALL" if right == "C" else "PUT",
                     "strike": chains.numish(strike),
-                    "right": right,
-                    "oi": oi,
-                    "last": chosen_price(last, bid, ask),
+                    "open_interest": oi,
+                    "last_price": chosen_price(last, bid, ask),
+                    "multiplier": None,
+                    "volume": int(chains.comma_num(q.get("vo"))),
+                    "turnover": 0,
                 })
     if not rows:
         raise RuntimeError(f"{sym}: no HKEX contracts")
@@ -181,6 +190,10 @@ def write_snapshot(page_sym: str, rows: list[dict], spot: float | None, as_of: s
         i = text.find(marker)
         if i >= 0:
             multiplier = int(text[i + len(marker):].split(",", 1)[0].strip())
+    for row in contracts:
+        row["multiplier"] = row.get("multiplier") or multiplier
+        row.setdefault("volume", 0)
+        row.setdefault("turnover", 0)
     payload = {
         "symbol": page_sym,
         "aliases": ALIASES.get(page_sym, [page_sym]),
@@ -192,14 +205,21 @@ def write_snapshot(page_sym: str, rows: list[dict], spot: float | None, as_of: s
         "multiplier": multiplier,
         "asOf": as_of,
         "source": source,
-        "windowDays": WINDOW_DAYS,
-        "priceField": "last, else mid",
-        "definition": "未平倉 × 期權價 × 合約乘數",
+        "defaultDefinition": "turnover",
         "expiries": expiries,
         "contracts": contracts,
     }
     OUT.mkdir(parents=True, exist_ok=True)
     path = OUT / f"{page_sym}.json"
+    if path.exists():
+        try:
+            old = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            old = {}
+        old_turnover = any(float(c.get("turnover") or 0) > 0 for c in old.get("contracts") or [])
+        new_turnover = any(float(c.get("turnover") or 0) > 0 for c in contracts)
+        if old_turnover and not new_turnover:
+            raise RuntimeError(f"{page_sym}: source has no turnover; keeping existing snapshot")
     path.write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     print(f"{page_sym} {path.stat().st_size} bytes  {as_of}  {len(expiries)} expiries  {len(contracts)} contracts  {source}")
     return {
@@ -248,8 +268,7 @@ def main(argv: list[str]) -> int:
     (OUT / "index.json").write_text(json.dumps({
         "generated": datetime.now(HKT).strftime("%Y-%m-%d %H:%M HKT"),
         "source": " + ".join(s for s in sources if s) or "CBOE delayed + HKEX delayed",
-        "windowDays": WINDOW_DAYS,
-        "definition": "未平倉 × 期權價 × 合約乘數",
+        "defaultDefinition": "turnover",
         "symbols": dict(sorted(meta.items())),
     }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     if failed:

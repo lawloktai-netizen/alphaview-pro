@@ -1,4 +1,4 @@
-/* 價格流向：讀取靜態期權快照，按行使價匯總未平倉金額。 */
+/* 價格流向：讀取靜態期權快照，按行使價匯總成交額或未平倉金額。 */
 (function () {
   'use strict';
 
@@ -9,7 +9,12 @@
     putOtm: '#F9A8D4'
   };
 
-  var state = { index: null, current: null };
+  var state = {
+    index: null,
+    current: null,
+    expiry: '全部',
+    definition: 'turnover'
+  };
 
   function $(id) { return document.getElementById(id); }
 
@@ -42,22 +47,71 @@
     return symbol + '.json';
   }
 
-  function moneyOf(contract, multiplier) {
-    var oi = num(contract.oi);
-    var last = num(contract.last);
-    if (!(oi > 0) || !(last > 0) || !(multiplier > 0)) return 0;
-    return oi * last * multiplier;
+  function contractRight(c) {
+    var t = String(c.type || c.right || '').toUpperCase();
+    if (t === 'C' || t === 'CALL') return 'CALL';
+    if (t === 'P' || t === 'PUT') return 'PUT';
+    return '';
   }
 
-  function aggregate(snapshot) {
+  function moneyOf(contract, definition) {
+    if (definition === 'oi') {
+      var oi = num(contract.open_interest != null ? contract.open_interest : contract.oi);
+      var last = num(contract.last_price != null ? contract.last_price : contract.last);
+      var mult = num(contract.multiplier) || 100;
+      if (!(oi > 0) || !(last > 0) || !(mult > 0)) return 0;
+      return oi * last * mult;
+    }
+    var turnover = num(contract.turnover);
+    return turnover > 0 ? turnover : 0;
+  }
+
+  function parseDay(iso) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
+    if (!m) return null;
+    return new Date(Date.UTC(+m[1], +m[2] - 1, +m[3]));
+  }
+
+  function isUsMonthly(iso) {
+    var d = parseDay(iso);
+    if (!d) return false;
+    return d.getUTCDay() === 5 && d.getUTCDate() >= 15 && d.getUTCDate() <= 21;
+  }
+
+  function isHkMonthly(iso) {
+    var d = parseDay(iso);
+    if (!d) return false;
+    var y = d.getUTCFullYear();
+    var m = d.getUTCMonth();
+    var last = new Date(Date.UTC(y, m + 1, 0));
+    while (last.getUTCDay() === 0 || last.getUTCDay() === 6) last.setUTCDate(last.getUTCDate() - 1);
+    var prev = new Date(last.getTime());
+    prev.setUTCDate(prev.getUTCDate() - 1);
+    while (prev.getUTCDay() === 0 || prev.getUTCDay() === 6) prev.setUTCDate(prev.getUTCDate() - 1);
+    return d.getTime() === prev.getTime();
+  }
+
+  function defaultExpiry(snapshot) {
+    var expiries = snapshot.expiries || [];
+    if (snapshot.defaultExpiry && (snapshot.defaultExpiry === '全部' || expiries.indexOf(snapshot.defaultExpiry) >= 0)) {
+      return snapshot.defaultExpiry;
+    }
+    var monthlies = expiries.filter(function (e) {
+      return snapshot.market === 'HK' ? isHkMonthly(e) : isUsMonthly(e);
+    });
+    if (monthlies.length) return monthlies.slice().sort()[0];
+    return '全部';
+  }
+
+  function aggregate(snapshot, expiry, definition) {
     var spot = num(snapshot.spot);
-    var multiplier = num(snapshot.multiplier) || 100;
     var byStrike = {};
     var usable = 0;
     (snapshot.contracts || []).forEach(function (c) {
+      if (expiry !== '全部' && c.expiry !== expiry) return;
       var strike = num(c.strike);
       if (!(strike > 0)) return;
-      var money = moneyOf(c, multiplier);
+      var money = moneyOf(c, definition);
       if (!(money > 0)) return;
       usable += 1;
       var row = byStrike[strike] || (byStrike[strike] = {
@@ -65,12 +119,12 @@
         callItm: 0, callOtm: 0, putItm: 0, putOtm: 0,
         call: 0, put: 0, total: 0
       });
-      var right = String(c.right || c.type || '').toUpperCase();
-      if (right === 'C' || right === 'CALL') {
+      var right = contractRight(c);
+      if (right === 'CALL') {
         if (strike < spot) row.callItm += money;
         else row.callOtm += money;
         row.call += money;
-      } else if (right === 'P' || right === 'PUT') {
+      } else if (right === 'PUT') {
         if (strike > spot) row.putItm += money;
         else row.putOtm += money;
         row.put += money;
@@ -80,12 +134,11 @@
     var allRows = Object.keys(byStrike).map(function (k) { return byStrike[k]; })
       .filter(function (r) { return r.total > 0; })
       .sort(function (a, b) { return b.strike - a.strike; });
-    var rows = allRows;
-    var totalPut = rows.reduce(function (s, r) { return s + r.put; }, 0);
-    var totalCall = rows.reduce(function (s, r) { return s + r.call; }, 0);
+    var totalPut = allRows.reduce(function (s, r) { return s + r.put; }, 0);
+    var totalCall = allRows.reduce(function (s, r) { return s + r.call; }, 0);
     var maxPut = null;
     var maxCall = null;
-    rows.forEach(function (r) {
+    allRows.forEach(function (r) {
       if (!maxPut || r.put > maxPut.put) maxPut = r;
       if (!maxCall || r.call > maxCall.call) maxCall = r;
     });
@@ -100,15 +153,12 @@
     });
     return {
       spot: spot,
-      multiplier: multiplier,
       rows: shown,
-      allCount: allRows.length,
       usable: usable,
       totalPut: totalPut,
       totalCall: totalCall,
       maxPut: maxPutRow,
-      maxCall: maxCallRow,
-      band: band
+      maxCall: maxCallRow
     };
   }
 
@@ -118,6 +168,23 @@
     if (v >= 1e8) return sign + (v / 1e8).toFixed(2) + ' 億';
     if (v >= 1e4) return sign + (v / 1e4).toFixed(1) + ' 萬';
     return sign + Math.round(v).toLocaleString('zh-HK');
+  }
+
+  function fmtSpot(n) {
+    return num(n).toFixed(2);
+  }
+
+  function displayAsOf(raw) {
+    var s = String(raw || '');
+    var m = s.match(/(\d{4}-\d{2}-\d{2} \d{2}:\d{2})(?::\d{2})?\s*(HKT)?/);
+    if (!m) return s || '—';
+    return m[1] + (m[2] ? ' HKT' : '');
+  }
+
+  function displaySource(raw) {
+    var s = String(raw || '快照');
+    if (/futu/i.test(s)) return 'Futu';
+    return s;
   }
 
   function fmtStrike(n) {
@@ -131,6 +198,10 @@
     if (Math.abs(pct) < 0.05) return '與現價相同';
     var abs = Math.abs(pct).toFixed(1);
     return pct > 0 ? ('只高現價' + abs + '%') : ('只低現價' + abs + '%');
+  }
+
+  function definitionLabel(definition) {
+    return definition === 'oi' ? '未平倉 × 期權價' : '成交額';
   }
 
   function setStatus(html, isErr) {
@@ -158,7 +229,27 @@
     });
   }
 
-  function renderChart(snapshot, agg) {
+  function fillExpirySelect(snapshot) {
+    var sel = $('expiry');
+    var expiries = snapshot.expiries || [];
+    sel.innerHTML = '';
+    var all = document.createElement('option');
+    all.value = '全部';
+    all.textContent = '全部';
+    sel.appendChild(all);
+    expiries.forEach(function (e) {
+      var opt = document.createElement('option');
+      opt.value = e;
+      opt.textContent = e;
+      sel.appendChild(opt);
+    });
+    if (state.expiry !== '全部' && expiries.indexOf(state.expiry) < 0) state.expiry = defaultExpiry(snapshot);
+    sel.value = state.expiry;
+    $('definition').value = state.definition;
+    $('controls').hidden = false;
+  }
+
+  function renderChart(agg) {
     var svg = $('chart');
     var rows = agg.rows;
     var width = 360;
@@ -204,7 +295,8 @@
     });
     if (spotY != null) {
       parts.push('<line x1="' + left + '" y1="' + spotY + '" x2="' + (width - right) + '" y2="' + spotY + '" stroke="#94A3B8" stroke-dasharray="3 3"/>');
-      parts.push('<text x="' + (width - right) + '" y="' + (spotY - 2) + '" text-anchor="end" font-size="9" fill="#475569">現價 ' + spot + '</text>');
+      parts.push('<rect x="' + (width - 78) + '" y="' + (spotY - 12) + '" width="70" height="12" fill="#fff"/>');
+      parts.push('<text x="' + (width - right) + '" y="' + (spotY - 3) + '" text-anchor="end" font-size="9" fill="#475569">現價 ' + fmtSpot(spot) + '</text>');
     }
     parts.push('<text x="' + left + '" y="' + (height - 6) + '" font-size="9" fill="#94A3B8">金額</text>');
     svg.innerHTML = parts.join('');
@@ -229,48 +321,52 @@
     box.innerHTML = html;
   }
 
-  function renderSnapshot(snapshot) {
-    state.current = snapshot;
-    var agg = aggregate(snapshot);
+  function renderCurrent() {
+    var snapshot = state.current;
+    if (!snapshot) return;
+    var agg = aggregate(snapshot, state.expiry, state.definition);
     $('result').hidden = false;
     $('nameLine').textContent = (snapshot.name || '') + ' ' + (snapshot.symbol || '');
-    $('spotLine').textContent = (snapshot.currency === 'HKD' ? 'HK$' : '$') + num(snapshot.spot).toFixed(2);
-    $('asofLine').innerHTML = '數據時間 <b>' + (snapshot.asOf || '—') + '</b>';
-    $('spotAsofLine').innerHTML = snapshot.spotAsOf ? ('現價時間 <b>' + snapshot.spotAsOf + '</b>') : '';
-    $('sourceLine').innerHTML = '來源 <b>' + (snapshot.source || '快照') + '</b>';
-    $('windowLine').textContent = '匯總到期日距今 ' + (snapshot.windowDays || 40) + ' 日內的合約，合約乘數 ' + (snapshot.multiplier || 100);
-    var priceNote = snapshot.priceField === 'last, else mid'
-      ? '期權價優先用最後成交價，沒有成交價時改用買賣中間價。'
-      : '期權價用最後成交價。';
-    $('defLine').textContent = '定義：' + (snapshot.definition || '未平倉 × 期權價 × 合約乘數')
-      + '。認購價內為行使價低於現價，認沽價內為行使價高於現價。' + priceNote
-      + '未平倉或期權價缺失的合約不計入。';
+    $('spotLine').textContent = (snapshot.currency === 'HKD' ? 'HK$' : '$') + fmtSpot(snapshot.spot);
+    $('asofLine').innerHTML = '數據時間 <b>' + displayAsOf(snapshot.asOf) + '</b>';
+    $('sourceLine').innerHTML = '來源 <b>' + displaySource(snapshot.source) + '</b>';
+    $('viewLine').innerHTML = '正在顯示 <b>' + definitionLabel(state.definition) + '</b>　到期日 <b>'
+      + (state.expiry === '全部' ? '全部（快照內到期日合計）' : state.expiry) + '</b>';
+    var defText = state.definition === 'oi'
+      ? '定義：未平倉 × 期權價 × 合約乘數。期權價用快照內的最後成交價。'
+      : '定義：成交額。使用快照內各合約的成交額，按行使價加總。';
+    $('defLine').textContent = defText
+      + '認購價內為行使價低於現價，認沽價內為行使價高於現價。'
+      + (state.expiry === '全部' ? '全部是把快照內各到期日加總。' : ('只計到期日 ' + state.expiry + '。'));
     renderChips(snapshot.symbol);
+    fillExpirySelect(snapshot);
     if (!agg.rows.length) {
       $('chartCard').hidden = true;
-      setStatus('<strong>未能繪製價格流向</strong>這份快照沒有可用的未平倉或期權價，因此不顯示圖表。', true);
+      setStatus('<strong>未能繪製價格流向</strong>這個到期日與金額定義沒有可用數字，因此不顯示圖表。', true);
       return;
     }
     setStatus('');
     $('chartCard').hidden = false;
-    renderChart(snapshot, agg);
+    renderChart(agg);
     renderNotes(snapshot, agg);
-    $('rangeLine').textContent = '圖上顯示現價上下 35% 內、以及 Put錢最多與 Call錢最多的行使價。金額仍按全部匯總合約計算。';
+    $('rangeLine').textContent = '圖上顯示現價上下 35% 內、以及 Put錢最多與 Call錢最多的行使價。標註與佔比按目前選擇的到期日和定義計算。';
   }
 
   function setQuery(symbol) {
     if (!history.replaceState) return;
-    var next = symbol ? ('?symbol=' + encodeURIComponent(symbol)) : location.pathname;
-    if (history.pushState && location.search !== (symbol ? ('?symbol=' + encodeURIComponent(symbol)) : '')) {
-      history.pushState(null, '', next);
-    } else {
-      history.replaceState(null, '', next);
-    }
+    var params = new URLSearchParams();
+    if (symbol) params.set('symbol', symbol);
+    if (state.expiry) params.set('expiry', state.expiry);
+    if (state.definition) params.set('def', state.definition);
+    var next = '?' + params.toString();
+    if (history.pushState && location.search !== next) history.pushState(null, '', next);
+    else history.replaceState(null, '', next);
   }
 
   function showUnavailable(symbol) {
     state.current = null;
     $('result').hidden = true;
+    $('controls').hidden = true;
     $('chartCard').hidden = true;
     renderChips('');
     if (!symbol) {
@@ -278,11 +374,22 @@
       return;
     }
     var known = Object.keys((state.index && state.index.symbols) || {}).join('、') || '暫無';
-    setStatus('<strong>未有此代號的期權快照</strong>「' + symbol + '」尚未提供含未平倉與期權價的快照，因此不顯示圖表，也不使用估算數字。目前可查看：' + known + '。', true);
+    setStatus('<strong>未有此代號的期權快照</strong>「' + symbol + '」尚未提供期權快照，因此不顯示圖表，也不使用估算數字。目前可查看：' + known + '。', true);
+    state.expiry = '';
+    state.definition = '';
     setQuery(symbol);
   }
 
-  function loadSymbol(raw) {
+  function applyQueryDefaults(snapshot) {
+    var params = new URLSearchParams(location.search);
+    var expiry = params.get('expiry');
+    var def = params.get('def');
+    state.definition = def === 'oi' ? 'oi' : 'turnover';
+    if (expiry === '全部' || (snapshot.expiries || []).indexOf(expiry) >= 0) state.expiry = expiry;
+    else state.expiry = defaultExpiry(snapshot);
+  }
+
+  function loadSymbol(raw, fromUrl) {
     var symbol = normalizeSymbol(raw);
     if (!symbol) {
       showUnavailable('');
@@ -297,8 +404,14 @@
       if (!snapshot || !Array.isArray(snapshot.contracts) || !(num(snapshot.spot) > 0)) {
         throw new Error('bad');
       }
+      state.current = snapshot;
+      if (fromUrl) applyQueryDefaults(snapshot);
+      else {
+        state.expiry = defaultExpiry(snapshot);
+        state.definition = 'turnover';
+      }
       setStatus('');
-      renderSnapshot(snapshot);
+      renderCurrent();
       $('symbol').value = snapshot.symbol || symbol;
       setQuery(snapshot.symbol || symbol);
     }).catch(function () {
@@ -316,17 +429,27 @@
       var params = new URLSearchParams(location.search);
       var initial = params.get('symbol') || '00700';
       $('symbol').value = initial;
-      loadSymbol(initial);
+      loadSymbol(initial, true);
     }).catch(function () {
       setStatus('<strong>未能讀取快照目錄</strong>價格流向需要 data/index.json。目前沒有可用數據。', true);
     });
   }
 
+  $('expiry').addEventListener('change', function () {
+    state.expiry = $('expiry').value;
+    renderCurrent();
+    if (state.current) setQuery(state.current.symbol);
+  });
+  $('definition').addEventListener('change', function () {
+    state.definition = $('definition').value === 'oi' ? 'oi' : 'turnover';
+    renderCurrent();
+    if (state.current) setQuery(state.current.symbol);
+  });
   window.addEventListener('popstate', function () {
     var params = new URLSearchParams(location.search);
     var symbol = params.get('symbol') || '00700';
     $('symbol').value = symbol;
-    loadSymbol(symbol);
+    loadSymbol(symbol, true);
   });
   $('go').addEventListener('click', function () { loadSymbol($('symbol').value); });
   $('symbol').addEventListener('keydown', function (ev) {

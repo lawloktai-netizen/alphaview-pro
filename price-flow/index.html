@@ -30,14 +30,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261222c">
+  <link rel="stylesheet" href="style.css?v=20261222e">
 </head>
 <body>
   <main class="wrap">
     <header>
       <a class="back" href="../">← Ricky's Investment</a>
       <h1>價格流向</h1>
-      <p class="lead">按行使價查看認購與認沽的未平倉金額。數據來自預先寫入的期權快照。</p>
+      <p class="lead">按行使價查看認購與認沽金額。預設用成交額。數據來自預先寫入的期權快照。</p>
     </header>
 
     <section class="card">
@@ -51,13 +51,25 @@
         <option value="NVDA"></option>
       </datalist>
       <div class="chips" id="chips"></div>
+      <div class="controls" id="controls" hidden>
+        <div class="field">
+          <label for="expiry">到期日</label>
+          <select id="expiry"></select>
+        </div>
+        <div class="field">
+          <label for="definition">金額定義</label>
+          <select id="definition">
+            <option value="turnover">成交額</option>
+            <option value="oi">未平倉 × 期權價</option>
+          </select>
+        </div>
+      </div>
       <div class="meta" id="result" hidden>
         <div id="nameLine"></div>
         <div class="spot" id="spotLine"></div>
         <div id="asofLine"></div>
-        <div id="spotAsofLine"></div>
         <div id="sourceLine"></div>
-        <div id="windowLine"></div>
+        <div id="viewLine"></div>
       </div>
     </section>
 
@@ -82,6 +94,6 @@
 
     <footer>只讀公開市場快照。瀏覽器不會連接券商，也不會顯示持倉。</footer>
   </main>
-  <script src="app.js?v=20261222c"></script>
+  <script src="app.js?v=20261222e"></script>
 </body>
 </html>
