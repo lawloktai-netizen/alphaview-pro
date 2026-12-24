@@ -1,2224 +1,3415 @@
 {
-  "generated": "2026-12-23T00:19:30 HKT",
-  "defaultDefinition": "turnover",
-  "groups": [
-    {
-      "id": "US",
-      "label": "美股"
-    },
-    {
-      "id": "HK",
-      "label": "港股"
-    },
-    {
-      "id": "INDEX",
-      "label": "指數"
-    },
-    {
-      "id": "BTC",
-      "label": "BTC"
-    },
-    {
-      "id": "GOLD",
-      "label": "黃金"
-    }
-  ],
-  "symbols": [
-    {
-      "id": "HK.00700",
-      "displayCode": "0700.HK",
-      "name": "騰訊控股",
-      "label": "騰訊控股",
-      "group": "HK",
-      "file": "HK.00700.json",
-      "aliases": [
-        "HK.00700",
-        "0700.HK",
-        "00700",
-        "700",
-        "00700.HK",
-        "700.HK"
-      ],
-      "status": "ok",
-      "noOptions": false,
-      "hasSnapshot": true,
-      "source": "HKEX DTOP (SEOCH stock options) 2026-12-22",
-      "sourceAsOf": "2026-12-22 (HKEX DTOP report date; file generated 2026-12-22 20:35 HKT)"
-    },
-    {
-      "id": "HK.00883",
-      "displayCode": "0883.HK",
-      "name": "中國海洋石油",
-      "label": "中國海洋石油",
-      "group": "HK",
-      "file": "HK.00883.json",
-      "aliases": [
-        "HK.00883",
-        "0883.HK",
-        "00883",
-        "883",
-        "00883.HK",
-        "883.HK"
-      ],
-      "status": "ok",
-      "noOptions": false,
-      "hasSnapshot": true,
-      "source": "HKEX DTOP (SEOCH stock options) 2026-12-22",
-      "sourceAsOf": "2026-12-22 (HKEX DTOP report date; file generated 2026-12-22 20:35 HKT)"
-    },
-    {
-      "id": "HK.02800",
-      "displayCode": "2800.HK",
-      "name": "盈富基金",
-      "label": "盈富基金",
-      "group": "HK",
-      "file": "HK.02800.json",
-      "aliases": [
-        "HK.02800",
-        "2800.HK",
-        "02800",
-        "2800",
-        "02800.HK"
-      ],
-      "status": "ok",
-      "noOptions": false,
-      "hasSnapshot": true,
-      "source": "HKEX DTOP (SEOCH stock options) 2026-12-22",
-      "sourceAsOf": "2026-12-22 (HKEX DTOP report date; file generated 2026-12-22 20:35 HKT)"
-    },
-    {
-      "id": "HK.02828",
-      "displayCode": "2828.HK",
-      "name": "恒生中國企業",
-      "label": "恒生中國企業",
-      "group": "HK",
-      "file": "HK.02828.json",
-      "aliases": [
-        "HK.02828",
-        "2828.HK",
-        "02828",
-        "2828",
-        "02828.HK"
-      ],
-      "status": "ok",
-      "noOptions": false,
-      "hasSnapshot": true,
-      "source": "HKEX DTOP (SEOCH stock options) 2026-12-22",
-      "sourceAsOf": "2026-12-22 (HKEX DTOP report date; file generated 2026-12-22 20:35 HKT)"
-    },
-    {
-      "id": "HK.03033",
-      "displayCode": "3033.HK",
-      "name": "恒生科技",
-      "label": "恒生科技",
-      "group": "HK",
-      "file": "HK.03033.json",
-      "aliases": [
-        "HK.03033",
-        "3033.HK",
-        "03033",
-        "3033",
-        "03033.HK"
-      ],
-      "status": "ok",
-      "noOptions": false,
-      "hasSnapshot": true,
-      "source": "HKEX DTOP (SEOCH stock options) 2026-12-22",
-      "sourceAsOf": "2026-12-22 (HKEX DTOP report date; file generated 2026-12-22 20:35 HKT)"
-    },
-    {
-      "id": "HK.02823",
-      "displayCode": "2823.HK",
-      "name": "安碩A50",
-      "label": "安碩A50",
-      "group": "HK",
-      "file": "HK.02823.json",
-      "aliases": [
-        "HK.02823",
-        "2823.HK",
-        "02823",
-        "2823",
-        "02823.HK"
-      ],
-      "status": "ok",
-      "noOptions": false,
-      "hasSnapshot": true,
-      "source": "HKEX DTOP (SEOCH stock options) 2026-12-22",
-      "sourceAsOf": "2026-12-22 (HKEX DTOP report date; file generated 2026-12-22 20:35 HKT)"
-    },
-    {
-      "id": "HK.01398",
-      "displayCode": "1398.HK",
-      "name": "工商銀行",
-      "label": "工商銀行",
-      "group": "HK",
-      "file": "HK.01398.json",
-      "aliases": [
-        "HK.01398",
-        "1398.HK",
-        "01398",
-        "1398",
-        "01398.HK"
-      ],
-      "status": "ok",
-      "noOptions": false,
-      "hasSnapshot": true,
-      "source": "HKEX DTOP (SEOCH stock options) 2026-12-22",
-      "sourceAsOf": "2026-12-22 (HKEX DTOP report date; file generated 2026-12-22 20:35 HKT)"
-    },
-    {
-      "id": "HK.01288",
-      "displayCode": "1288.HK",
-      "name": "農業銀行",
-      "label": "農業銀行",
-      "group": "HK",
-      "file": "HK.01288.json",
-      "aliases": [
-        "HK.01288",
-        "1288.HK",
-        "01288",
-        "1288",
-        "01288.HK"
-      ],
-      "status": "ok",
-      "noOptions": false,
-      "hasSnapshot": true,
-      "source": "HKEX DTOP (SEOCH stock options) 2026-12-22",
-      "sourceAsOf": "2026-12-22 (HKEX DTOP report date; file generated 2026-12-22 20:35 HKT)"
-    },
-    {
-      "id": "HK.00939",
-      "displayCode": "0939.HK",
-      "name": "建設銀行",
-      "label": "建設銀行",
-      "group": "HK",
-      "file": "HK.00939.json",
-      "aliases": [
-        "HK.00939",
-        "0939.HK",
-        "00939",
-        "939",
-        "00939.HK",
-        "939.HK"
-      ],
-      "status": "ok",
-      "noOptions": false,
-      "hasSnapshot": true,
-      "source": "HKEX DTOP (SEOCH stock options) 2026-12-22",
-      "sourceAsOf": "2026-12-22 (HKEX DTOP report date; file generated 2026-12-22 20:35 HKT)"
-    },
-    {
-      "id": "HK.00857",
-      "displayCode": "0857.HK",
-      "name": "中國石油股份",
-      "label": "中國石油股份",
-      "group": "HK",
-      "file": "HK.00857.json",
-      "aliases": [
-        "HK.00857",
-        "0857.HK",
-        "00857",
-        "857",
-        "00857.HK",
-        "857.HK"
-      ],
-      "status": "ok",
-      "noOptions": false,
-      "hasSnapshot": true,
-      "source": "HKEX DTOP (SEOCH stock options) 2026-12-22",
-      "sourceAsOf": "2026-12-22 (HKEX DTOP report date; file generated 2026-12-22 20:35 HKT)"
-    },
-    {
-      "id": "HK.03988",
-      "displayCode": "3988.HK",
-      "name": "中國銀行",
-      "label": "中國銀行",
-      "group": "HK",
-      "file": "HK.03988.json",
-      "aliases": [
-        "HK.03988",
-        "3988.HK",
-        "03988",
-        "3988",
-        "03988.HK"
-      ],
-      "status": "ok",
-      "noOptions": false,
-      "hasSnapshot": true,
-      "source": "HKEX DTOP (SEOCH stock options) 2026-12-22",
-      "sourceAsOf": "2026-12-22 (HKEX DTOP report date; file generated 2026-12-22 20:35 HKT)"
-    },
-    {
-      "id": "HK.00005",
-      "displayCode": "0005.HK",
-      "name": "匯豐控股",
-      "label": "匯豐控股",
-      "group": "HK",
-      "file": "HK.00005.json",
-      "aliases": [
-        "HK.00005",
-        "0005.HK",
-        "00005",
-        "5",
-        "00005.HK",
-        "5.HK"
-      ],
-      "status": "ok",
-      "noOptions": false,
-      "hasSnapshot": true,
-      "source": "HKEX DTOP (SEOCH stock options) 2026-12-22",
-      "sourceAsOf": "2026-12-22 (HKEX DTOP report date; file generated 2026-12-22 20:35 HKT)"
-    },
-    {
-      "id": "HK.09988",
-      "displayCode": "9988.HK",
-      "name": "阿里巴巴-SW",
-      "label": "阿里巴巴-SW",
-      "group": "HK",
-      "file": "HK.09988.json",
-      "aliases": [
-        "HK.09988",
-        "9988.HK",
-        "09988",
-        "9988",
-        "09988.HK"
-      ],
-      "status": "ok",
-      "noOptions": false,
-      "hasSnapshot": true,
-      "source": "HKEX DTOP (SEOCH stock options) 2026-12-22",
-      "sourceAsOf": "2026-12-22 (HKEX DTOP report date; file generated 2026-12-22 20:35 HKT)"
-    },
-    {
-      "id": "HK.00941",
-      "displayCode": "0941.HK",
-      "name": "中國移動",
-      "label": "中國移動",
-      "group": "HK",
-      "file": "HK.00941.json",
-      "aliases": [
-        "HK.00941",
-        "0941.HK",
-        "00941",
-        "941",
-        "00941.HK",
-        "941.HK"
-      ],
-      "status": "ok",
-      "noOptions": false,
-      "hasSnapshot": true,
-      "source": "HKEX DTOP (SEOCH stock options) 2026-12-22",
-      "sourceAsOf": "2026-12-22 (HKEX DTOP report date; file generated 2026-12-22 20:35 HKT)"
-    },
-    {
-      "id": "HK.03968",
-      "displayCode": "3968.HK",
-      "name": "招商銀行",
-      "label": "招商銀行",
-      "group": "HK",
-      "file": "HK.03968.json",
-      "aliases": [
-        "HK.03968",
-        "3968.HK",
-        "03968",
-        "3968",
-        "03968.HK"
-      ],
-      "status": "ok",
-      "noOptions": false,
-      "hasSnapshot": true,
-      "source": "HKEX DTOP (SEOCH stock options) 2026-12-22",
-      "sourceAsOf": "2026-12-22 (HKEX DTOP report date; file generated 2026-12-22 20:35 HKT)"
-    },
-    {
-      "id": "HK.01088",
-      "displayCode": "1088.HK",
-      "name": "中國神華",
-      "label": "中國神華",
-      "group": "HK",
-      "file": "HK.01088.json",
-      "aliases": [
-        "HK.01088",
-        "1088.HK",
-        "01088",
-        "1088",
-        "01088.HK"
-      ],
-      "status": "ok",
-      "noOptions": false,
-      "hasSnapshot": true,
-      "source": "HKEX DTOP (SEOCH stock options) 2026-12-22",
-      "sourceAsOf": "2026-12-22 (HKEX DTOP report date; file generated 2026-12-22 20:35 HKT)"
-    },
-    {
-      "id": "HK.03750",
-      "displayCode": "3750.HK",
-      "name": "寧德時代",
-      "label": "寧德時代",
-      "group": "HK",
-      "file": "HK.03750.json",
-      "aliases": [
-        "HK.03750",
-        "3750.HK",
-        "03750",
-        "3750",
-        "03750.HK"
-      ],
-      "status": "ok",
-      "noOptions": false,
-      "hasSnapshot": true,
-      "source": "HKEX DTOP (SEOCH stock options) 2026-12-22",
-      "sourceAsOf": "2026-12-22 (HKEX DTOP report date; file generated 2026-12-22 20:35 HKT)"
-    },
-    {
-      "id": "HK.02318",
-      "displayCode": "2318.HK",
-      "name": "中國平安",
-      "label": "中國平安",
-      "group": "HK",
-      "file": "HK.02318.json",
-      "aliases": [
-        "HK.02318",
-        "2318.HK",
-        "02318",
-        "2318",
-        "02318.HK"
-      ],
-      "status": "ok",
-      "noOptions": false,
-      "hasSnapshot": true,
-      "source": "HKEX DTOP (SEOCH stock options) 2026-12-22",
-      "sourceAsOf": "2026-12-22 (HKEX DTOP report date; file generated 2026-12-22 20:35 HKT)"
-    },
-    {
-      "id": "HK.02628",
-      "displayCode": "2628.HK",
-      "name": "中國人壽",
-      "label": "中國人壽",
-      "group": "HK",
-      "file": "HK.02628.json",
-      "aliases": [
-        "HK.02628",
-        "2628.HK",
-        "02628",
-        "2628",
-        "02628.HK"
-      ],
-      "status": "ok",
-      "noOptions": false,
-      "hasSnapshot": true,
-      "source": "HKEX DTOP (SEOCH stock options) 2026-12-22",
-      "sourceAsOf": "2026-12-22 (HKEX DTOP report date; file generated 2026-12-22 20:35 HKT)"
-    },
-    {
-      "id": "HK.03328",
-      "displayCode": "3328.HK",
-      "name": "交通銀行",
-      "label": "交通銀行",
-      "group": "HK",
-      "file": "HK.03328.json",
-      "aliases": [
-        "HK.03328",
-        "3328.HK",
-        "03328",
-        "3328",
-        "03328.HK"
-      ],
-      "status": "ok",
-      "noOptions": false,
-      "hasSnapshot": true,
-      "source": "HKEX DTOP (SEOCH stock options) 2026-12-22",
-      "sourceAsOf": "2026-12-22 (HKEX DTOP report date; file generated 2026-12-22 20:35 HKT)"
-    },
-    {
-      "id": "HK.00300",
-      "displayCode": "0300.HK",
-      "name": "美的集團",
-      "label": "美的集團",
-      "group": "HK",
-      "file": "HK.00300.json",
-      "aliases": [
-        "HK.00300",
-        "0300.HK",
-        "00300",
-        "300",
-        "00300.HK",
-        "300.HK"
-      ],
-      "status": "ok",
-      "noOptions": false,
-      "hasSnapshot": true,
-      "source": "HKEX DTOP (SEOCH stock options) 2026-12-22",
-      "sourceAsOf": "2026-12-22 (HKEX DTOP report date; file generated 2026-12-22 20:35 HKT)"
-    },
-    {
-      "id": "HK.01299",
-      "displayCode": "1299.HK",
-      "name": "友邦保險",
-      "label": "友邦保險",
-      "group": "HK",
-      "file": "HK.01299.json",
-      "aliases": [
-        "HK.01299",
-        "1299.HK",
-        "01299",
-        "1299",
-        "01299.HK"
-      ],
-      "status": "ok",
-      "noOptions": false,
-      "hasSnapshot": true,
-      "source": "HKEX DTOP (SEOCH stock options) 2026-12-22",
-      "sourceAsOf": "2026-12-22 (HKEX DTOP report date; file generated 2026-12-22 20:35 HKT)"
-    },
-    {
-      "id": "HK.00386",
-      "displayCode": "0386.HK",
-      "name": "中國石油化工股份",
-      "label": "中國石油化工股份",
-      "group": "HK",
-      "file": "HK.00386.json",
-      "aliases": [
-        "HK.00386",
-        "0386.HK",
-        "00386",
-        "386",
-        "00386.HK",
-        "386.HK"
-      ],
-      "status": "ok",
-      "noOptions": false,
-      "hasSnapshot": true,
-      "source": "HKEX DTOP (SEOCH stock options) 2026-12-22",
-      "sourceAsOf": "2026-12-22 (HKEX DTOP report date; file generated 2026-12-22 20:35 HKT)"
-    },
-    {
-      "id": "HK.02899",
-      "displayCode": "2899.HK",
-      "name": "紫金礦業",
-      "label": "紫金礦業",
-      "group": "HK",
-      "file": "HK.02899.json",
-      "aliases": [
-        "HK.02899",
-        "2899.HK",
-        "02899",
-        "2899",
-        "02899.HK"
-      ],
-      "status": "ok",
-      "noOptions": false,
-      "hasSnapshot": true,
-      "source": "HKEX DTOP (SEOCH stock options) 2026-12-22",
-      "sourceAsOf": "2026-12-22 (HKEX DTOP report date; file generated 2026-12-22 20:35 HKT)"
-    },
-    {
-      "id": "HK.00981",
-      "displayCode": "0981.HK",
-      "name": "中芯國際",
-      "label": "中芯國際",
-      "group": "HK",
-      "file": "HK.00981.json",
-      "aliases": [
-        "HK.00981",
-        "0981.HK",
-        "00981",
-        "981",
-        "00981.HK",
-        "981.HK"
-      ],
-      "status": "ok",
-      "noOptions": false,
-      "hasSnapshot": true,
-      "source": "HKEX DTOP (SEOCH stock options) 2026-12-22",
-      "sourceAsOf": "2026-12-22 (HKEX DTOP report date; file generated 2026-12-22 20:35 HKT)"
-    },
-    {
-      "id": "HK.03308",
-      "displayCode": "3308.HK",
-      "name": "中際旭創",
-      "label": "中際旭創",
-      "group": "HK",
-      "file": "HK.03308.json",
-      "aliases": [
-        "HK.03308",
-        "3308.HK",
-        "03308",
-        "3308",
-        "03308.HK"
-      ],
-      "status": "ok",
-      "noOptions": false,
-      "hasSnapshot": true,
-      "source": "HKEX DTOP (SEOCH stock options) 2026-12-22",
-      "sourceAsOf": "2026-12-22 (HKEX DTOP report date; file generated 2026-12-22 20:35 HKT)"
-    },
-    {
-      "id": "HK.01810",
-      "displayCode": "1810.HK",
-      "name": "小米集團-W",
-      "label": "小米集團-W",
-      "group": "HK",
-      "file": "HK.01810.json",
-      "aliases": [
-        "HK.01810",
-        "1810.HK",
-        "01810",
-        "1810",
-        "01810.HK"
-      ],
-      "status": "ok",
-      "noOptions": false,
-      "hasSnapshot": true,
-      "source": "HKEX DTOP (SEOCH stock options) 2026-12-22",
-      "sourceAsOf": "2026-12-22 (HKEX DTOP report date; file generated 2026-12-22 20:35 HKT)"
-    },
-    {
-      "id": "HK.00728",
-      "displayCode": "0728.HK",
-      "name": "中國電信",
-      "label": "中國電信",
-      "group": "HK",
-      "file": "HK.00728.json",
-      "aliases": [
-        "HK.00728",
-        "0728.HK",
-        "00728",
-        "728",
-        "00728.HK",
-        "728.HK"
-      ],
-      "status": "ok",
-      "noOptions": false,
-      "hasSnapshot": true,
-      "source": "HKEX DTOP (SEOCH stock options) 2026-12-22",
-      "sourceAsOf": "2026-12-22 (HKEX DTOP report date; file generated 2026-12-22 20:35 HKT)"
-    },
-    {
-      "id": "HK.01211",
-      "displayCode": "1211.HK",
-      "name": "比亞迪股份",
-      "label": "比亞迪股份",
-      "group": "HK",
-      "file": "HK.01211.json",
-      "aliases": [
-        "HK.01211",
-        "1211.HK",
-        "01211",
-        "1211",
-        "01211.HK"
-      ],
-      "status": "ok",
-      "noOptions": false,
-      "hasSnapshot": true,
-      "source": "HKEX DTOP (SEOCH stock options) 2026-12-22",
-      "sourceAsOf": "2026-12-22 (HKEX DTOP report date; file generated 2026-12-22 20:35 HKT)"
-    },
-    {
-      "id": "HK.00998",
-      "displayCode": "0998.HK",
-      "name": "中信銀行",
-      "label": "中信銀行",
-      "group": "HK",
-      "file": "HK.00998.json",
-      "aliases": [
-        "HK.00998",
-        "0998.HK",
-        "00998",
-        "998",
-        "00998.HK",
-        "998.HK"
-      ],
-      "status": "ok",
-      "noOptions": false,
-      "hasSnapshot": true,
-      "source": "HKEX DTOP (SEOCH stock options) 2026-12-22",
-      "sourceAsOf": "2026-12-22 (HKEX DTOP report date; file generated 2026-12-22 20:35 HKT)"
-    },
-    {
-      "id": "HK.01658",
-      "displayCode": "1658.HK",
-      "name": "郵儲銀行",
-      "label": "郵儲銀行",
-      "group": "HK",
-      "file": "HK.01658.json",
-      "aliases": [
-        "HK.01658",
-        "1658.HK",
-        "01658",
-        "1658",
-        "01658.HK"
-      ],
-      "status": "ok",
-      "noOptions": false,
-      "hasSnapshot": true,
-      "source": "HKEX DTOP (SEOCH stock options) 2026-12-22",
-      "sourceAsOf": "2026-12-22 (HKEX DTOP report date; file generated 2026-12-22 20:35 HKT)"
-    },
-    {
-      "id": "HK.00945",
-      "displayCode": "0945.HK",
-      "name": "宏利金融-S",
-      "label": "宏利金融-S",
-      "group": "HK",
-      "file": "HK.00945.json",
-      "aliases": [
-        "HK.00945",
-        "0945.HK",
-        "00945",
-        "945",
-        "00945.HK",
-        "945.HK"
-      ],
-      "status": "no_options",
-      "noOptions": true,
-      "hasSnapshot": false,
-      "source": null,
-      "sourceAsOf": null
-    },
-    {
-      "id": "HK.02359",
-      "displayCode": "2359.HK",
-      "name": "藥明康德",
-      "label": "藥明康德",
-      "group": "HK",
-      "file": "HK.02359.json",
-      "aliases": [
-        "HK.02359",
-        "2359.HK",
-        "02359",
-        "2359",
-        "02359.HK"
-      ],
-      "status": "ok",
-      "noOptions": false,
-      "hasSnapshot": true,
-      "source": "HKEX DTOP (SEOCH stock options) 2026-12-22",
-      "sourceAsOf": "2026-12-22 (HKEX DTOP report date; file generated 2026-12-22 20:35 HKT)"
-    },
-    {
-      "id": "HK.09999",
-      "displayCode": "9999.HK",
-      "name": "網易-S",
-      "label": "網易-S",
-      "group": "HK",
-      "file": "HK.09999.json",
-      "aliases": [
-        "HK.09999",
-        "9999.HK",
-        "09999",
-        "9999",
-        "09999.HK"
-      ],
-      "status": "ok",
-      "noOptions": false,
-      "hasSnapshot": true,
-      "source": "HKEX DTOP (SEOCH stock options) 2026-12-22",
-      "sourceAsOf": "2026-12-22 (HKEX DTOP report date; file generated 2026-12-22 20:35 HKT)"
-    },
-    {
-      "id": "HK.09633",
-      "displayCode": "9633.HK",
-      "name": "農夫山泉",
-      "label": "農夫山泉",
-      "group": "HK",
-      "file": "HK.09633.json",
-      "aliases": [
-        "HK.09633",
-        "9633.HK",
-        "09633",
-        "9633",
-        "09633.HK"
-      ],
-      "status": "ok",
-      "noOptions": false,
-      "hasSnapshot": true,
-      "source": "HKEX DTOP (SEOCH stock options) 2026-12-22",
-      "sourceAsOf": "2026-12-22 (HKEX DTOP report date; file generated 2026-12-22 20:35 HKT)"
-    },
-    {
-      "id": "HK.02388",
-      "displayCode": "2388.HK",
-      "name": "中銀香港",
-      "label": "中銀香港",
-      "group": "HK",
-      "file": "HK.02388.json",
-      "aliases": [
-        "HK.02388",
-        "2388.HK",
-        "02388",
-        "2388",
-        "02388.HK"
-      ],
-      "status": "ok",
-      "noOptions": false,
-      "hasSnapshot": true,
-      "source": "HKEX DTOP (SEOCH stock options) 2026-12-22",
-      "sourceAsOf": "2026-12-22 (HKEX DTOP report date; file generated 2026-12-22 20:35 HKT)"
-    },
-    {
-      "id": "HK.00388",
-      "displayCode": "0388.HK",
-      "name": "香港交易所",
-      "label": "香港交易所",
-      "group": "HK",
-      "file": "HK.00388.json",
-      "aliases": [
-        "HK.00388",
-        "0388.HK",
-        "00388",
-        "388",
-        "00388.HK",
-        "388.HK"
-      ],
-      "status": "ok",
-      "noOptions": false,
-      "hasSnapshot": true,
-      "source": "HKEX DTOP (SEOCH stock options) 2026-12-22",
-      "sourceAsOf": "2026-12-22 (HKEX DTOP report date; file generated 2026-12-22 20:35 HKT)"
-    },
-    {
-      "id": "HK.02475",
-      "displayCode": "2475.HK",
-      "name": "立訊精密",
-      "label": "立訊精密",
-      "group": "HK",
-      "file": "HK.02475.json",
-      "aliases": [
-        "HK.02475",
-        "2475.HK",
-        "02475",
-        "2475",
-        "02475.HK"
-      ],
-      "status": "ok",
-      "noOptions": false,
-      "hasSnapshot": true,
-      "source": "HKEX DTOP (SEOCH stock options) 2026-12-22",
-      "sourceAsOf": "2026-12-22 (HKEX DTOP report date; file generated 2026-12-22 20:35 HKT)"
-    },
-    {
-      "id": "HK.06030",
-      "displayCode": "6030.HK",
-      "name": "中信証券",
-      "label": "中信証券",
-      "group": "HK",
-      "file": "HK.06030.json",
-      "aliases": [
-        "HK.06030",
-        "6030.HK",
-        "06030",
-        "6030",
-        "06030.HK"
-      ],
-      "status": "ok",
-      "noOptions": false,
-      "hasSnapshot": true,
-      "source": "HKEX DTOP (SEOCH stock options) 2026-12-22",
-      "sourceAsOf": "2026-12-22 (HKEX DTOP report date; file generated 2026-12-22 20:35 HKT)"
-    },
-    {
-      "id": "HK.02888",
-      "displayCode": "2888.HK",
-      "name": "渣打集團",
-      "label": "渣打集團",
-      "group": "HK",
-      "file": "HK.02888.json",
-      "aliases": [
-        "HK.02888",
-        "2888.HK",
-        "02888",
-        "2888",
-        "02888.HK"
-      ],
-      "status": "no_options",
-      "noOptions": true,
-      "hasSnapshot": false,
-      "source": null,
-      "sourceAsOf": null
-    },
-    {
-      "id": "HK.03690",
-      "displayCode": "3690.HK",
-      "name": "美團-W",
-      "label": "美團-W",
-      "group": "HK",
-      "file": "HK.03690.json",
-      "aliases": [
-        "HK.03690",
-        "3690.HK",
-        "03690",
-        "3690",
-        "03690.HK"
-      ],
-      "status": "ok",
-      "noOptions": false,
-      "hasSnapshot": true,
-      "source": "HKEX DTOP (SEOCH stock options) 2026-12-22",
-      "sourceAsOf": "2026-12-22 (HKEX DTOP report date; file generated 2026-12-22 20:35 HKT)"
-    },
-    {
-      "id": "HK.06160",
-      "displayCode": "6160.HK",
-      "name": "百濟神州",
-      "label": "百濟神州",
-      "group": "HK",
-      "file": "HK.06160.json",
-      "aliases": [
-        "HK.06160",
-        "6160.HK",
-        "06160",
-        "6160",
-        "06160.HK"
-      ],
-      "status": "ok",
-      "noOptions": false,
-      "hasSnapshot": true,
-      "source": "HKEX DTOP (SEOCH stock options) 2026-12-22",
-      "sourceAsOf": "2026-12-22 (HKEX DTOP report date; file generated 2026-12-22 20:35 HKT)"
-    },
-    {
-      "id": "HK.01276",
-      "displayCode": "1276.HK",
-      "name": "恒瑞醫藥",
-      "label": "恒瑞醫藥",
-      "group": "HK",
-      "file": "HK.01276.json",
-      "aliases": [
-        "HK.01276",
-        "1276.HK",
-        "01276",
-        "1276",
-        "01276.HK"
-      ],
-      "status": "no_options",
-      "noOptions": true,
-      "hasSnapshot": false,
-      "source": null,
-      "sourceAsOf": null
-    },
-    {
-      "id": "HK.02328",
-      "displayCode": "2328.HK",
-      "name": "中國財險",
-      "label": "中國財險",
-      "group": "HK",
-      "file": "HK.02328.json",
-      "aliases": [
-        "HK.02328",
-        "2328.HK",
-        "02328",
-        "2328",
-        "02328.HK"
-      ],
-      "status": "ok",
-      "noOptions": false,
-      "hasSnapshot": true,
-      "source": "HKEX DTOP (SEOCH stock options) 2026-12-22",
-      "sourceAsOf": "2026-12-22 (HKEX DTOP report date; file generated 2026-12-22 20:35 HKT)"
-    },
-    {
-      "id": "HK.00267",
-      "displayCode": "0267.HK",
-      "name": "中信股份",
-      "label": "中信股份",
-      "group": "HK",
-      "file": "HK.00267.json",
-      "aliases": [
-        "HK.00267",
-        "0267.HK",
-        "00267",
-        "267",
-        "00267.HK",
-        "267.HK"
-      ],
-      "status": "ok",
-      "noOptions": false,
-      "hasSnapshot": true,
-      "source": "HKEX DTOP (SEOCH stock options) 2026-12-22",
-      "sourceAsOf": "2026-12-22 (HKEX DTOP report date; file generated 2026-12-22 20:35 HKT)"
-    },
-    {
-      "id": "HK.01339",
-      "displayCode": "1339.HK",
-      "name": "中國人民保險集團",
-      "label": "中國人民保險集團",
-      "group": "HK",
-      "file": "HK.01339.json",
-      "aliases": [
-        "HK.01339",
-        "1339.HK",
-        "01339",
-        "1339",
-        "01339.HK"
-      ],
-      "status": "ok",
-      "noOptions": false,
-      "hasSnapshot": true,
-      "source": "HKEX DTOP (SEOCH stock options) 2026-12-22",
-      "sourceAsOf": "2026-12-22 (HKEX DTOP report date; file generated 2026-12-22 20:35 HKT)"
-    },
-    {
-      "id": "HK.02601",
-      "displayCode": "2601.HK",
-      "name": "中國太保",
-      "label": "中國太保",
-      "group": "HK",
-      "file": "HK.02601.json",
-      "aliases": [
-        "HK.02601",
-        "2601.HK",
-        "02601",
-        "2601",
-        "02601.HK"
-      ],
-      "status": "ok",
-      "noOptions": false,
-      "hasSnapshot": true,
-      "source": "HKEX DTOP (SEOCH stock options) 2026-12-22",
-      "sourceAsOf": "2026-12-22 (HKEX DTOP report date; file generated 2026-12-22 20:35 HKT)"
-    },
-    {
-      "id": "HK.00016",
-      "displayCode": "0016.HK",
-      "name": "新鴻基地產",
-      "label": "新鴻基地產",
-      "group": "HK",
-      "file": "HK.00016.json",
-      "aliases": [
-        "HK.00016",
-        "0016.HK",
-        "00016",
-        "16",
-        "00016.HK",
-        "16.HK"
-      ],
-      "status": "ok",
-      "noOptions": false,
-      "hasSnapshot": true,
-      "source": "HKEX DTOP (SEOCH stock options) 2026-12-22",
-      "sourceAsOf": "2026-12-22 (HKEX DTOP report date; file generated 2026-12-22 20:35 HKT)"
-    },
-    {
-      "id": "HK.02611",
-      "displayCode": "2611.HK",
-      "name": "國泰海通證券",
-      "label": "國泰海通證券",
-      "group": "HK",
-      "file": "HK.02611.json",
-      "aliases": [
-        "HK.02611",
-        "2611.HK",
-        "02611",
-        "2611",
-        "02611.HK"
-      ],
-      "status": "no_options",
-      "noOptions": true,
-      "hasSnapshot": false,
-      "source": null,
-      "sourceAsOf": null
-    },
-    {
-      "id": "HK.02259",
-      "displayCode": "2259.HK",
-      "name": "紫金黃金國際",
-      "label": "紫金黃金國際",
-      "group": "HK",
-      "file": "HK.02259.json",
-      "aliases": [
-        "HK.02259",
-        "2259.HK",
-        "02259",
-        "2259",
-        "02259.HK"
-      ],
-      "status": "ok",
-      "noOptions": false,
-      "hasSnapshot": true,
-      "source": "HKEX DTOP (SEOCH stock options) 2026-12-22",
-      "sourceAsOf": "2026-12-22 (HKEX DTOP report date; file generated 2026-12-22 20:35 HKT)"
-    },
-    {
-      "id": "HK.03993",
-      "displayCode": "3993.HK",
-      "name": "洛陽鉬業",
-      "label": "洛陽鉬業",
-      "group": "HK",
-      "file": "HK.03993.json",
-      "aliases": [
-        "HK.03993",
-        "3993.HK",
-        "03993",
-        "3993",
-        "03993.HK"
-      ],
-      "status": "ok",
-      "noOptions": false,
-      "hasSnapshot": true,
-      "source": "HKEX DTOP (SEOCH stock options) 2026-12-22",
-      "sourceAsOf": "2026-12-22 (HKEX DTOP report date; file generated 2026-12-22 20:35 HKT)"
-    },
-    {
-      "id": "HK.01919",
-      "displayCode": "1919.HK",
-      "name": "中遠海控",
-      "label": "中遠海控",
-      "group": "HK",
-      "file": "HK.01919.json",
-      "aliases": [
-        "HK.01919",
-        "1919.HK",
-        "01919",
-        "1919",
-        "01919.HK"
-      ],
-      "status": "ok",
-      "noOptions": false,
-      "hasSnapshot": true,
-      "source": "HKEX DTOP (SEOCH stock options) 2026-12-22",
-      "sourceAsOf": "2026-12-22 (HKEX DTOP report date; file generated 2026-12-22 20:35 HKT)"
-    },
-    {
-      "id": "HK.02714",
-      "displayCode": "2714.HK",
-      "name": "牧原股份",
-      "label": "牧原股份",
-      "group": "HK",
-      "file": "HK.02714.json",
-      "aliases": [
-        "HK.02714",
-        "2714.HK",
-        "02714",
-        "2714",
-        "02714.HK"
-      ],
-      "status": "no_options",
-      "noOptions": true,
-      "hasSnapshot": false,
-      "source": null,
-      "sourceAsOf": null
-    },
-    {
-      "id": "HK.09618",
-      "displayCode": "9618.HK",
-      "name": "京東集團-SW",
-      "label": "京東集團-SW",
-      "group": "HK",
-      "file": "HK.09618.json",
-      "aliases": [
-        "HK.09618",
-        "9618.HK",
-        "09618",
-        "9618",
-        "09618.HK"
-      ],
-      "status": "ok",
-      "noOptions": false,
-      "hasSnapshot": true,
-      "source": "HKEX DTOP (SEOCH stock options) 2026-12-22",
-      "sourceAsOf": "2026-12-22 (HKEX DTOP report date; file generated 2026-12-22 20:35 HKT)"
-    },
-    {
-      "id": "US.SPX",
-      "displayCode": "SPX",
-      "name": "標普500指數",
-      "label": "標普500指數（SPX 指數期權）",
-      "group": "INDEX",
-      "file": "US.SPX.json",
-      "aliases": [
-        "US.SPX",
-        "SPX",
-        "標普500",
-        "標普500指數"
-      ],
-      "status": "ok",
-      "noOptions": false,
-      "hasSnapshot": true,
-      "source": "Cboe delayed quotes",
-      "sourceAsOf": "2026-12-22 16:15:23 (Cboe delayed_quotes timestamp, as given by Cboe)",
-      "optionLabel": "SPX 指數期權"
-    },
-    {
-      "id": "US.MES",
-      "displayCode": "MES",
-      "name": "微型標普500期貨",
-      "label": "微型標普500期貨（SPX 期權）",
-      "group": "INDEX",
-      "file": "US.MES.json",
-      "aliases": [
-        "US.MES",
-        "MES"
-      ],
-      "status": "ok",
-      "noOptions": false,
-      "hasSnapshot": true,
-      "source": "Cboe delayed quotes",
-      "sourceAsOf": "2026-12-22 16:15:23 (Cboe delayed_quotes timestamp, as given by Cboe)",
-      "optionLabel": "SPX 期權",
-      "note": "微型標普500期貨以 SPX 指數期權計算。"
-    },
-    {
-      "id": "US.NVDA",
-      "displayCode": "NVDA",
-      "name": "輝達",
-      "label": "輝達",
-      "group": "US",
-      "file": "US.NVDA.json",
-      "aliases": [
-        "US.NVDA",
-        "NVDA"
-      ],
-      "status": "ok",
-      "noOptions": false,
-      "hasSnapshot": true,
-      "source": "Cboe delayed quotes",
-      "sourceAsOf": "2026-12-22 16:15:25 (Cboe delayed_quotes timestamp, as given by Cboe)"
-    },
-    {
-      "id": "US.SPY",
-      "displayCode": "SPY",
-      "name": "標普500",
-      "label": "標普500",
-      "group": "US",
-      "file": "US.SPY.json",
-      "aliases": [
-        "US.SPY",
-        "SPY"
-      ],
-      "status": "ok",
-      "noOptions": false,
-      "hasSnapshot": true,
-      "source": "Cboe delayed quotes",
-      "sourceAsOf": "2026-12-22 16:15:27 (Cboe delayed_quotes timestamp, as given by Cboe)"
-    },
-    {
-      "id": "US.VOO",
-      "displayCode": "VOO",
-      "name": "Vanguard 標普500",
-      "label": "Vanguard 標普500",
-      "group": "US",
-      "file": "US.VOO.json",
-      "aliases": [
-        "US.VOO",
-        "VOO"
-      ],
-      "status": "ok",
-      "noOptions": false,
-      "hasSnapshot": true,
-      "source": "Yahoo Finance option chain (replaced stale Cboe)",
-      "sourceAsOf": "Yahoo quote time 2026-12-23T00:18:18+08:00 HKT; option last trades up to 2026-12-22 US close"
-    },
-    {
-      "id": "US.QQQ",
-      "displayCode": "QQQ",
-      "name": "納指100",
-      "label": "納指100",
-      "group": "US",
-      "file": "US.QQQ.json",
-      "aliases": [
-        "US.QQQ",
-        "QQQ"
-      ],
-      "status": "ok",
-      "noOptions": false,
-      "hasSnapshot": true,
-      "source": "Cboe delayed quotes",
-      "sourceAsOf": "2026-12-22 16:15:21 (Cboe delayed_quotes timestamp, as given by Cboe)"
-    },
-    {
-      "id": "US.DIA",
-      "displayCode": "DIA",
-      "name": "道指",
-      "label": "道指",
-      "group": "US",
-      "file": "US.DIA.json",
-      "aliases": [
-        "US.DIA",
-        "DIA"
-      ],
-      "status": "ok",
-      "noOptions": false,
-      "hasSnapshot": true,
-      "source": "Yahoo Finance option chain (replaced stale Cboe)",
-      "sourceAsOf": "Yahoo quote time 2026-12-23T00:17:04+08:00 HKT; option last trades up to 2026-12-22 US close"
-    },
-    {
-      "id": "US.VTI",
-      "displayCode": "VTI",
-      "name": "美國全市場",
-      "label": "美國全市場",
-      "group": "US",
-      "file": "US.VTI.json",
-      "aliases": [
-        "US.VTI",
-        "VTI"
-      ],
-      "status": "ok",
-      "noOptions": false,
-      "hasSnapshot": true,
-      "source": "Yahoo Finance option chain (replaced stale Cboe)",
-      "sourceAsOf": "Yahoo quote time 2026-12-23T00:18:23+08:00 HKT; option last trades up to 2026-12-22 US close"
-    },
-    {
-      "id": "US.IWM",
-      "displayCode": "IWM",
-      "name": "羅素2000",
-      "label": "羅素2000",
-      "group": "US",
-      "file": "US.IWM.json",
-      "aliases": [
-        "US.IWM",
-        "IWM"
-      ],
-      "status": "ok",
-      "noOptions": false,
-      "hasSnapshot": true,
-      "source": "Cboe delayed quotes",
-      "sourceAsOf": "2026-12-22 16:15:25 (Cboe delayed_quotes timestamp, as given by Cboe)"
-    },
-    {
-      "id": "US.MCHI",
-      "displayCode": "MCHI",
-      "name": "iShares MSCI 中國",
-      "label": "iShares MSCI 中國",
-      "group": "US",
-      "file": "US.MCHI.json",
-      "aliases": [
-        "US.MCHI",
-        "MCHI"
-      ],
-      "status": "ok",
-      "noOptions": false,
-      "hasSnapshot": true,
-      "source": "Yahoo Finance option chain (replaced stale Cboe)",
-      "sourceAsOf": "Yahoo quote time 2026-12-23T00:17:44+08:00 HKT; option last trades up to 2026-12-22 US close"
-    },
-    {
-      "id": "US.FXI",
-      "displayCode": "FXI",
-      "name": "iShares 中國大型股",
-      "label": "iShares 中國大型股",
-      "group": "US",
-      "file": "US.FXI.json",
-      "aliases": [
-        "US.FXI",
-        "FXI"
-      ],
-      "status": "ok",
-      "noOptions": false,
-      "hasSnapshot": true,
-      "source": "Yahoo Finance option chain (replaced stale Cboe)",
-      "sourceAsOf": "Yahoo quote time 2026-12-23T00:16:41+08:00 HKT; option last trades up to 2026-12-22 US close"
-    },
-    {
-      "id": "510300.SH",
-      "displayCode": "510300.SH",
-      "name": "滬深300ETF",
-      "label": "滬深300ETF",
-      "group": "INDEX",
-      "file": "510300.SH.json",
-      "aliases": [
-        "510300.SH"
-      ],
-      "status": "no_options",
-      "noOptions": true,
-      "hasSnapshot": false,
-      "source": null,
-      "sourceAsOf": null
-    },
-    {
-      "id": "US.AAPL",
-      "displayCode": "AAPL",
-      "name": "蘋果",
-      "label": "蘋果",
-      "group": "US",
-      "file": "US.AAPL.json",
-      "aliases": [
-        "US.AAPL",
-        "AAPL"
-      ],
-      "status": "ok",
-      "noOptions": false,
-      "hasSnapshot": true,
-      "source": "Cboe delayed quotes",
-      "sourceAsOf": "2026-12-22 16:14:34 (Cboe delayed_quotes timestamp, as given by Cboe)"
-    },
-    {
-      "id": "US.MSFT",
-      "displayCode": "MSFT",
-      "name": "微軟",
-      "label": "微軟",
-      "group": "US",
-      "file": "US.MSFT.json",
-      "aliases": [
-        "US.MSFT",
-        "MSFT"
-      ],
-      "status": "ok",
-      "noOptions": false,
-      "hasSnapshot": true,
-      "source": "Cboe delayed quotes",
-      "sourceAsOf": "2026-12-22 16:15:25 (Cboe delayed_quotes timestamp, as given by Cboe)"
-    },
-    {
-      "id": "US.GOOG",
-      "displayCode": "GOOG",
-      "name": "Alphabet（Google）",
-      "label": "Alphabet（Google）",
-      "group": "US",
-      "file": "US.GOOG.json",
-      "aliases": [
-        "US.GOOG",
-        "GOOG"
-      ],
-      "status": "ok",
-      "noOptions": false,
-      "hasSnapshot": true,
-      "source": "Cboe delayed quotes",
-      "sourceAsOf": "2026-12-22 16:15:31 (Cboe delayed_quotes timestamp, as given by Cboe)"
-    },
-    {
-      "id": "US.AMZN",
-      "displayCode": "AMZN",
-      "name": "亞馬遜",
-      "label": "亞馬遜",
-      "group": "US",
-      "file": "US.AMZN.json",
-      "aliases": [
-        "US.AMZN",
-        "AMZN"
-      ],
-      "status": "ok",
-      "noOptions": false,
-      "hasSnapshot": true,
-      "source": "Cboe delayed quotes",
-      "sourceAsOf": "2026-12-22 16:14:28 (Cboe delayed_quotes timestamp, as given by Cboe)"
-    },
-    {
-      "id": "US.SPCX",
-      "displayCode": "SPCX",
-      "name": "SpaceX",
-      "label": "SpaceX",
-      "group": "US",
-      "file": "US.SPCX.json",
-      "aliases": [
-        "US.SPCX",
-        "SPCX"
-      ],
-      "status": "ok",
-      "noOptions": false,
-      "hasSnapshot": true,
-      "source": "Cboe delayed quotes",
-      "sourceAsOf": "2026-12-22 16:15:22 (Cboe delayed_quotes timestamp, as given by Cboe)"
-    },
-    {
-      "id": "US.META",
-      "displayCode": "META",
-      "name": "Meta（Facebook）",
-      "label": "Meta（Facebook）",
-      "group": "US",
-      "file": "US.META.json",
-      "aliases": [
-        "US.META",
-        "META"
-      ],
-      "status": "ok",
-      "noOptions": false,
-      "hasSnapshot": true,
-      "source": "Cboe delayed quotes",
-      "sourceAsOf": "2026-12-22 16:15:26 (Cboe delayed_quotes timestamp, as given by Cboe)"
-    },
-    {
-      "id": "US.TSLA",
-      "displayCode": "TSLA",
-      "name": "特斯拉",
-      "label": "特斯拉",
-      "group": "US",
-      "file": "US.TSLA.json",
-      "aliases": [
-        "US.TSLA",
-        "TSLA"
-      ],
-      "status": "ok",
-      "noOptions": false,
-      "hasSnapshot": true,
-      "source": "Cboe delayed quotes",
-      "sourceAsOf": "2026-12-22 16:15:30 (Cboe delayed_quotes timestamp, as given by Cboe)"
-    },
-    {
-      "id": "US.AVGO",
-      "displayCode": "AVGO",
-      "name": "博通",
-      "label": "博通",
-      "group": "US",
-      "file": "US.AVGO.json",
-      "aliases": [
-        "US.AVGO",
-        "AVGO"
-      ],
-      "status": "ok",
-      "noOptions": false,
-      "hasSnapshot": true,
-      "source": "Cboe delayed quotes",
-      "sourceAsOf": "2026-12-22 16:14:32 (Cboe delayed_quotes timestamp, as given by Cboe)"
-    },
-    {
-      "id": "US.LLY",
-      "displayCode": "LLY",
-      "name": "禮來",
-      "label": "禮來",
-      "group": "US",
-      "file": "US.LLY.json",
-      "aliases": [
-        "US.LLY",
-        "LLY"
-      ],
-      "status": "ok",
-      "noOptions": false,
-      "hasSnapshot": true,
-      "source": "Yahoo Finance option chain (replaced stale Cboe)",
-      "sourceAsOf": "Yahoo quote time 2026-12-23T00:17:30+08:00 HKT; option last trades up to 2026-12-22 US close"
-    },
-    {
-      "id": "US.BRK.B",
-      "displayCode": "BRK.B",
-      "name": "伯克希爾B",
-      "label": "伯克希爾B",
-      "group": "US",
-      "file": "US.BRK.B.json",
-      "aliases": [
-        "US.BRK.B",
-        "BRK.B"
-      ],
-      "status": "ok",
-      "noOptions": false,
-      "hasSnapshot": true,
-      "source": "Yahoo Finance option chain (replaced stale Cboe)",
-      "sourceAsOf": "Yahoo quote time 2026-12-23T00:16:53+08:00 HKT; option last trades up to 2026-12-22 US close"
-    },
-    {
-      "id": "US.ANT",
-      "displayCode": "ANT",
-      "name": "Anthropic",
-      "label": "Anthropic",
-      "group": "US",
-      "file": "US.ANT.json",
-      "aliases": [
-        "US.ANT",
-        "ANT"
-      ],
-      "status": "ok",
-      "noOptions": false,
-      "hasSnapshot": true,
-      "source": "Cboe delayed quotes",
-      "sourceAsOf": "2026-12-22 16:14:28 (Cboe delayed_quotes timestamp, as given by Cboe)"
-    },
-    {
-      "id": "US.WMT",
-      "displayCode": "WMT",
-      "name": "沃爾瑪",
-      "label": "沃爾瑪",
-      "group": "US",
-      "file": "US.WMT.json",
-      "aliases": [
-        "US.WMT",
-        "WMT"
-      ],
-      "status": "ok",
-      "noOptions": false,
-      "hasSnapshot": true,
-      "source": "Cboe delayed quotes",
-      "sourceAsOf": "2026-12-22 16:15:25 (Cboe delayed_quotes timestamp, as given by Cboe)"
-    },
-    {
-      "id": "US.JPM",
-      "displayCode": "JPM",
-      "name": "摩根大通",
-      "label": "摩根大通",
-      "group": "US",
-      "file": "US.JPM.json",
-      "aliases": [
-        "US.JPM",
-        "JPM"
-      ],
-      "status": "ok",
-      "noOptions": false,
-      "hasSnapshot": true,
-      "source": "Yahoo Finance option chain (replaced stale Cboe)",
-      "sourceAsOf": "Yahoo quote time 2026-12-23T00:17:30+08:00 HKT; option last trades up to 2026-12-22 US close"
-    },
-    {
-      "id": "US.V",
-      "displayCode": "V",
-      "name": "Visa",
-      "label": "Visa",
-      "group": "US",
-      "file": "US.V.json",
-      "aliases": [
-        "US.V",
-        "V"
-      ],
-      "status": "ok",
-      "noOptions": false,
-      "hasSnapshot": true,
-      "source": "Yahoo Finance option chain (replaced stale Cboe)",
-      "sourceAsOf": "Yahoo quote time 2026-12-23T00:18:16+08:00 HKT; option last trades up to 2026-12-22 US close"
-    },
-    {
-      "id": "US.MU",
-      "displayCode": "MU",
-      "name": "美光",
-      "label": "美光",
-      "group": "US",
-      "file": "US.MU.json",
-      "aliases": [
-        "US.MU",
-        "MU"
-      ],
-      "status": "ok",
-      "noOptions": false,
-      "hasSnapshot": true,
-      "source": "Cboe delayed quotes",
-      "sourceAsOf": "2026-12-22 16:15:27 (Cboe delayed_quotes timestamp, as given by Cboe)"
-    },
-    {
-      "id": "US.AMD",
-      "displayCode": "AMD",
-      "name": "AMD",
-      "label": "AMD",
-      "group": "US",
-      "file": "US.AMD.json",
-      "aliases": [
-        "US.AMD",
-        "AMD"
-      ],
-      "status": "ok",
-      "noOptions": false,
-      "hasSnapshot": true,
-      "source": "Cboe delayed quotes",
-      "sourceAsOf": "2026-12-22 16:14:28 (Cboe delayed_quotes timestamp, as given by Cboe)"
-    },
-    {
-      "id": "US.JNJ",
-      "displayCode": "JNJ",
-      "name": "強生",
-      "label": "強生",
-      "group": "US",
-      "file": "US.JNJ.json",
-      "aliases": [
-        "US.JNJ",
-        "JNJ"
-      ],
-      "status": "ok",
-      "noOptions": false,
-      "hasSnapshot": true,
-      "source": "Yahoo Finance option chain (replaced stale Cboe)",
-      "sourceAsOf": "Yahoo quote time 2026-12-23T00:17:21+08:00 HKT; option last trades up to 2026-12-22 US close"
-    },
-    {
-      "id": "US.XOM",
-      "displayCode": "XOM",
-      "name": "埃克森美孚",
-      "label": "埃克森美孚",
-      "group": "US",
-      "file": "US.XOM.json",
-      "aliases": [
-        "US.XOM",
-        "XOM"
-      ],
-      "status": "ok",
-      "noOptions": false,
-      "hasSnapshot": true,
-      "source": "Yahoo Finance option chain (replaced stale Cboe)",
-      "sourceAsOf": "Yahoo quote time 2026-12-23T00:18:25+08:00 HKT; option last trades up to 2026-12-22 US close"
-    },
-    {
-      "id": "US.MA",
-      "displayCode": "MA",
-      "name": "Mastercard",
-      "label": "Mastercard",
-      "group": "US",
-      "file": "US.MA.json",
-      "aliases": [
-        "US.MA",
-        "MA"
-      ],
-      "status": "ok",
-      "noOptions": false,
-      "hasSnapshot": true,
-      "source": "Yahoo Finance option chain (replaced stale Cboe)",
-      "sourceAsOf": "Yahoo quote time 2026-12-23T00:17:30+08:00 HKT; option last trades up to 2026-12-22 US close"
-    },
-    {
-      "id": "US.ABBV",
-      "displayCode": "ABBV",
-      "name": "艾伯維",
-      "label": "艾伯維",
-      "group": "US",
-      "file": "US.ABBV.json",
-      "aliases": [
-        "US.ABBV",
-        "ABBV"
-      ],
-      "status": "ok",
-      "noOptions": false,
-      "hasSnapshot": true,
-      "source": "Yahoo Finance option chain (replaced stale Cboe)",
-      "sourceAsOf": "Yahoo quote time 2026-12-23T00:16:38+08:00 HKT; option last trades up to 2026-12-22 US close"
-    },
-    {
-      "id": "US.COST",
-      "displayCode": "COST",
-      "name": "好市多",
-      "label": "好市多",
-      "group": "US",
-      "file": "US.COST.json",
-      "aliases": [
-        "US.COST",
-        "COST"
-      ],
-      "status": "ok",
-      "noOptions": false,
-      "hasSnapshot": true,
-      "source": "Yahoo Finance option chain (replaced stale Cboe)",
-      "sourceAsOf": "Yahoo quote time 2026-12-23T00:17:00+08:00 HKT; option last trades up to 2026-12-22 US close"
-    },
-    {
-      "id": "US.KO",
-      "displayCode": "KO",
-      "name": "可口可樂",
-      "label": "可口可樂",
-      "group": "US",
-      "file": "US.KO.json",
-      "aliases": [
-        "US.KO",
-        "KO"
-      ],
-      "status": "ok",
-      "noOptions": false,
-      "hasSnapshot": true,
-      "source": "Cboe delayed quotes",
-      "sourceAsOf": "2026-12-22 16:15:33 (Cboe delayed_quotes timestamp, as given by Cboe)"
-    },
-    {
-      "id": "US.PLTR",
-      "displayCode": "PLTR",
-      "name": "Palantir",
-      "label": "Palantir",
-      "group": "US",
-      "file": "US.PLTR.json",
-      "aliases": [
-        "US.PLTR",
-        "PLTR"
-      ],
-      "status": "ok",
-      "noOptions": false,
-      "hasSnapshot": true,
-      "source": "Cboe delayed quotes",
-      "sourceAsOf": "2026-12-22 16:15:31 (Cboe delayed_quotes timestamp, as given by Cboe)"
-    },
-    {
-      "id": "US.CVX",
-      "displayCode": "CVX",
-      "name": "雪佛龍",
-      "label": "雪佛龍",
-      "group": "US",
-      "file": "US.CVX.json",
-      "aliases": [
-        "US.CVX",
-        "CVX"
-      ],
-      "status": "ok",
-      "noOptions": false,
-      "hasSnapshot": true,
-      "source": "Yahoo Finance option chain (replaced stale Cboe)",
-      "sourceAsOf": "Yahoo quote time 2026-12-23T00:17:00+08:00 HKT; option last trades up to 2026-12-22 US close"
-    },
-    {
-      "id": "US.PG",
-      "displayCode": "PG",
-      "name": "寶潔",
-      "label": "寶潔",
-      "group": "US",
-      "file": "US.PG.json",
-      "aliases": [
-        "US.PG",
-        "PG"
-      ],
-      "status": "ok",
-      "noOptions": false,
-      "hasSnapshot": true,
-      "source": "Yahoo Finance option chain (replaced stale Cboe)",
-      "sourceAsOf": "Yahoo quote time 2026-12-23T00:17:12+08:00 HKT; option last trades up to 2026-12-22 US close"
-    },
-    {
-      "id": "US.CSCO",
-      "displayCode": "CSCO",
-      "name": "思科",
-      "label": "思科",
-      "group": "US",
-      "file": "US.CSCO.json",
-      "aliases": [
-        "US.CSCO",
-        "CSCO"
-      ],
-      "status": "ok",
-      "noOptions": false,
-      "hasSnapshot": true,
-      "source": "Cboe delayed quotes",
-      "sourceAsOf": "2026-12-22 16:15:26 (Cboe delayed_quotes timestamp, as given by Cboe)"
-    },
-    {
-      "id": "US.HD",
-      "displayCode": "HD",
-      "name": "家得寶",
-      "label": "家得寶",
-      "group": "US",
-      "file": "US.HD.json",
-      "aliases": [
-        "US.HD",
-        "HD"
-      ],
-      "status": "ok",
-      "noOptions": false,
-      "hasSnapshot": true,
-      "source": "Yahoo Finance option chain (replaced stale Cboe)",
-      "sourceAsOf": "Yahoo quote time 2026-12-23T00:17:15+08:00 HKT; option last trades up to 2026-12-22 US close"
-    },
-    {
-      "id": "US.MRK",
-      "displayCode": "MRK",
-      "name": "默沙東",
-      "label": "默沙東",
-      "group": "US",
-      "file": "US.MRK.json",
-      "aliases": [
-        "US.MRK",
-        "MRK"
-      ],
-      "status": "ok",
-      "noOptions": false,
-      "hasSnapshot": true,
-      "source": "Yahoo Finance option chain (replaced stale Cboe)",
-      "sourceAsOf": "Yahoo quote time 2026-12-23T00:17:45+08:00 HKT; option last trades up to 2026-12-22 US close"
-    },
-    {
-      "id": "US.BAC",
-      "displayCode": "BAC",
-      "name": "美國銀行",
-      "label": "美國銀行",
-      "group": "US",
-      "file": "US.BAC.json",
-      "aliases": [
-        "US.BAC",
-        "BAC"
-      ],
-      "status": "ok",
-      "noOptions": false,
-      "hasSnapshot": true,
-      "source": "Cboe delayed quotes",
-      "sourceAsOf": "2026-12-22 16:14:29 (Cboe delayed_quotes timestamp, as given by Cboe)"
-    },
-    {
-      "id": "US.GE",
-      "displayCode": "GE",
-      "name": "GE Aerospace",
-      "label": "GE Aerospace",
-      "group": "US",
-      "file": "US.GE.json",
-      "aliases": [
-        "US.GE",
-        "GE"
-      ],
-      "status": "ok",
-      "noOptions": false,
-      "hasSnapshot": true,
-      "source": "Yahoo Finance option chain (replaced stale Cboe)",
-      "sourceAsOf": "Yahoo quote time 2026-12-23T00:17:01+08:00 HKT; option last trades up to 2026-12-22 US close"
-    },
-    {
-      "id": "US.ORCL",
-      "displayCode": "ORCL",
-      "name": "甲骨文",
-      "label": "甲骨文",
-      "group": "US",
-      "file": "US.ORCL.json",
-      "aliases": [
-        "US.ORCL",
-        "ORCL"
-      ],
-      "status": "ok",
-      "noOptions": false,
-      "hasSnapshot": true,
-      "source": "Cboe delayed quotes",
-      "sourceAsOf": "2026-12-22 16:15:25 (Cboe delayed_quotes timestamp, as given by Cboe)"
-    },
-    {
-      "id": "US.UNH",
-      "displayCode": "UNH",
-      "name": "聯合健康",
-      "label": "聯合健康",
-      "group": "US",
-      "file": "US.UNH.json",
-      "aliases": [
-        "US.UNH",
-        "UNH"
-      ],
-      "status": "ok",
-      "noOptions": false,
-      "hasSnapshot": true,
-      "source": "Yahoo Finance option chain (replaced stale Cboe)",
-      "sourceAsOf": "Yahoo quote time 2026-12-23T00:18:12+08:00 HKT; option last trades up to 2026-12-22 US close"
-    },
-    {
-      "id": "US.INTC",
-      "displayCode": "INTC",
-      "name": "英特爾",
-      "label": "英特爾",
-      "group": "US",
-      "file": "US.INTC.json",
-      "aliases": [
-        "US.INTC",
-        "INTC"
-      ],
-      "status": "ok",
-      "noOptions": false,
-      "hasSnapshot": true,
-      "source": "Cboe delayed quotes",
-      "sourceAsOf": "2026-12-22 16:15:22 (Cboe delayed_quotes timestamp, as given by Cboe)"
-    },
-    {
-      "id": "US.PANW",
-      "displayCode": "PANW",
-      "name": "Palo Alto",
-      "label": "Palo Alto",
-      "group": "US",
-      "file": "US.PANW.json",
-      "aliases": [
-        "US.PANW",
-        "PANW"
-      ],
-      "status": "ok",
-      "noOptions": false,
-      "hasSnapshot": true,
-      "source": "Cboe delayed quotes",
-      "sourceAsOf": "2026-12-22 16:15:21 (Cboe delayed_quotes timestamp, as given by Cboe)"
-    },
-    {
-      "id": "US.PM",
-      "displayCode": "PM",
-      "name": "菲利普莫里斯",
-      "label": "菲利普莫里斯",
-      "group": "US",
-      "file": "US.PM.json",
-      "aliases": [
-        "US.PM",
-        "PM"
-      ],
-      "status": "ok",
-      "noOptions": false,
-      "hasSnapshot": true,
-      "source": "Yahoo Finance option chain (replaced stale Cboe)",
-      "sourceAsOf": "Yahoo quote time 2026-12-23T00:17:57+08:00 HKT; option last trades up to 2026-12-22 US close"
-    },
-    {
-      "id": "US.RTX",
-      "displayCode": "RTX",
-      "name": "RTX",
-      "label": "RTX",
-      "group": "US",
-      "file": "US.RTX.json",
-      "aliases": [
-        "US.RTX",
-        "RTX"
-      ],
-      "status": "ok",
-      "noOptions": false,
-      "hasSnapshot": true,
-      "source": "Yahoo Finance option chain (replaced stale Cboe)",
-      "sourceAsOf": "Yahoo quote time 2026-12-23T00:17:39+08:00 HKT; option last trades up to 2026-12-22 US close"
-    },
-    {
-      "id": "US.MS",
-      "displayCode": "MS",
-      "name": "摩根士丹利",
-      "label": "摩根士丹利",
-      "group": "US",
-      "file": "US.MS.json",
-      "aliases": [
-        "US.MS",
-        "MS"
-      ],
-      "status": "ok",
-      "noOptions": false,
-      "hasSnapshot": true,
-      "source": "Yahoo Finance option chain (replaced stale Cboe)",
-      "sourceAsOf": "Yahoo quote time 2026-12-23T00:17:42+08:00 HKT; option last trades up to 2026-12-22 US close"
-    },
-    {
-      "id": "US.TXN",
-      "displayCode": "TXN",
-      "name": "德州儀器",
-      "label": "德州儀器",
-      "group": "US",
-      "file": "US.TXN.json",
-      "aliases": [
-        "US.TXN",
-        "TXN"
-      ],
-      "status": "ok",
-      "noOptions": false,
-      "hasSnapshot": true,
-      "source": "Yahoo Finance option chain (replaced stale Cboe)",
-      "sourceAsOf": "Yahoo quote time 2026-12-23T00:18:05+08:00 HKT; option last trades up to 2026-12-22 US close"
-    },
-    {
-      "id": "US.CAT",
-      "displayCode": "CAT",
-      "name": "卡特彼勒",
-      "label": "卡特彼勒",
-      "group": "US",
-      "file": "US.CAT.json",
-      "aliases": [
-        "US.CAT",
-        "CAT"
-      ],
-      "status": "ok",
-      "noOptions": false,
-      "hasSnapshot": true,
-      "source": "Yahoo Finance option chain (replaced stale Cboe)",
-      "sourceAsOf": "Yahoo quote time 2026-12-23T00:16:42+08:00 HKT; option last trades up to 2026-12-22 US close"
-    },
-    {
-      "id": "US.AMGN",
-      "displayCode": "AMGN",
-      "name": "安進",
-      "label": "安進",
-      "group": "US",
-      "file": "US.AMGN.json",
-      "aliases": [
-        "US.AMGN",
-        "AMGN"
-      ],
-      "status": "ok",
-      "noOptions": false,
-      "hasSnapshot": true,
-      "source": "Yahoo Finance option chain (replaced stale Cboe)",
-      "sourceAsOf": "Yahoo quote time 2026-12-23T00:16:45+08:00 HKT; option last trades up to 2026-12-22 US close"
-    },
-    {
-      "id": "US.AMAT",
-      "displayCode": "AMAT",
-      "name": "應用材料",
-      "label": "應用材料",
-      "group": "US",
-      "file": "US.AMAT.json",
-      "aliases": [
-        "US.AMAT",
-        "AMAT"
-      ],
-      "status": "ok",
-      "noOptions": false,
-      "hasSnapshot": true,
-      "source": "Yahoo Finance option chain (replaced stale Cboe)",
-      "sourceAsOf": "Yahoo quote time 2026-12-23T00:16:42+08:00 HKT; option last trades up to 2026-12-22 US close"
-    },
-    {
-      "id": "US.TMO",
-      "displayCode": "TMO",
-      "name": "賽默飛世爾",
-      "label": "賽默飛世爾",
-      "group": "US",
-      "file": "US.TMO.json",
-      "aliases": [
-        "US.TMO",
-        "TMO"
-      ],
-      "status": "ok",
-      "noOptions": false,
-      "hasSnapshot": true,
-      "source": "Yahoo Finance option chain (replaced stale Cboe)",
-      "sourceAsOf": "Yahoo quote time 2026-12-23T00:17:36+08:00 HKT; option last trades up to 2026-12-22 US close"
-    },
-    {
-      "id": "US.NFLX",
-      "displayCode": "NFLX",
-      "name": "Netflix",
-      "label": "Netflix",
-      "group": "US",
-      "file": "US.NFLX.json",
-      "aliases": [
-        "US.NFLX",
-        "NFLX"
-      ],
-      "status": "ok",
-      "noOptions": false,
-      "hasSnapshot": true,
-      "source": "Cboe delayed quotes",
-      "sourceAsOf": "2026-12-22 16:15:21 (Cboe delayed_quotes timestamp, as given by Cboe)"
-    },
-    {
-      "id": "US.WFC",
-      "displayCode": "WFC",
-      "name": "富國銀行",
-      "label": "富國銀行",
-      "group": "US",
-      "file": "US.WFC.json",
-      "aliases": [
-        "US.WFC",
-        "WFC"
-      ],
-      "status": "ok",
-      "noOptions": false,
-      "hasSnapshot": true,
-      "source": "Yahoo Finance option chain (replaced stale Cboe)",
-      "sourceAsOf": "Yahoo quote time 2026-12-23T00:18:20+08:00 HKT; option last trades up to 2026-12-22 US close"
-    },
-    {
-      "id": "US.LRCX",
-      "displayCode": "LRCX",
-      "name": "拉姆研究",
-      "label": "拉姆研究",
-      "group": "US",
-      "file": "US.LRCX.json",
-      "aliases": [
-        "US.LRCX",
-        "LRCX"
-      ],
-      "status": "ok",
-      "noOptions": false,
-      "hasSnapshot": true,
-      "source": "Yahoo Finance option chain (replaced stale Cboe)",
-      "sourceAsOf": "Yahoo quote time 2026-12-23T00:17:39+08:00 HKT; option last trades up to 2026-12-22 US close"
-    },
-    {
-      "id": "US.IBM",
-      "displayCode": "IBM",
-      "name": "IBM",
-      "label": "IBM",
-      "group": "US",
-      "file": "US.IBM.json",
-      "aliases": [
-        "US.IBM",
-        "IBM"
-      ],
-      "status": "ok",
-      "noOptions": false,
-      "hasSnapshot": true,
-      "source": "Cboe delayed quotes",
-      "sourceAsOf": "2026-12-22 01:04:49 (Cboe delayed_quotes timestamp, as given by Cboe)"
-    },
-    {
-      "id": "US.GS",
-      "displayCode": "GS",
-      "name": "高盛",
-      "label": "高盛",
-      "group": "US",
-      "file": "US.GS.json",
-      "aliases": [
-        "US.GS",
-        "GS"
-      ],
-      "status": "ok",
-      "noOptions": false,
-      "hasSnapshot": true,
-      "source": "Yahoo Finance option chain (replaced stale Cboe)",
-      "sourceAsOf": "Yahoo quote time 2026-12-23T00:17:16+08:00 HKT; option last trades up to 2026-12-22 US close"
-    },
-    {
-      "id": "US.CRWD",
-      "displayCode": "CRWD",
-      "name": "CrowdStrike",
-      "label": "CrowdStrike",
-      "group": "US",
-      "file": "US.CRWD.json",
-      "aliases": [
-        "US.CRWD",
-        "CRWD"
-      ],
-      "status": "ok",
-      "noOptions": false,
-      "hasSnapshot": true,
-      "source": "Cboe delayed quotes",
-      "sourceAsOf": "2026-12-22 16:15:22 (Cboe delayed_quotes timestamp, as given by Cboe)"
-    },
-    {
-      "id": "US.ANET",
-      "displayCode": "ANET",
-      "name": "Arista",
-      "label": "Arista",
-      "group": "US",
-      "file": "US.ANET.json",
-      "aliases": [
-        "US.ANET",
-        "ANET"
-      ],
-      "status": "ok",
-      "noOptions": false,
-      "hasSnapshot": true,
-      "source": "Yahoo Finance option chain (replaced stale Cboe)",
-      "sourceAsOf": "Yahoo quote time 2026-12-23T00:16:33+08:00 HKT; option last trades up to 2026-12-22 US close"
-    },
-    {
-      "id": "HK.HSI",
-      "displayCode": "HSI",
-      "name": "恒生指數",
-      "label": "恒生指數（恒指期權，月度＋每周）",
-      "group": "INDEX",
-      "file": "HK.HSI.json",
-      "aliases": [
-        "HK.HSI",
-        "HSI",
-        "恒生指數",
-        "恒指"
-      ],
-      "status": "ok",
-      "noOptions": false,
-      "hasSnapshot": true,
-      "source": "HKEX DTOP (HKCC index options, markets HSI + WK1) 2026-12-22",
-      "sourceAsOf": "2026-12-22 (HKEX DTOP report date; file generated 2026-12-22 21:00 HKT)",
-      "optionLabel": "恒指期權，月度＋每周"
-    },
-    {
-      "id": "US.IBIT",
-      "displayCode": "BTC",
-      "name": "比特幣",
-      "label": "BTC（IBIT 比特幣 ETF 期權）",
-      "group": "BTC",
-      "file": "US.IBIT.json",
-      "aliases": [
-        "US.IBIT",
-        "BTC",
-        "IBIT",
-        "比特幣"
-      ],
-      "status": "ok",
-      "noOptions": false,
-      "hasSnapshot": true,
-      "source": "Cboe delayed quotes",
-      "sourceAsOf": "2026-12-22 16:15:30 (Cboe delayed_quotes timestamp, as given by Cboe)",
-      "optionLabel": "IBIT 比特幣 ETF 期權"
-    },
-    {
-      "id": "US.GLD",
-      "displayCode": "GOLD",
-      "name": "黃金",
-      "label": "黃金（GLD 期權）",
-      "group": "GOLD",
-      "file": "US.GLD.json",
-      "aliases": [
-        "US.GLD",
-        "GOLD",
-        "GLD",
-        "黃金"
-      ],
-      "status": "ok",
-      "noOptions": false,
-      "hasSnapshot": true,
-      "source": "Cboe delayed quotes",
-      "sourceAsOf": "2026-12-22 16:15:26 (Cboe delayed_quotes timestamp, as given by Cboe)",
-      "optionLabel": "GLD 期權"
-    }
-  ]
+ "generated": "2026-12-24T12:56:27 HKT",
+ "defaultDefinition": "turnover",
+ "groups": [
+  {
+   "id": "US",
+   "label": "美股"
+  },
+  {
+   "id": "HK",
+   "label": "港股"
+  },
+  {
+   "id": "INDEX",
+   "label": "指數"
+  },
+  {
+   "id": "BTC",
+   "label": "BTC"
+  },
+  {
+   "id": "GOLD",
+   "label": "黃金"
+  },
+  {
+   "id": "SILVER",
+   "label": "白銀"
+  }
+ ],
+ "symbols": [
+  {
+   "id": "HK.00700",
+   "displayCode": "0700.HK",
+   "name": "騰訊控股",
+   "label": "騰訊控股",
+   "group": "HK",
+   "file": "HK.00700.json",
+   "aliases": [
+    "HK.00700",
+    "0700.HK",
+    "00700",
+    "700",
+    "00700.HK",
+    "700.HK"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "HKEX DTOP (SEOCH stock options) 2026-12-22",
+   "sourceAsOf": "2026-12-22 (HKEX DTOP report date; file generated 2026-12-22 20:35 HKT)"
+  },
+  {
+   "id": "HK.00883",
+   "displayCode": "0883.HK",
+   "name": "中國海洋石油",
+   "label": "中國海洋石油",
+   "group": "HK",
+   "file": "HK.00883.json",
+   "aliases": [
+    "HK.00883",
+    "0883.HK",
+    "00883",
+    "883",
+    "00883.HK",
+    "883.HK"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "HKEX DTOP (SEOCH stock options) 2026-12-22",
+   "sourceAsOf": "2026-12-22 (HKEX DTOP report date; file generated 2026-12-22 20:35 HKT)"
+  },
+  {
+   "id": "HK.02800",
+   "displayCode": "2800.HK",
+   "name": "盈富基金",
+   "label": "盈富基金",
+   "group": "HK",
+   "file": "HK.02800.json",
+   "aliases": [
+    "HK.02800",
+    "2800.HK",
+    "02800",
+    "2800",
+    "02800.HK"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "HKEX DTOP (SEOCH stock options) 2026-12-22",
+   "sourceAsOf": "2026-12-22 (HKEX DTOP report date; file generated 2026-12-22 20:35 HKT)"
+  },
+  {
+   "id": "HK.02828",
+   "displayCode": "2828.HK",
+   "name": "恒生中國企業",
+   "label": "恒生中國企業",
+   "group": "HK",
+   "file": "HK.02828.json",
+   "aliases": [
+    "HK.02828",
+    "2828.HK",
+    "02828",
+    "2828",
+    "02828.HK"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "HKEX DTOP (SEOCH stock options) 2026-12-22",
+   "sourceAsOf": "2026-12-22 (HKEX DTOP report date; file generated 2026-12-22 20:35 HKT)"
+  },
+  {
+   "id": "HK.03033",
+   "displayCode": "3033.HK",
+   "name": "恒生科技",
+   "label": "恒生科技",
+   "group": "HK",
+   "file": "HK.03033.json",
+   "aliases": [
+    "HK.03033",
+    "3033.HK",
+    "03033",
+    "3033",
+    "03033.HK"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "HKEX DTOP (SEOCH stock options) 2026-12-22",
+   "sourceAsOf": "2026-12-22 (HKEX DTOP report date; file generated 2026-12-22 20:35 HKT)"
+  },
+  {
+   "id": "HK.02823",
+   "displayCode": "2823.HK",
+   "name": "安碩A50",
+   "label": "安碩A50",
+   "group": "HK",
+   "file": "HK.02823.json",
+   "aliases": [
+    "HK.02823",
+    "2823.HK",
+    "02823",
+    "2823",
+    "02823.HK"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "HKEX DTOP (SEOCH stock options) 2026-12-22",
+   "sourceAsOf": "2026-12-22 (HKEX DTOP report date; file generated 2026-12-22 20:35 HKT)"
+  },
+  {
+   "id": "HK.01398",
+   "displayCode": "1398.HK",
+   "name": "工商銀行",
+   "label": "工商銀行",
+   "group": "HK",
+   "file": "HK.01398.json",
+   "aliases": [
+    "HK.01398",
+    "1398.HK",
+    "01398",
+    "1398",
+    "01398.HK"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "HKEX DTOP (SEOCH stock options) 2026-12-22",
+   "sourceAsOf": "2026-12-22 (HKEX DTOP report date; file generated 2026-12-22 20:35 HKT)"
+  },
+  {
+   "id": "HK.01288",
+   "displayCode": "1288.HK",
+   "name": "農業銀行",
+   "label": "農業銀行",
+   "group": "HK",
+   "file": "HK.01288.json",
+   "aliases": [
+    "HK.01288",
+    "1288.HK",
+    "01288",
+    "1288",
+    "01288.HK"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "HKEX DTOP (SEOCH stock options) 2026-12-22",
+   "sourceAsOf": "2026-12-22 (HKEX DTOP report date; file generated 2026-12-22 20:35 HKT)"
+  },
+  {
+   "id": "HK.00939",
+   "displayCode": "0939.HK",
+   "name": "建設銀行",
+   "label": "建設銀行",
+   "group": "HK",
+   "file": "HK.00939.json",
+   "aliases": [
+    "HK.00939",
+    "0939.HK",
+    "00939",
+    "939",
+    "00939.HK",
+    "939.HK"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "HKEX DTOP (SEOCH stock options) 2026-12-22",
+   "sourceAsOf": "2026-12-22 (HKEX DTOP report date; file generated 2026-12-22 20:35 HKT)"
+  },
+  {
+   "id": "HK.00857",
+   "displayCode": "0857.HK",
+   "name": "中國石油股份",
+   "label": "中國石油股份",
+   "group": "HK",
+   "file": "HK.00857.json",
+   "aliases": [
+    "HK.00857",
+    "0857.HK",
+    "00857",
+    "857",
+    "00857.HK",
+    "857.HK"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "HKEX DTOP (SEOCH stock options) 2026-12-22",
+   "sourceAsOf": "2026-12-22 (HKEX DTOP report date; file generated 2026-12-22 20:35 HKT)"
+  },
+  {
+   "id": "HK.03988",
+   "displayCode": "3988.HK",
+   "name": "中國銀行",
+   "label": "中國銀行",
+   "group": "HK",
+   "file": "HK.03988.json",
+   "aliases": [
+    "HK.03988",
+    "3988.HK",
+    "03988",
+    "3988",
+    "03988.HK"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "HKEX DTOP (SEOCH stock options) 2026-12-22",
+   "sourceAsOf": "2026-12-22 (HKEX DTOP report date; file generated 2026-12-22 20:35 HKT)"
+  },
+  {
+   "id": "HK.00005",
+   "displayCode": "0005.HK",
+   "name": "匯豐控股",
+   "label": "匯豐控股",
+   "group": "HK",
+   "file": "HK.00005.json",
+   "aliases": [
+    "HK.00005",
+    "0005.HK",
+    "00005",
+    "5",
+    "00005.HK",
+    "5.HK"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "HKEX DTOP (SEOCH stock options) 2026-12-22",
+   "sourceAsOf": "2026-12-22 (HKEX DTOP report date; file generated 2026-12-22 20:35 HKT)"
+  },
+  {
+   "id": "HK.09988",
+   "displayCode": "9988.HK",
+   "name": "阿里巴巴-SW",
+   "label": "阿里巴巴-SW",
+   "group": "HK",
+   "file": "HK.09988.json",
+   "aliases": [
+    "HK.09988",
+    "9988.HK",
+    "09988",
+    "9988",
+    "09988.HK"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "HKEX DTOP (SEOCH stock options) 2026-12-22",
+   "sourceAsOf": "2026-12-22 (HKEX DTOP report date; file generated 2026-12-22 20:35 HKT)"
+  },
+  {
+   "id": "HK.00941",
+   "displayCode": "0941.HK",
+   "name": "中國移動",
+   "label": "中國移動",
+   "group": "HK",
+   "file": "HK.00941.json",
+   "aliases": [
+    "HK.00941",
+    "0941.HK",
+    "00941",
+    "941",
+    "00941.HK",
+    "941.HK"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "HKEX DTOP (SEOCH stock options) 2026-12-22",
+   "sourceAsOf": "2026-12-22 (HKEX DTOP report date; file generated 2026-12-22 20:35 HKT)"
+  },
+  {
+   "id": "HK.03968",
+   "displayCode": "3968.HK",
+   "name": "招商銀行",
+   "label": "招商銀行",
+   "group": "HK",
+   "file": "HK.03968.json",
+   "aliases": [
+    "HK.03968",
+    "3968.HK",
+    "03968",
+    "3968",
+    "03968.HK"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "HKEX DTOP (SEOCH stock options) 2026-12-22",
+   "sourceAsOf": "2026-12-22 (HKEX DTOP report date; file generated 2026-12-22 20:35 HKT)"
+  },
+  {
+   "id": "HK.01088",
+   "displayCode": "1088.HK",
+   "name": "中國神華",
+   "label": "中國神華",
+   "group": "HK",
+   "file": "HK.01088.json",
+   "aliases": [
+    "HK.01088",
+    "1088.HK",
+    "01088",
+    "1088",
+    "01088.HK"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "HKEX DTOP (SEOCH stock options) 2026-12-22",
+   "sourceAsOf": "2026-12-22 (HKEX DTOP report date; file generated 2026-12-22 20:35 HKT)"
+  },
+  {
+   "id": "HK.03750",
+   "displayCode": "3750.HK",
+   "name": "寧德時代",
+   "label": "寧德時代",
+   "group": "HK",
+   "file": "HK.03750.json",
+   "aliases": [
+    "HK.03750",
+    "3750.HK",
+    "03750",
+    "3750",
+    "03750.HK"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "HKEX DTOP (SEOCH stock options) 2026-12-22",
+   "sourceAsOf": "2026-12-22 (HKEX DTOP report date; file generated 2026-12-22 20:35 HKT)"
+  },
+  {
+   "id": "HK.02318",
+   "displayCode": "2318.HK",
+   "name": "中國平安",
+   "label": "中國平安",
+   "group": "HK",
+   "file": "HK.02318.json",
+   "aliases": [
+    "HK.02318",
+    "2318.HK",
+    "02318",
+    "2318",
+    "02318.HK"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "HKEX DTOP (SEOCH stock options) 2026-12-22",
+   "sourceAsOf": "2026-12-22 (HKEX DTOP report date; file generated 2026-12-22 20:35 HKT)"
+  },
+  {
+   "id": "HK.02628",
+   "displayCode": "2628.HK",
+   "name": "中國人壽",
+   "label": "中國人壽",
+   "group": "HK",
+   "file": "HK.02628.json",
+   "aliases": [
+    "HK.02628",
+    "2628.HK",
+    "02628",
+    "2628",
+    "02628.HK"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "HKEX DTOP (SEOCH stock options) 2026-12-22",
+   "sourceAsOf": "2026-12-22 (HKEX DTOP report date; file generated 2026-12-22 20:35 HKT)"
+  },
+  {
+   "id": "HK.03328",
+   "displayCode": "3328.HK",
+   "name": "交通銀行",
+   "label": "交通銀行",
+   "group": "HK",
+   "file": "HK.03328.json",
+   "aliases": [
+    "HK.03328",
+    "3328.HK",
+    "03328",
+    "3328",
+    "03328.HK"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "HKEX DTOP (SEOCH stock options) 2026-12-22",
+   "sourceAsOf": "2026-12-22 (HKEX DTOP report date; file generated 2026-12-22 20:35 HKT)"
+  },
+  {
+   "id": "HK.00300",
+   "displayCode": "0300.HK",
+   "name": "美的集團",
+   "label": "美的集團",
+   "group": "HK",
+   "file": "HK.00300.json",
+   "aliases": [
+    "HK.00300",
+    "0300.HK",
+    "00300",
+    "300",
+    "00300.HK",
+    "300.HK"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "HKEX DTOP (SEOCH stock options) 2026-12-22",
+   "sourceAsOf": "2026-12-22 (HKEX DTOP report date; file generated 2026-12-22 20:35 HKT)"
+  },
+  {
+   "id": "HK.01299",
+   "displayCode": "1299.HK",
+   "name": "友邦保險",
+   "label": "友邦保險",
+   "group": "HK",
+   "file": "HK.01299.json",
+   "aliases": [
+    "HK.01299",
+    "1299.HK",
+    "01299",
+    "1299",
+    "01299.HK"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "HKEX DTOP (SEOCH stock options) 2026-12-22",
+   "sourceAsOf": "2026-12-22 (HKEX DTOP report date; file generated 2026-12-22 20:35 HKT)"
+  },
+  {
+   "id": "HK.00386",
+   "displayCode": "0386.HK",
+   "name": "中國石油化工股份",
+   "label": "中國石油化工股份",
+   "group": "HK",
+   "file": "HK.00386.json",
+   "aliases": [
+    "HK.00386",
+    "0386.HK",
+    "00386",
+    "386",
+    "00386.HK",
+    "386.HK"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "HKEX DTOP (SEOCH stock options) 2026-12-22",
+   "sourceAsOf": "2026-12-22 (HKEX DTOP report date; file generated 2026-12-22 20:35 HKT)"
+  },
+  {
+   "id": "HK.02899",
+   "displayCode": "2899.HK",
+   "name": "紫金礦業",
+   "label": "紫金礦業",
+   "group": "HK",
+   "file": "HK.02899.json",
+   "aliases": [
+    "HK.02899",
+    "2899.HK",
+    "02899",
+    "2899",
+    "02899.HK"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "HKEX DTOP (SEOCH stock options) 2026-12-22",
+   "sourceAsOf": "2026-12-22 (HKEX DTOP report date; file generated 2026-12-22 20:35 HKT)"
+  },
+  {
+   "id": "HK.00981",
+   "displayCode": "0981.HK",
+   "name": "中芯國際",
+   "label": "中芯國際",
+   "group": "HK",
+   "file": "HK.00981.json",
+   "aliases": [
+    "HK.00981",
+    "0981.HK",
+    "00981",
+    "981",
+    "00981.HK",
+    "981.HK"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "HKEX DTOP (SEOCH stock options) 2026-12-22",
+   "sourceAsOf": "2026-12-22 (HKEX DTOP report date; file generated 2026-12-22 20:35 HKT)"
+  },
+  {
+   "id": "HK.03308",
+   "displayCode": "3308.HK",
+   "name": "中際旭創",
+   "label": "中際旭創",
+   "group": "HK",
+   "file": "HK.03308.json",
+   "aliases": [
+    "HK.03308",
+    "3308.HK",
+    "03308",
+    "3308",
+    "03308.HK"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "HKEX DTOP (SEOCH stock options) 2026-12-22",
+   "sourceAsOf": "2026-12-22 (HKEX DTOP report date; file generated 2026-12-22 20:35 HKT)"
+  },
+  {
+   "id": "HK.01810",
+   "displayCode": "1810.HK",
+   "name": "小米集團-W",
+   "label": "小米集團-W",
+   "group": "HK",
+   "file": "HK.01810.json",
+   "aliases": [
+    "HK.01810",
+    "1810.HK",
+    "01810",
+    "1810",
+    "01810.HK"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "HKEX DTOP (SEOCH stock options) 2026-12-22",
+   "sourceAsOf": "2026-12-22 (HKEX DTOP report date; file generated 2026-12-22 20:35 HKT)"
+  },
+  {
+   "id": "HK.00728",
+   "displayCode": "0728.HK",
+   "name": "中國電信",
+   "label": "中國電信",
+   "group": "HK",
+   "file": "HK.00728.json",
+   "aliases": [
+    "HK.00728",
+    "0728.HK",
+    "00728",
+    "728",
+    "00728.HK",
+    "728.HK"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "HKEX DTOP (SEOCH stock options) 2026-12-22",
+   "sourceAsOf": "2026-12-22 (HKEX DTOP report date; file generated 2026-12-22 20:35 HKT)"
+  },
+  {
+   "id": "HK.01211",
+   "displayCode": "1211.HK",
+   "name": "比亞迪股份",
+   "label": "比亞迪股份",
+   "group": "HK",
+   "file": "HK.01211.json",
+   "aliases": [
+    "HK.01211",
+    "1211.HK",
+    "01211",
+    "1211",
+    "01211.HK"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "HKEX DTOP (SEOCH stock options) 2026-12-22",
+   "sourceAsOf": "2026-12-22 (HKEX DTOP report date; file generated 2026-12-22 20:35 HKT)"
+  },
+  {
+   "id": "HK.00998",
+   "displayCode": "0998.HK",
+   "name": "中信銀行",
+   "label": "中信銀行",
+   "group": "HK",
+   "file": "HK.00998.json",
+   "aliases": [
+    "HK.00998",
+    "0998.HK",
+    "00998",
+    "998",
+    "00998.HK",
+    "998.HK"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "HKEX DTOP (SEOCH stock options) 2026-12-22",
+   "sourceAsOf": "2026-12-22 (HKEX DTOP report date; file generated 2026-12-22 20:35 HKT)"
+  },
+  {
+   "id": "HK.01658",
+   "displayCode": "1658.HK",
+   "name": "郵儲銀行",
+   "label": "郵儲銀行",
+   "group": "HK",
+   "file": "HK.01658.json",
+   "aliases": [
+    "HK.01658",
+    "1658.HK",
+    "01658",
+    "1658",
+    "01658.HK"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "HKEX DTOP (SEOCH stock options) 2026-12-22",
+   "sourceAsOf": "2026-12-22 (HKEX DTOP report date; file generated 2026-12-22 20:35 HKT)"
+  },
+  {
+   "id": "HK.00945",
+   "displayCode": "0945.HK",
+   "name": "宏利金融-S",
+   "label": "宏利金融-S",
+   "group": "HK",
+   "file": "HK.00945.json",
+   "aliases": [
+    "HK.00945",
+    "0945.HK",
+    "00945",
+    "945",
+    "00945.HK",
+    "945.HK"
+   ],
+   "status": "no_options",
+   "noOptions": true,
+   "hasSnapshot": false,
+   "source": null,
+   "sourceAsOf": null
+  },
+  {
+   "id": "HK.02359",
+   "displayCode": "2359.HK",
+   "name": "藥明康德",
+   "label": "藥明康德",
+   "group": "HK",
+   "file": "HK.02359.json",
+   "aliases": [
+    "HK.02359",
+    "2359.HK",
+    "02359",
+    "2359",
+    "02359.HK"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "HKEX DTOP (SEOCH stock options) 2026-12-22",
+   "sourceAsOf": "2026-12-22 (HKEX DTOP report date; file generated 2026-12-22 20:35 HKT)"
+  },
+  {
+   "id": "HK.09999",
+   "displayCode": "9999.HK",
+   "name": "網易-S",
+   "label": "網易-S",
+   "group": "HK",
+   "file": "HK.09999.json",
+   "aliases": [
+    "HK.09999",
+    "9999.HK",
+    "09999",
+    "9999",
+    "09999.HK"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "HKEX DTOP (SEOCH stock options) 2026-12-22",
+   "sourceAsOf": "2026-12-22 (HKEX DTOP report date; file generated 2026-12-22 20:35 HKT)"
+  },
+  {
+   "id": "HK.09633",
+   "displayCode": "9633.HK",
+   "name": "農夫山泉",
+   "label": "農夫山泉",
+   "group": "HK",
+   "file": "HK.09633.json",
+   "aliases": [
+    "HK.09633",
+    "9633.HK",
+    "09633",
+    "9633",
+    "09633.HK"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "HKEX DTOP (SEOCH stock options) 2026-12-22",
+   "sourceAsOf": "2026-12-22 (HKEX DTOP report date; file generated 2026-12-22 20:35 HKT)"
+  },
+  {
+   "id": "HK.02388",
+   "displayCode": "2388.HK",
+   "name": "中銀香港",
+   "label": "中銀香港",
+   "group": "HK",
+   "file": "HK.02388.json",
+   "aliases": [
+    "HK.02388",
+    "2388.HK",
+    "02388",
+    "2388",
+    "02388.HK"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "HKEX DTOP (SEOCH stock options) 2026-12-22",
+   "sourceAsOf": "2026-12-22 (HKEX DTOP report date; file generated 2026-12-22 20:35 HKT)"
+  },
+  {
+   "id": "HK.00388",
+   "displayCode": "0388.HK",
+   "name": "香港交易所",
+   "label": "香港交易所",
+   "group": "HK",
+   "file": "HK.00388.json",
+   "aliases": [
+    "HK.00388",
+    "0388.HK",
+    "00388",
+    "388",
+    "00388.HK",
+    "388.HK"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "HKEX DTOP (SEOCH stock options) 2026-12-22",
+   "sourceAsOf": "2026-12-22 (HKEX DTOP report date; file generated 2026-12-22 20:35 HKT)"
+  },
+  {
+   "id": "HK.02475",
+   "displayCode": "2475.HK",
+   "name": "立訊精密",
+   "label": "立訊精密",
+   "group": "HK",
+   "file": "HK.02475.json",
+   "aliases": [
+    "HK.02475",
+    "2475.HK",
+    "02475",
+    "2475",
+    "02475.HK"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "HKEX DTOP (SEOCH stock options) 2026-12-22",
+   "sourceAsOf": "2026-12-22 (HKEX DTOP report date; file generated 2026-12-22 20:35 HKT)"
+  },
+  {
+   "id": "HK.06030",
+   "displayCode": "6030.HK",
+   "name": "中信証券",
+   "label": "中信証券",
+   "group": "HK",
+   "file": "HK.06030.json",
+   "aliases": [
+    "HK.06030",
+    "6030.HK",
+    "06030",
+    "6030",
+    "06030.HK"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "HKEX DTOP (SEOCH stock options) 2026-12-22",
+   "sourceAsOf": "2026-12-22 (HKEX DTOP report date; file generated 2026-12-22 20:35 HKT)"
+  },
+  {
+   "id": "HK.02888",
+   "displayCode": "2888.HK",
+   "name": "渣打集團",
+   "label": "渣打集團",
+   "group": "HK",
+   "file": "HK.02888.json",
+   "aliases": [
+    "HK.02888",
+    "2888.HK",
+    "02888",
+    "2888",
+    "02888.HK"
+   ],
+   "status": "no_options",
+   "noOptions": true,
+   "hasSnapshot": false,
+   "source": null,
+   "sourceAsOf": null
+  },
+  {
+   "id": "HK.03690",
+   "displayCode": "3690.HK",
+   "name": "美團-W",
+   "label": "美團-W",
+   "group": "HK",
+   "file": "HK.03690.json",
+   "aliases": [
+    "HK.03690",
+    "3690.HK",
+    "03690",
+    "3690",
+    "03690.HK"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "HKEX DTOP (SEOCH stock options) 2026-12-22",
+   "sourceAsOf": "2026-12-22 (HKEX DTOP report date; file generated 2026-12-22 20:35 HKT)"
+  },
+  {
+   "id": "HK.06160",
+   "displayCode": "6160.HK",
+   "name": "百濟神州",
+   "label": "百濟神州",
+   "group": "HK",
+   "file": "HK.06160.json",
+   "aliases": [
+    "HK.06160",
+    "6160.HK",
+    "06160",
+    "6160",
+    "06160.HK"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "HKEX DTOP (SEOCH stock options) 2026-12-22",
+   "sourceAsOf": "2026-12-22 (HKEX DTOP report date; file generated 2026-12-22 20:35 HKT)"
+  },
+  {
+   "id": "HK.01276",
+   "displayCode": "1276.HK",
+   "name": "恒瑞醫藥",
+   "label": "恒瑞醫藥",
+   "group": "HK",
+   "file": "HK.01276.json",
+   "aliases": [
+    "HK.01276",
+    "1276.HK",
+    "01276",
+    "1276",
+    "01276.HK"
+   ],
+   "status": "no_options",
+   "noOptions": true,
+   "hasSnapshot": false,
+   "source": null,
+   "sourceAsOf": null
+  },
+  {
+   "id": "HK.02328",
+   "displayCode": "2328.HK",
+   "name": "中國財險",
+   "label": "中國財險",
+   "group": "HK",
+   "file": "HK.02328.json",
+   "aliases": [
+    "HK.02328",
+    "2328.HK",
+    "02328",
+    "2328",
+    "02328.HK"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "HKEX DTOP (SEOCH stock options) 2026-12-22",
+   "sourceAsOf": "2026-12-22 (HKEX DTOP report date; file generated 2026-12-22 20:35 HKT)"
+  },
+  {
+   "id": "HK.00267",
+   "displayCode": "0267.HK",
+   "name": "中信股份",
+   "label": "中信股份",
+   "group": "HK",
+   "file": "HK.00267.json",
+   "aliases": [
+    "HK.00267",
+    "0267.HK",
+    "00267",
+    "267",
+    "00267.HK",
+    "267.HK"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "HKEX DTOP (SEOCH stock options) 2026-12-22",
+   "sourceAsOf": "2026-12-22 (HKEX DTOP report date; file generated 2026-12-22 20:35 HKT)"
+  },
+  {
+   "id": "HK.01339",
+   "displayCode": "1339.HK",
+   "name": "中國人民保險集團",
+   "label": "中國人民保險集團",
+   "group": "HK",
+   "file": "HK.01339.json",
+   "aliases": [
+    "HK.01339",
+    "1339.HK",
+    "01339",
+    "1339",
+    "01339.HK"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "HKEX DTOP (SEOCH stock options) 2026-12-22",
+   "sourceAsOf": "2026-12-22 (HKEX DTOP report date; file generated 2026-12-22 20:35 HKT)"
+  },
+  {
+   "id": "HK.02601",
+   "displayCode": "2601.HK",
+   "name": "中國太保",
+   "label": "中國太保",
+   "group": "HK",
+   "file": "HK.02601.json",
+   "aliases": [
+    "HK.02601",
+    "2601.HK",
+    "02601",
+    "2601",
+    "02601.HK"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "HKEX DTOP (SEOCH stock options) 2026-12-22",
+   "sourceAsOf": "2026-12-22 (HKEX DTOP report date; file generated 2026-12-22 20:35 HKT)"
+  },
+  {
+   "id": "HK.00016",
+   "displayCode": "0016.HK",
+   "name": "新鴻基地產",
+   "label": "新鴻基地產",
+   "group": "HK",
+   "file": "HK.00016.json",
+   "aliases": [
+    "HK.00016",
+    "0016.HK",
+    "00016",
+    "16",
+    "00016.HK",
+    "16.HK"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "HKEX DTOP (SEOCH stock options) 2026-12-22",
+   "sourceAsOf": "2026-12-22 (HKEX DTOP report date; file generated 2026-12-22 20:35 HKT)"
+  },
+  {
+   "id": "HK.02611",
+   "displayCode": "2611.HK",
+   "name": "國泰海通證券",
+   "label": "國泰海通證券",
+   "group": "HK",
+   "file": "HK.02611.json",
+   "aliases": [
+    "HK.02611",
+    "2611.HK",
+    "02611",
+    "2611",
+    "02611.HK"
+   ],
+   "status": "no_options",
+   "noOptions": true,
+   "hasSnapshot": false,
+   "source": null,
+   "sourceAsOf": null
+  },
+  {
+   "id": "HK.02259",
+   "displayCode": "2259.HK",
+   "name": "紫金黃金國際",
+   "label": "紫金黃金國際",
+   "group": "HK",
+   "file": "HK.02259.json",
+   "aliases": [
+    "HK.02259",
+    "2259.HK",
+    "02259",
+    "2259",
+    "02259.HK"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "HKEX DTOP (SEOCH stock options) 2026-12-22",
+   "sourceAsOf": "2026-12-22 (HKEX DTOP report date; file generated 2026-12-22 20:35 HKT)"
+  },
+  {
+   "id": "HK.03993",
+   "displayCode": "3993.HK",
+   "name": "洛陽鉬業",
+   "label": "洛陽鉬業",
+   "group": "HK",
+   "file": "HK.03993.json",
+   "aliases": [
+    "HK.03993",
+    "3993.HK",
+    "03993",
+    "3993",
+    "03993.HK"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "HKEX DTOP (SEOCH stock options) 2026-12-22",
+   "sourceAsOf": "2026-12-22 (HKEX DTOP report date; file generated 2026-12-22 20:35 HKT)"
+  },
+  {
+   "id": "HK.01919",
+   "displayCode": "1919.HK",
+   "name": "中遠海控",
+   "label": "中遠海控",
+   "group": "HK",
+   "file": "HK.01919.json",
+   "aliases": [
+    "HK.01919",
+    "1919.HK",
+    "01919",
+    "1919",
+    "01919.HK"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "HKEX DTOP (SEOCH stock options) 2026-12-22",
+   "sourceAsOf": "2026-12-22 (HKEX DTOP report date; file generated 2026-12-22 20:35 HKT)"
+  },
+  {
+   "id": "HK.02714",
+   "displayCode": "2714.HK",
+   "name": "牧原股份",
+   "label": "牧原股份",
+   "group": "HK",
+   "file": "HK.02714.json",
+   "aliases": [
+    "HK.02714",
+    "2714.HK",
+    "02714",
+    "2714",
+    "02714.HK"
+   ],
+   "status": "no_options",
+   "noOptions": true,
+   "hasSnapshot": false,
+   "source": null,
+   "sourceAsOf": null
+  },
+  {
+   "id": "HK.09618",
+   "displayCode": "9618.HK",
+   "name": "京東集團-SW",
+   "label": "京東集團-SW",
+   "group": "HK",
+   "file": "HK.09618.json",
+   "aliases": [
+    "HK.09618",
+    "9618.HK",
+    "09618",
+    "9618",
+    "09618.HK"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "HKEX DTOP (SEOCH stock options) 2026-12-22",
+   "sourceAsOf": "2026-12-22 (HKEX DTOP report date; file generated 2026-12-22 20:35 HKT)"
+  },
+  {
+   "id": "HK.00100",
+   "displayCode": "0100.HK",
+   "name": "MiniMax",
+   "label": "MiniMax",
+   "group": "HK",
+   "file": "HK.00100.json",
+   "aliases": [
+    "HK.00100",
+    "0100.HK",
+    "00100",
+    "100",
+    "00100.HK",
+    "100.HK",
+    "MiniMax",
+    "MNX",
+    "MINIMAX"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "HKEX DTOP (SEOCH stock options) 2026-12-22",
+   "sourceAsOf": "2026-12-22 (HKEX DTOP report date; file generated 2026-12-22 20:35 HKT)"
+  },
+  {
+   "id": "HK.09888",
+   "displayCode": "9888.HK",
+   "name": "百度集團",
+   "label": "百度集團",
+   "group": "HK",
+   "file": "HK.09888.json",
+   "aliases": [
+    "HK.09888",
+    "9888.HK",
+    "09888",
+    "9888",
+    "09888.HK",
+    "百度集團",
+    "Baidu",
+    "BIU",
+    "百度",
+    "BIDU"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "HKEX DTOP (SEOCH stock options) 2026-12-22",
+   "sourceAsOf": "2026-12-22 (HKEX DTOP report date; file generated 2026-12-22 20:35 HKT)"
+  },
+  {
+   "id": "HK.01024",
+   "displayCode": "1024.HK",
+   "name": "快手-W",
+   "label": "快手-W",
+   "group": "HK",
+   "file": "HK.01024.json",
+   "aliases": [
+    "HK.01024",
+    "1024.HK",
+    "01024",
+    "1024",
+    "01024.HK",
+    "快手-W",
+    "Kuaishou",
+    "KST",
+    "快手"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "HKEX DTOP (SEOCH stock options) 2026-12-22",
+   "sourceAsOf": "2026-12-22 (HKEX DTOP report date; file generated 2026-12-22 20:35 HKT)"
+  },
+  {
+   "id": "HK.09992",
+   "displayCode": "9992.HK",
+   "name": "泡泡瑪特",
+   "label": "泡泡瑪特",
+   "group": "HK",
+   "file": "HK.09992.json",
+   "aliases": [
+    "HK.09992",
+    "9992.HK",
+    "09992",
+    "9992",
+    "09992.HK",
+    "泡泡瑪特",
+    "Pop Mart",
+    "POP",
+    "POPMART"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "HKEX DTOP (SEOCH stock options) 2026-12-22",
+   "sourceAsOf": "2026-12-22 (HKEX DTOP report date; file generated 2026-12-22 20:35 HKT)"
+  },
+  {
+   "id": "HK.02513",
+   "displayCode": "2513.HK",
+   "name": "智譜",
+   "label": "智譜",
+   "group": "HK",
+   "file": "HK.02513.json",
+   "aliases": [
+    "HK.02513",
+    "2513.HK",
+    "02513",
+    "2513",
+    "02513.HK",
+    "智譜",
+    "Z.AI",
+    "KAT",
+    "智譜華章",
+    "ZAI"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "HKEX DTOP (SEOCH stock options) 2026-12-22",
+   "sourceAsOf": "2026-12-22 (HKEX DTOP report date; file generated 2026-12-22 20:35 HKT)"
+  },
+  {
+   "id": "HK.09868",
+   "displayCode": "9868.HK",
+   "name": "小鵬集團-W",
+   "label": "小鵬集團-W",
+   "group": "HK",
+   "file": "HK.09868.json",
+   "aliases": [
+    "HK.09868",
+    "9868.HK",
+    "09868",
+    "9868",
+    "09868.HK",
+    "小鵬集團-W",
+    "XPeng",
+    "PEN",
+    "小鵬",
+    "XPENG"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "HKEX DTOP (SEOCH stock options) 2026-12-22",
+   "sourceAsOf": "2026-12-22 (HKEX DTOP report date; file generated 2026-12-22 20:35 HKT)"
+  },
+  {
+   "id": "HK.09626",
+   "displayCode": "9626.HK",
+   "name": "嗶哩嗶哩-W",
+   "label": "嗶哩嗶哩-W",
+   "group": "HK",
+   "file": "HK.09626.json",
+   "aliases": [
+    "HK.09626",
+    "9626.HK",
+    "09626",
+    "9626",
+    "09626.HK",
+    "嗶哩嗶哩-W",
+    "Bilibili",
+    "BLI",
+    "B站",
+    "BILIBILI"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "HKEX DTOP (SEOCH stock options) 2026-12-22",
+   "sourceAsOf": "2026-12-22 (HKEX DTOP report date; file generated 2026-12-22 20:35 HKT)"
+  },
+  {
+   "id": "HK.02269",
+   "displayCode": "2269.HK",
+   "name": "藥明生物",
+   "label": "藥明生物",
+   "group": "HK",
+   "file": "HK.02269.json",
+   "aliases": [
+    "HK.02269",
+    "2269.HK",
+    "02269",
+    "2269",
+    "02269.HK",
+    "藥明生物",
+    "WuXi Biologics",
+    "WXB",
+    "藥明生物技術"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "HKEX DTOP (SEOCH stock options) 2026-12-22",
+   "sourceAsOf": "2026-12-22 (HKEX DTOP report date; file generated 2026-12-22 20:35 HKT)"
+  },
+  {
+   "id": "HK.02015",
+   "displayCode": "2015.HK",
+   "name": "理想汽車-W",
+   "label": "理想汽車-W",
+   "group": "HK",
+   "file": "HK.02015.json",
+   "aliases": [
+    "HK.02015",
+    "2015.HK",
+    "02015",
+    "2015",
+    "02015.HK",
+    "理想汽車-W",
+    "Li Auto",
+    "LAU",
+    "理想"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "HKEX DTOP (SEOCH stock options) 2026-12-22",
+   "sourceAsOf": "2026-12-22 (HKEX DTOP report date; file generated 2026-12-22 20:35 HKT)"
+  },
+  {
+   "id": "HK.00992",
+   "displayCode": "0992.HK",
+   "name": "聯想集團",
+   "label": "聯想集團",
+   "group": "HK",
+   "file": "HK.00992.json",
+   "aliases": [
+    "HK.00992",
+    "0992.HK",
+    "00992",
+    "992",
+    "00992.HK",
+    "992.HK",
+    "聯想集團",
+    "Lenovo",
+    "LEN",
+    "聯想"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "HKEX DTOP (SEOCH stock options) 2026-12-22",
+   "sourceAsOf": "2026-12-22 (HKEX DTOP report date; file generated 2026-12-22 20:35 HKT)"
+  },
+  {
+   "id": "HK.09961",
+   "displayCode": "9961.HK",
+   "name": "攜程集團-S",
+   "label": "攜程集團-S",
+   "group": "HK",
+   "file": "HK.09961.json",
+   "aliases": [
+    "HK.09961",
+    "9961.HK",
+    "09961",
+    "9961",
+    "09961.HK",
+    "攜程集團-S",
+    "Trip.com",
+    "TRP",
+    "攜程"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "HKEX DTOP (SEOCH stock options) 2026-12-22",
+   "sourceAsOf": "2026-12-22 (HKEX DTOP report date; file generated 2026-12-22 20:35 HKT)"
+  },
+  {
+   "id": "HK.00027",
+   "displayCode": "0027.HK",
+   "name": "銀河娛樂",
+   "label": "銀河娛樂",
+   "group": "HK",
+   "file": "HK.00027.json",
+   "aliases": [
+    "HK.00027",
+    "0027.HK",
+    "00027",
+    "27",
+    "00027.HK",
+    "27.HK",
+    "銀河娛樂",
+    "Galaxy Entertainment",
+    "GLX",
+    "銀河"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "HKEX DTOP (SEOCH stock options) 2026-12-22",
+   "sourceAsOf": "2026-12-22 (HKEX DTOP report date; file generated 2026-12-22 20:35 HKT)"
+  },
+  {
+   "id": "HK.02020",
+   "displayCode": "2020.HK",
+   "name": "安踏體育",
+   "label": "安踏體育",
+   "group": "HK",
+   "file": "HK.02020.json",
+   "aliases": [
+    "HK.02020",
+    "2020.HK",
+    "02020",
+    "2020",
+    "02020.HK",
+    "安踏體育",
+    "ANTA Sports",
+    "ANA",
+    "安踏"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "HKEX DTOP (SEOCH stock options) 2026-12-22",
+   "sourceAsOf": "2026-12-22 (HKEX DTOP report date; file generated 2026-12-22 20:35 HKT)"
+  },
+  {
+   "id": "HK.00175",
+   "displayCode": "0175.HK",
+   "name": "吉利汽車",
+   "label": "吉利汽車",
+   "group": "HK",
+   "file": "HK.00175.json",
+   "aliases": [
+    "HK.00175",
+    "0175.HK",
+    "00175",
+    "175",
+    "00175.HK",
+    "175.HK",
+    "吉利汽車",
+    "Geely Auto",
+    "GAH",
+    "吉利"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "HKEX DTOP (SEOCH stock options) 2026-12-22",
+   "sourceAsOf": "2026-12-22 (HKEX DTOP report date; file generated 2026-12-22 20:35 HKT)"
+  },
+  {
+   "id": "HK.09866",
+   "displayCode": "9866.HK",
+   "name": "蔚來-SW",
+   "label": "蔚來-SW",
+   "group": "HK",
+   "file": "HK.09866.json",
+   "aliases": [
+    "HK.09866",
+    "9866.HK",
+    "09866",
+    "9866",
+    "09866.HK",
+    "蔚來-SW",
+    "NIO",
+    "蔚來"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "HKEX DTOP (SEOCH stock options) 2026-12-22",
+   "sourceAsOf": "2026-12-22 (HKEX DTOP report date; file generated 2026-12-22 20:35 HKT)"
+  },
+  {
+   "id": "HK.01787",
+   "displayCode": "1787.HK",
+   "name": "山東黃金",
+   "label": "山東黃金",
+   "group": "HK",
+   "file": "HK.01787.json",
+   "aliases": [
+    "HK.01787",
+    "1787.HK",
+    "01787",
+    "1787",
+    "01787.HK",
+    "山東黃金",
+    "Shandong Gold",
+    "SGM"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "HKEX DTOP (SEOCH stock options) 2026-12-22",
+   "sourceAsOf": "2026-12-22 (HKEX DTOP report date; file generated 2026-12-22 20:35 HKT)"
+  },
+  {
+   "id": "HK.06181",
+   "displayCode": "6181.HK",
+   "name": "老鋪黃金",
+   "label": "老鋪黃金",
+   "group": "HK",
+   "file": "HK.06181.json",
+   "aliases": [
+    "HK.06181",
+    "6181.HK",
+    "06181",
+    "6181",
+    "06181.HK",
+    "老鋪黃金",
+    "Laopu Gold",
+    "LAO",
+    "老鋪"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "HKEX DTOP (SEOCH stock options) 2026-12-22",
+   "sourceAsOf": "2026-12-22 (HKEX DTOP report date; file generated 2026-12-22 20:35 HKT)"
+  },
+  {
+   "id": "HK.09660",
+   "displayCode": "9660.HK",
+   "name": "地平綫機器人-W",
+   "label": "地平綫機器人-W",
+   "group": "HK",
+   "file": "HK.09660.json",
+   "aliases": [
+    "HK.09660",
+    "9660.HK",
+    "09660",
+    "9660",
+    "09660.HK",
+    "地平綫機器人-W",
+    "Horizon Robotics",
+    "HRB",
+    "地平線",
+    "地平綫"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "HKEX DTOP (SEOCH stock options) 2026-12-22",
+   "sourceAsOf": "2026-12-22 (HKEX DTOP report date; file generated 2026-12-22 20:35 HKT)"
+  },
+  {
+   "id": "HK.00762",
+   "displayCode": "0762.HK",
+   "name": "中國聯通",
+   "label": "中國聯通",
+   "group": "HK",
+   "file": "HK.00762.json",
+   "aliases": [
+    "HK.00762",
+    "0762.HK",
+    "00762",
+    "762",
+    "00762.HK",
+    "762.HK",
+    "中國聯通",
+    "China Unicom",
+    "CHU",
+    "聯通"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "HKEX DTOP (SEOCH stock options) 2026-12-22",
+   "sourceAsOf": "2026-12-22 (HKEX DTOP report date; file generated 2026-12-22 20:35 HKT)"
+  },
+  {
+   "id": "HK.02423",
+   "displayCode": "2423.HK",
+   "name": "貝殼-W",
+   "label": "貝殼-W",
+   "group": "HK",
+   "file": "HK.02423.json",
+   "aliases": [
+    "HK.02423",
+    "2423.HK",
+    "02423",
+    "2423",
+    "02423.HK",
+    "貝殼-W",
+    "KE Holdings",
+    "KEH",
+    "貝殼"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "HKEX DTOP (SEOCH stock options) 2026-12-22",
+   "sourceAsOf": "2026-12-22 (HKEX DTOP report date; file generated 2026-12-22 20:35 HKT)"
+  },
+  {
+   "id": "HK.02382",
+   "displayCode": "2382.HK",
+   "name": "舜宇光學科技",
+   "label": "舜宇光學科技",
+   "group": "HK",
+   "file": "HK.02382.json",
+   "aliases": [
+    "HK.02382",
+    "2382.HK",
+    "02382",
+    "2382",
+    "02382.HK",
+    "舜宇光學科技",
+    "Sunny Optical",
+    "SNO",
+    "舜宇"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "HKEX DTOP (SEOCH stock options) 2026-12-22",
+   "sourceAsOf": "2026-12-22 (HKEX DTOP report date; file generated 2026-12-22 20:35 HKT)"
+  },
+  {
+   "id": "HK.02018",
+   "displayCode": "2018.HK",
+   "name": "瑞聲科技",
+   "label": "瑞聲科技",
+   "group": "HK",
+   "file": "HK.02018.json",
+   "aliases": [
+    "HK.02018",
+    "2018.HK",
+    "02018",
+    "2018",
+    "02018.HK",
+    "瑞聲科技",
+    "AAC Technologies",
+    "AAC",
+    "瑞聲"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "HKEX DTOP (SEOCH stock options) 2026-12-22",
+   "sourceAsOf": "2026-12-22 (HKEX DTOP report date; file generated 2026-12-22 20:35 HKT)"
+  },
+  {
+   "id": "HK.02319",
+   "displayCode": "2319.HK",
+   "name": "蒙牛乳業",
+   "label": "蒙牛乳業",
+   "group": "HK",
+   "file": "HK.02319.json",
+   "aliases": [
+    "HK.02319",
+    "2319.HK",
+    "02319",
+    "2319",
+    "02319.HK",
+    "蒙牛乳業",
+    "China Mengniu Dairy",
+    "MEN",
+    "蒙牛"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "HKEX DTOP (SEOCH stock options) 2026-12-22",
+   "sourceAsOf": "2026-12-22 (HKEX DTOP report date; file generated 2026-12-22 20:35 HKT)"
+  },
+  {
+   "id": "HK.00001",
+   "displayCode": "0001.HK",
+   "name": "長和",
+   "label": "長和",
+   "group": "HK",
+   "file": "HK.00001.json",
+   "aliases": [
+    "HK.00001",
+    "0001.HK",
+    "00001",
+    "1",
+    "00001.HK",
+    "1.HK",
+    "長和",
+    "CK Hutchison",
+    "CKH"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "HKEX DTOP (SEOCH stock options) 2026-12-22",
+   "sourceAsOf": "2026-12-22 (HKEX DTOP report date; file generated 2026-12-22 20:35 HKT)"
+  },
+  {
+   "id": "HK.00823",
+   "displayCode": "0823.HK",
+   "name": "領展房產基金",
+   "label": "領展房產基金",
+   "group": "HK",
+   "file": "HK.00823.json",
+   "aliases": [
+    "HK.00823",
+    "0823.HK",
+    "00823",
+    "823",
+    "00823.HK",
+    "823.HK",
+    "領展房產基金",
+    "Link REIT",
+    "LNK",
+    "領展"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "HKEX DTOP (SEOCH stock options) 2026-12-22",
+   "sourceAsOf": "2026-12-22 (HKEX DTOP report date; file generated 2026-12-22 20:35 HKT)"
+  },
+  {
+   "id": "HK.01928",
+   "displayCode": "1928.HK",
+   "name": "金沙中國",
+   "label": "金沙中國",
+   "group": "HK",
+   "file": "HK.01928.json",
+   "aliases": [
+    "HK.01928",
+    "1928.HK",
+    "01928",
+    "1928",
+    "01928.HK",
+    "金沙中國",
+    "Sands China",
+    "SAN",
+    "金沙"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "HKEX DTOP (SEOCH stock options) 2026-12-22",
+   "sourceAsOf": "2026-12-22 (HKEX DTOP report date; file generated 2026-12-22 20:35 HKT)"
+  },
+  {
+   "id": "US.SPX",
+   "displayCode": "SPX",
+   "name": "標普500指數",
+   "label": "標普500指數（SPX 指數期權）",
+   "group": "INDEX",
+   "file": "US.SPX.json",
+   "aliases": [
+    "US.SPX",
+    "SPX",
+    "標普500",
+    "標普500指數"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "Cboe delayed quotes",
+   "sourceAsOf": "2026-12-22 16:15:23 (Cboe delayed_quotes timestamp, as given by Cboe)",
+   "optionLabel": "SPX 指數期權"
+  },
+  {
+   "id": "US.MES",
+   "displayCode": "MES",
+   "name": "微型標普500期貨",
+   "label": "微型標普500期貨（SPX 期權）",
+   "group": "INDEX",
+   "file": "US.MES.json",
+   "aliases": [
+    "US.MES",
+    "MES"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "Cboe delayed quotes",
+   "sourceAsOf": "2026-12-22 16:15:23 (Cboe delayed_quotes timestamp, as given by Cboe)",
+   "optionLabel": "SPX 期權",
+   "note": "微型標普500期貨以 SPX 指數期權計算。"
+  },
+  {
+   "id": "US.NVDA",
+   "displayCode": "NVDA",
+   "name": "輝達",
+   "label": "輝達",
+   "group": "US",
+   "file": "US.NVDA.json",
+   "aliases": [
+    "US.NVDA",
+    "NVDA"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "Cboe delayed quotes",
+   "sourceAsOf": "2026-12-22 16:15:25 (Cboe delayed_quotes timestamp, as given by Cboe)"
+  },
+  {
+   "id": "US.SPY",
+   "displayCode": "SPY",
+   "name": "標普500",
+   "label": "標普500",
+   "group": "US",
+   "file": "US.SPY.json",
+   "aliases": [
+    "US.SPY",
+    "SPY"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "Cboe delayed quotes",
+   "sourceAsOf": "2026-12-22 16:15:27 (Cboe delayed_quotes timestamp, as given by Cboe)"
+  },
+  {
+   "id": "US.VOO",
+   "displayCode": "VOO",
+   "name": "Vanguard 標普500",
+   "label": "Vanguard 標普500",
+   "group": "US",
+   "file": "US.VOO.json",
+   "aliases": [
+    "US.VOO",
+    "VOO"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "Yahoo Finance option chain (replaced stale Cboe)",
+   "sourceAsOf": "Yahoo quote time 2026-12-23T00:18:18+08:00 HKT; option last trades up to 2026-12-22 US close"
+  },
+  {
+   "id": "US.QQQ",
+   "displayCode": "QQQ",
+   "name": "納指100",
+   "label": "納指100",
+   "group": "US",
+   "file": "US.QQQ.json",
+   "aliases": [
+    "US.QQQ",
+    "QQQ"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "Cboe delayed quotes",
+   "sourceAsOf": "2026-12-22 16:15:21 (Cboe delayed_quotes timestamp, as given by Cboe)"
+  },
+  {
+   "id": "US.DIA",
+   "displayCode": "DIA",
+   "name": "道指",
+   "label": "道指",
+   "group": "US",
+   "file": "US.DIA.json",
+   "aliases": [
+    "US.DIA",
+    "DIA"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "Yahoo Finance option chain (replaced stale Cboe)",
+   "sourceAsOf": "Yahoo quote time 2026-12-23T00:17:04+08:00 HKT; option last trades up to 2026-12-22 US close"
+  },
+  {
+   "id": "US.VTI",
+   "displayCode": "VTI",
+   "name": "美國全市場",
+   "label": "美國全市場",
+   "group": "US",
+   "file": "US.VTI.json",
+   "aliases": [
+    "US.VTI",
+    "VTI"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "Yahoo Finance option chain (replaced stale Cboe)",
+   "sourceAsOf": "Yahoo quote time 2026-12-23T00:18:23+08:00 HKT; option last trades up to 2026-12-22 US close"
+  },
+  {
+   "id": "US.IWM",
+   "displayCode": "IWM",
+   "name": "羅素2000",
+   "label": "羅素2000",
+   "group": "US",
+   "file": "US.IWM.json",
+   "aliases": [
+    "US.IWM",
+    "IWM"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "Cboe delayed quotes",
+   "sourceAsOf": "2026-12-22 16:15:25 (Cboe delayed_quotes timestamp, as given by Cboe)"
+  },
+  {
+   "id": "US.MCHI",
+   "displayCode": "MCHI",
+   "name": "iShares MSCI 中國",
+   "label": "iShares MSCI 中國",
+   "group": "US",
+   "file": "US.MCHI.json",
+   "aliases": [
+    "US.MCHI",
+    "MCHI"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "Yahoo Finance option chain (replaced stale Cboe)",
+   "sourceAsOf": "Yahoo quote time 2026-12-23T00:17:44+08:00 HKT; option last trades up to 2026-12-22 US close"
+  },
+  {
+   "id": "US.FXI",
+   "displayCode": "FXI",
+   "name": "iShares 中國大型股",
+   "label": "iShares 中國大型股",
+   "group": "US",
+   "file": "US.FXI.json",
+   "aliases": [
+    "US.FXI",
+    "FXI"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "Yahoo Finance option chain (replaced stale Cboe)",
+   "sourceAsOf": "Yahoo quote time 2026-12-23T00:16:41+08:00 HKT; option last trades up to 2026-12-22 US close"
+  },
+  {
+   "id": "510300.SH",
+   "displayCode": "510300.SH",
+   "name": "滬深300ETF",
+   "label": "滬深300ETF",
+   "group": "INDEX",
+   "file": "510300.SH.json",
+   "aliases": [
+    "510300.SH"
+   ],
+   "status": "no_options",
+   "noOptions": true,
+   "hasSnapshot": false,
+   "source": null,
+   "sourceAsOf": null
+  },
+  {
+   "id": "US.AAPL",
+   "displayCode": "AAPL",
+   "name": "蘋果",
+   "label": "蘋果",
+   "group": "US",
+   "file": "US.AAPL.json",
+   "aliases": [
+    "US.AAPL",
+    "AAPL"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "Cboe delayed quotes",
+   "sourceAsOf": "2026-12-22 16:14:34 (Cboe delayed_quotes timestamp, as given by Cboe)"
+  },
+  {
+   "id": "US.MSFT",
+   "displayCode": "MSFT",
+   "name": "微軟",
+   "label": "微軟",
+   "group": "US",
+   "file": "US.MSFT.json",
+   "aliases": [
+    "US.MSFT",
+    "MSFT"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "Cboe delayed quotes",
+   "sourceAsOf": "2026-12-22 16:15:25 (Cboe delayed_quotes timestamp, as given by Cboe)"
+  },
+  {
+   "id": "US.GOOG",
+   "displayCode": "GOOG",
+   "name": "Alphabet（Google）",
+   "label": "Alphabet（Google）",
+   "group": "US",
+   "file": "US.GOOG.json",
+   "aliases": [
+    "US.GOOG",
+    "GOOG"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "Cboe delayed quotes",
+   "sourceAsOf": "2026-12-22 16:15:31 (Cboe delayed_quotes timestamp, as given by Cboe)"
+  },
+  {
+   "id": "US.AMZN",
+   "displayCode": "AMZN",
+   "name": "亞馬遜",
+   "label": "亞馬遜",
+   "group": "US",
+   "file": "US.AMZN.json",
+   "aliases": [
+    "US.AMZN",
+    "AMZN"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "Cboe delayed quotes",
+   "sourceAsOf": "2026-12-22 16:14:28 (Cboe delayed_quotes timestamp, as given by Cboe)"
+  },
+  {
+   "id": "US.SPCX",
+   "displayCode": "SPCX",
+   "name": "SpaceX",
+   "label": "SpaceX",
+   "group": "US",
+   "file": "US.SPCX.json",
+   "aliases": [
+    "US.SPCX",
+    "SPCX"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "Cboe delayed quotes",
+   "sourceAsOf": "2026-12-22 16:15:22 (Cboe delayed_quotes timestamp, as given by Cboe)"
+  },
+  {
+   "id": "US.META",
+   "displayCode": "META",
+   "name": "Meta（Facebook）",
+   "label": "Meta（Facebook）",
+   "group": "US",
+   "file": "US.META.json",
+   "aliases": [
+    "US.META",
+    "META"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "Cboe delayed quotes",
+   "sourceAsOf": "2026-12-22 16:15:26 (Cboe delayed_quotes timestamp, as given by Cboe)"
+  },
+  {
+   "id": "US.TSLA",
+   "displayCode": "TSLA",
+   "name": "特斯拉",
+   "label": "特斯拉",
+   "group": "US",
+   "file": "US.TSLA.json",
+   "aliases": [
+    "US.TSLA",
+    "TSLA"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "Cboe delayed quotes",
+   "sourceAsOf": "2026-12-22 16:15:30 (Cboe delayed_quotes timestamp, as given by Cboe)"
+  },
+  {
+   "id": "US.AVGO",
+   "displayCode": "AVGO",
+   "name": "博通",
+   "label": "博通",
+   "group": "US",
+   "file": "US.AVGO.json",
+   "aliases": [
+    "US.AVGO",
+    "AVGO"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "Cboe delayed quotes",
+   "sourceAsOf": "2026-12-22 16:14:32 (Cboe delayed_quotes timestamp, as given by Cboe)"
+  },
+  {
+   "id": "US.LLY",
+   "displayCode": "LLY",
+   "name": "禮來",
+   "label": "禮來",
+   "group": "US",
+   "file": "US.LLY.json",
+   "aliases": [
+    "US.LLY",
+    "LLY"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "Yahoo Finance option chain (replaced stale Cboe)",
+   "sourceAsOf": "Yahoo quote time 2026-12-23T00:17:30+08:00 HKT; option last trades up to 2026-12-22 US close"
+  },
+  {
+   "id": "US.BRK.B",
+   "displayCode": "BRK.B",
+   "name": "伯克希爾B",
+   "label": "伯克希爾B",
+   "group": "US",
+   "file": "US.BRK.B.json",
+   "aliases": [
+    "US.BRK.B",
+    "BRK.B"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "Yahoo Finance option chain (replaced stale Cboe)",
+   "sourceAsOf": "Yahoo quote time 2026-12-23T00:16:53+08:00 HKT; option last trades up to 2026-12-22 US close"
+  },
+  {
+   "id": "US.ANT",
+   "displayCode": "ANT",
+   "name": "Anthropic",
+   "label": "Anthropic",
+   "group": "US",
+   "file": "US.ANT.json",
+   "aliases": [
+    "US.ANT",
+    "ANT"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "Cboe delayed quotes",
+   "sourceAsOf": "2026-12-22 16:14:28 (Cboe delayed_quotes timestamp, as given by Cboe)"
+  },
+  {
+   "id": "US.WMT",
+   "displayCode": "WMT",
+   "name": "沃爾瑪",
+   "label": "沃爾瑪",
+   "group": "US",
+   "file": "US.WMT.json",
+   "aliases": [
+    "US.WMT",
+    "WMT"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "Cboe delayed quotes",
+   "sourceAsOf": "2026-12-22 16:15:25 (Cboe delayed_quotes timestamp, as given by Cboe)"
+  },
+  {
+   "id": "US.JPM",
+   "displayCode": "JPM",
+   "name": "摩根大通",
+   "label": "摩根大通",
+   "group": "US",
+   "file": "US.JPM.json",
+   "aliases": [
+    "US.JPM",
+    "JPM"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "Yahoo Finance option chain (replaced stale Cboe)",
+   "sourceAsOf": "Yahoo quote time 2026-12-23T00:17:30+08:00 HKT; option last trades up to 2026-12-22 US close"
+  },
+  {
+   "id": "US.V",
+   "displayCode": "V",
+   "name": "Visa",
+   "label": "Visa",
+   "group": "US",
+   "file": "US.V.json",
+   "aliases": [
+    "US.V",
+    "V"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "Yahoo Finance option chain (replaced stale Cboe)",
+   "sourceAsOf": "Yahoo quote time 2026-12-23T00:18:16+08:00 HKT; option last trades up to 2026-12-22 US close"
+  },
+  {
+   "id": "US.MU",
+   "displayCode": "MU",
+   "name": "美光",
+   "label": "美光",
+   "group": "US",
+   "file": "US.MU.json",
+   "aliases": [
+    "US.MU",
+    "MU"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "Cboe delayed quotes",
+   "sourceAsOf": "2026-12-22 16:15:27 (Cboe delayed_quotes timestamp, as given by Cboe)"
+  },
+  {
+   "id": "US.AMD",
+   "displayCode": "AMD",
+   "name": "AMD",
+   "label": "AMD",
+   "group": "US",
+   "file": "US.AMD.json",
+   "aliases": [
+    "US.AMD",
+    "AMD"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "Cboe delayed quotes",
+   "sourceAsOf": "2026-12-22 16:14:28 (Cboe delayed_quotes timestamp, as given by Cboe)"
+  },
+  {
+   "id": "US.JNJ",
+   "displayCode": "JNJ",
+   "name": "強生",
+   "label": "強生",
+   "group": "US",
+   "file": "US.JNJ.json",
+   "aliases": [
+    "US.JNJ",
+    "JNJ"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "Yahoo Finance option chain (replaced stale Cboe)",
+   "sourceAsOf": "Yahoo quote time 2026-12-23T00:17:21+08:00 HKT; option last trades up to 2026-12-22 US close"
+  },
+  {
+   "id": "US.XOM",
+   "displayCode": "XOM",
+   "name": "埃克森美孚",
+   "label": "埃克森美孚",
+   "group": "US",
+   "file": "US.XOM.json",
+   "aliases": [
+    "US.XOM",
+    "XOM"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "Yahoo Finance option chain (replaced stale Cboe)",
+   "sourceAsOf": "Yahoo quote time 2026-12-23T00:18:25+08:00 HKT; option last trades up to 2026-12-22 US close"
+  },
+  {
+   "id": "US.MA",
+   "displayCode": "MA",
+   "name": "Mastercard",
+   "label": "Mastercard",
+   "group": "US",
+   "file": "US.MA.json",
+   "aliases": [
+    "US.MA",
+    "MA"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "Yahoo Finance option chain (replaced stale Cboe)",
+   "sourceAsOf": "Yahoo quote time 2026-12-23T00:17:30+08:00 HKT; option last trades up to 2026-12-22 US close"
+  },
+  {
+   "id": "US.ABBV",
+   "displayCode": "ABBV",
+   "name": "艾伯維",
+   "label": "艾伯維",
+   "group": "US",
+   "file": "US.ABBV.json",
+   "aliases": [
+    "US.ABBV",
+    "ABBV"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "Yahoo Finance option chain (replaced stale Cboe)",
+   "sourceAsOf": "Yahoo quote time 2026-12-23T00:16:38+08:00 HKT; option last trades up to 2026-12-22 US close"
+  },
+  {
+   "id": "US.COST",
+   "displayCode": "COST",
+   "name": "好市多",
+   "label": "好市多",
+   "group": "US",
+   "file": "US.COST.json",
+   "aliases": [
+    "US.COST",
+    "COST"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "Yahoo Finance option chain (replaced stale Cboe)",
+   "sourceAsOf": "Yahoo quote time 2026-12-23T00:17:00+08:00 HKT; option last trades up to 2026-12-22 US close"
+  },
+  {
+   "id": "US.KO",
+   "displayCode": "KO",
+   "name": "可口可樂",
+   "label": "可口可樂",
+   "group": "US",
+   "file": "US.KO.json",
+   "aliases": [
+    "US.KO",
+    "KO"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "Cboe delayed quotes",
+   "sourceAsOf": "2026-12-22 16:15:33 (Cboe delayed_quotes timestamp, as given by Cboe)"
+  },
+  {
+   "id": "US.PLTR",
+   "displayCode": "PLTR",
+   "name": "Palantir",
+   "label": "Palantir",
+   "group": "US",
+   "file": "US.PLTR.json",
+   "aliases": [
+    "US.PLTR",
+    "PLTR"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "Cboe delayed quotes",
+   "sourceAsOf": "2026-12-22 16:15:31 (Cboe delayed_quotes timestamp, as given by Cboe)"
+  },
+  {
+   "id": "US.CVX",
+   "displayCode": "CVX",
+   "name": "雪佛龍",
+   "label": "雪佛龍",
+   "group": "US",
+   "file": "US.CVX.json",
+   "aliases": [
+    "US.CVX",
+    "CVX"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "Yahoo Finance option chain (replaced stale Cboe)",
+   "sourceAsOf": "Yahoo quote time 2026-12-23T00:17:00+08:00 HKT; option last trades up to 2026-12-22 US close"
+  },
+  {
+   "id": "US.PG",
+   "displayCode": "PG",
+   "name": "寶潔",
+   "label": "寶潔",
+   "group": "US",
+   "file": "US.PG.json",
+   "aliases": [
+    "US.PG",
+    "PG"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "Yahoo Finance option chain (replaced stale Cboe)",
+   "sourceAsOf": "Yahoo quote time 2026-12-23T00:17:12+08:00 HKT; option last trades up to 2026-12-22 US close"
+  },
+  {
+   "id": "US.CSCO",
+   "displayCode": "CSCO",
+   "name": "思科",
+   "label": "思科",
+   "group": "US",
+   "file": "US.CSCO.json",
+   "aliases": [
+    "US.CSCO",
+    "CSCO"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "Cboe delayed quotes",
+   "sourceAsOf": "2026-12-22 16:15:26 (Cboe delayed_quotes timestamp, as given by Cboe)"
+  },
+  {
+   "id": "US.HD",
+   "displayCode": "HD",
+   "name": "家得寶",
+   "label": "家得寶",
+   "group": "US",
+   "file": "US.HD.json",
+   "aliases": [
+    "US.HD",
+    "HD"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "Yahoo Finance option chain (replaced stale Cboe)",
+   "sourceAsOf": "Yahoo quote time 2026-12-23T00:17:15+08:00 HKT; option last trades up to 2026-12-22 US close"
+  },
+  {
+   "id": "US.MRK",
+   "displayCode": "MRK",
+   "name": "默沙東",
+   "label": "默沙東",
+   "group": "US",
+   "file": "US.MRK.json",
+   "aliases": [
+    "US.MRK",
+    "MRK"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "Yahoo Finance option chain (replaced stale Cboe)",
+   "sourceAsOf": "Yahoo quote time 2026-12-23T00:17:45+08:00 HKT; option last trades up to 2026-12-22 US close"
+  },
+  {
+   "id": "US.BAC",
+   "displayCode": "BAC",
+   "name": "美國銀行",
+   "label": "美國銀行",
+   "group": "US",
+   "file": "US.BAC.json",
+   "aliases": [
+    "US.BAC",
+    "BAC"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "Cboe delayed quotes",
+   "sourceAsOf": "2026-12-22 16:14:29 (Cboe delayed_quotes timestamp, as given by Cboe)"
+  },
+  {
+   "id": "US.GE",
+   "displayCode": "GE",
+   "name": "GE Aerospace",
+   "label": "GE Aerospace",
+   "group": "US",
+   "file": "US.GE.json",
+   "aliases": [
+    "US.GE",
+    "GE"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "Yahoo Finance option chain (replaced stale Cboe)",
+   "sourceAsOf": "Yahoo quote time 2026-12-23T00:17:01+08:00 HKT; option last trades up to 2026-12-22 US close"
+  },
+  {
+   "id": "US.ORCL",
+   "displayCode": "ORCL",
+   "name": "甲骨文",
+   "label": "甲骨文",
+   "group": "US",
+   "file": "US.ORCL.json",
+   "aliases": [
+    "US.ORCL",
+    "ORCL"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "Cboe delayed quotes",
+   "sourceAsOf": "2026-12-22 16:15:25 (Cboe delayed_quotes timestamp, as given by Cboe)"
+  },
+  {
+   "id": "US.UNH",
+   "displayCode": "UNH",
+   "name": "聯合健康",
+   "label": "聯合健康",
+   "group": "US",
+   "file": "US.UNH.json",
+   "aliases": [
+    "US.UNH",
+    "UNH"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "Yahoo Finance option chain (replaced stale Cboe)",
+   "sourceAsOf": "Yahoo quote time 2026-12-23T00:18:12+08:00 HKT; option last trades up to 2026-12-22 US close"
+  },
+  {
+   "id": "US.INTC",
+   "displayCode": "INTC",
+   "name": "英特爾",
+   "label": "英特爾",
+   "group": "US",
+   "file": "US.INTC.json",
+   "aliases": [
+    "US.INTC",
+    "INTC"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "Cboe delayed quotes",
+   "sourceAsOf": "2026-12-22 16:15:22 (Cboe delayed_quotes timestamp, as given by Cboe)"
+  },
+  {
+   "id": "US.PANW",
+   "displayCode": "PANW",
+   "name": "Palo Alto",
+   "label": "Palo Alto",
+   "group": "US",
+   "file": "US.PANW.json",
+   "aliases": [
+    "US.PANW",
+    "PANW"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "Cboe delayed quotes",
+   "sourceAsOf": "2026-12-22 16:15:21 (Cboe delayed_quotes timestamp, as given by Cboe)"
+  },
+  {
+   "id": "US.PM",
+   "displayCode": "PM",
+   "name": "菲利普莫里斯",
+   "label": "菲利普莫里斯",
+   "group": "US",
+   "file": "US.PM.json",
+   "aliases": [
+    "US.PM",
+    "PM"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "Yahoo Finance option chain (replaced stale Cboe)",
+   "sourceAsOf": "Yahoo quote time 2026-12-23T00:17:57+08:00 HKT; option last trades up to 2026-12-22 US close"
+  },
+  {
+   "id": "US.RTX",
+   "displayCode": "RTX",
+   "name": "RTX",
+   "label": "RTX",
+   "group": "US",
+   "file": "US.RTX.json",
+   "aliases": [
+    "US.RTX",
+    "RTX"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "Yahoo Finance option chain (replaced stale Cboe)",
+   "sourceAsOf": "Yahoo quote time 2026-12-23T00:17:39+08:00 HKT; option last trades up to 2026-12-22 US close"
+  },
+  {
+   "id": "US.MS",
+   "displayCode": "MS",
+   "name": "摩根士丹利",
+   "label": "摩根士丹利",
+   "group": "US",
+   "file": "US.MS.json",
+   "aliases": [
+    "US.MS",
+    "MS"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "Yahoo Finance option chain (replaced stale Cboe)",
+   "sourceAsOf": "Yahoo quote time 2026-12-23T00:17:42+08:00 HKT; option last trades up to 2026-12-22 US close"
+  },
+  {
+   "id": "US.TXN",
+   "displayCode": "TXN",
+   "name": "德州儀器",
+   "label": "德州儀器",
+   "group": "US",
+   "file": "US.TXN.json",
+   "aliases": [
+    "US.TXN",
+    "TXN"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "Yahoo Finance option chain (replaced stale Cboe)",
+   "sourceAsOf": "Yahoo quote time 2026-12-23T00:18:05+08:00 HKT; option last trades up to 2026-12-22 US close"
+  },
+  {
+   "id": "US.CAT",
+   "displayCode": "CAT",
+   "name": "卡特彼勒",
+   "label": "卡特彼勒",
+   "group": "US",
+   "file": "US.CAT.json",
+   "aliases": [
+    "US.CAT",
+    "CAT"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "Yahoo Finance option chain (replaced stale Cboe)",
+   "sourceAsOf": "Yahoo quote time 2026-12-23T00:16:42+08:00 HKT; option last trades up to 2026-12-22 US close"
+  },
+  {
+   "id": "US.AMGN",
+   "displayCode": "AMGN",
+   "name": "安進",
+   "label": "安進",
+   "group": "US",
+   "file": "US.AMGN.json",
+   "aliases": [
+    "US.AMGN",
+    "AMGN"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "Yahoo Finance option chain (replaced stale Cboe)",
+   "sourceAsOf": "Yahoo quote time 2026-12-23T00:16:45+08:00 HKT; option last trades up to 2026-12-22 US close"
+  },
+  {
+   "id": "US.AMAT",
+   "displayCode": "AMAT",
+   "name": "應用材料",
+   "label": "應用材料",
+   "group": "US",
+   "file": "US.AMAT.json",
+   "aliases": [
+    "US.AMAT",
+    "AMAT"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "Yahoo Finance option chain (replaced stale Cboe)",
+   "sourceAsOf": "Yahoo quote time 2026-12-23T00:16:42+08:00 HKT; option last trades up to 2026-12-22 US close"
+  },
+  {
+   "id": "US.TMO",
+   "displayCode": "TMO",
+   "name": "賽默飛世爾",
+   "label": "賽默飛世爾",
+   "group": "US",
+   "file": "US.TMO.json",
+   "aliases": [
+    "US.TMO",
+    "TMO"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "Yahoo Finance option chain (replaced stale Cboe)",
+   "sourceAsOf": "Yahoo quote time 2026-12-23T00:17:36+08:00 HKT; option last trades up to 2026-12-22 US close"
+  },
+  {
+   "id": "US.NFLX",
+   "displayCode": "NFLX",
+   "name": "Netflix",
+   "label": "Netflix",
+   "group": "US",
+   "file": "US.NFLX.json",
+   "aliases": [
+    "US.NFLX",
+    "NFLX"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "Cboe delayed quotes",
+   "sourceAsOf": "2026-12-22 16:15:21 (Cboe delayed_quotes timestamp, as given by Cboe)"
+  },
+  {
+   "id": "US.WFC",
+   "displayCode": "WFC",
+   "name": "富國銀行",
+   "label": "富國銀行",
+   "group": "US",
+   "file": "US.WFC.json",
+   "aliases": [
+    "US.WFC",
+    "WFC"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "Yahoo Finance option chain (replaced stale Cboe)",
+   "sourceAsOf": "Yahoo quote time 2026-12-23T00:18:20+08:00 HKT; option last trades up to 2026-12-22 US close"
+  },
+  {
+   "id": "US.LRCX",
+   "displayCode": "LRCX",
+   "name": "拉姆研究",
+   "label": "拉姆研究",
+   "group": "US",
+   "file": "US.LRCX.json",
+   "aliases": [
+    "US.LRCX",
+    "LRCX"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "Yahoo Finance option chain (replaced stale Cboe)",
+   "sourceAsOf": "Yahoo quote time 2026-12-23T00:17:39+08:00 HKT; option last trades up to 2026-12-22 US close"
+  },
+  {
+   "id": "US.IBM",
+   "displayCode": "IBM",
+   "name": "IBM",
+   "label": "IBM",
+   "group": "US",
+   "file": "US.IBM.json",
+   "aliases": [
+    "US.IBM",
+    "IBM"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "Cboe delayed quotes",
+   "sourceAsOf": "2026-12-22 01:04:49 (Cboe delayed_quotes timestamp, as given by Cboe)"
+  },
+  {
+   "id": "US.GS",
+   "displayCode": "GS",
+   "name": "高盛",
+   "label": "高盛",
+   "group": "US",
+   "file": "US.GS.json",
+   "aliases": [
+    "US.GS",
+    "GS"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "Yahoo Finance option chain (replaced stale Cboe)",
+   "sourceAsOf": "Yahoo quote time 2026-12-23T00:17:16+08:00 HKT; option last trades up to 2026-12-22 US close"
+  },
+  {
+   "id": "US.CRWD",
+   "displayCode": "CRWD",
+   "name": "CrowdStrike",
+   "label": "CrowdStrike",
+   "group": "US",
+   "file": "US.CRWD.json",
+   "aliases": [
+    "US.CRWD",
+    "CRWD"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "Cboe delayed quotes",
+   "sourceAsOf": "2026-12-22 16:15:22 (Cboe delayed_quotes timestamp, as given by Cboe)"
+  },
+  {
+   "id": "US.ANET",
+   "displayCode": "ANET",
+   "name": "Arista",
+   "label": "Arista",
+   "group": "US",
+   "file": "US.ANET.json",
+   "aliases": [
+    "US.ANET",
+    "ANET"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "Yahoo Finance option chain (replaced stale Cboe)",
+   "sourceAsOf": "Yahoo quote time 2026-12-23T00:16:33+08:00 HKT; option last trades up to 2026-12-22 US close"
+  },
+  {
+   "id": "US.CRM",
+   "displayCode": "CRM",
+   "name": "Salesforce",
+   "label": "Salesforce",
+   "group": "US",
+   "file": "US.CRM.json",
+   "aliases": [
+    "US.CRM",
+    "CRM",
+    "Salesforce"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "Cboe delayed quotes",
+   "sourceAsOf": "2026-12-24 01:04:43 (Cboe delayed_quotes timestamp, as given by Cboe)"
+  },
+  {
+   "id": "US.QCOM",
+   "displayCode": "QCOM",
+   "name": "高通",
+   "label": "高通",
+   "group": "US",
+   "file": "US.QCOM.json",
+   "aliases": [
+    "US.QCOM",
+    "QCOM",
+    "高通",
+    "Qualcomm"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "Cboe delayed quotes",
+   "sourceAsOf": "2026-12-24 01:04:52 (Cboe delayed_quotes timestamp, as given by Cboe)"
+  },
+  {
+   "id": "US.NOW",
+   "displayCode": "NOW",
+   "name": "ServiceNow",
+   "label": "ServiceNow",
+   "group": "US",
+   "file": "US.NOW.json",
+   "aliases": [
+    "US.NOW",
+    "NOW",
+    "ServiceNow"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "Cboe delayed quotes",
+   "sourceAsOf": "2026-12-24 01:04:45 (Cboe delayed_quotes timestamp, as given by Cboe)"
+  },
+  {
+   "id": "US.UBER",
+   "displayCode": "UBER",
+   "name": "Uber",
+   "label": "Uber",
+   "group": "US",
+   "file": "US.UBER.json",
+   "aliases": [
+    "US.UBER",
+    "UBER",
+    "Uber"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "Cboe delayed quotes",
+   "sourceAsOf": "2026-12-24 01:04:43 (Cboe delayed_quotes timestamp, as given by Cboe)"
+  },
+  {
+   "id": "US.NKE",
+   "displayCode": "NKE",
+   "name": "Nike",
+   "label": "Nike",
+   "group": "US",
+   "file": "US.NKE.json",
+   "aliases": [
+    "US.NKE",
+    "NKE",
+    "Nike"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "Cboe delayed quotes",
+   "sourceAsOf": "2026-12-24 01:04:50 (Cboe delayed_quotes timestamp, as given by Cboe)"
+  },
+  {
+   "id": "US.BA",
+   "displayCode": "BA",
+   "name": "波音",
+   "label": "波音",
+   "group": "US",
+   "file": "US.BA.json",
+   "aliases": [
+    "US.BA",
+    "BA",
+    "波音",
+    "Boeing"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "Cboe delayed quotes",
+   "sourceAsOf": "2026-12-24 01:04:40 (Cboe delayed_quotes timestamp, as given by Cboe)"
+  },
+  {
+   "id": "US.COIN",
+   "displayCode": "COIN",
+   "name": "Coinbase",
+   "label": "Coinbase",
+   "group": "US",
+   "file": "US.COIN.json",
+   "aliases": [
+    "US.COIN",
+    "COIN",
+    "Coinbase"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "Cboe delayed quotes",
+   "sourceAsOf": "2026-12-24 01:04:46 (Cboe delayed_quotes timestamp, as given by Cboe)"
+  },
+  {
+   "id": "US.HOOD",
+   "displayCode": "HOOD",
+   "name": "Robinhood",
+   "label": "Robinhood",
+   "group": "US",
+   "file": "US.HOOD.json",
+   "aliases": [
+    "US.HOOD",
+    "HOOD",
+    "Robinhood"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "Cboe delayed quotes",
+   "sourceAsOf": "2026-12-24 01:04:43 (Cboe delayed_quotes timestamp, as given by Cboe)"
+  },
+  {
+   "id": "US.MSTR",
+   "displayCode": "MSTR",
+   "name": "Strategy（MicroStrategy）",
+   "label": "Strategy（MicroStrategy）",
+   "group": "US",
+   "file": "US.MSTR.json",
+   "aliases": [
+    "US.MSTR",
+    "MSTR",
+    "Strategy（MicroStrategy）",
+    "Strategy (MicroStrategy)"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "Cboe delayed quotes",
+   "sourceAsOf": "2026-12-24 01:04:40 (Cboe delayed_quotes timestamp, as given by Cboe)"
+  },
+  {
+   "id": "US.PFE",
+   "displayCode": "PFE",
+   "name": "輝瑞",
+   "label": "輝瑞",
+   "group": "US",
+   "file": "US.PFE.json",
+   "aliases": [
+    "US.PFE",
+    "PFE",
+    "輝瑞",
+    "Pfizer"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "Cboe delayed quotes",
+   "sourceAsOf": "2026-12-24 01:04:49 (Cboe delayed_quotes timestamp, as given by Cboe)"
+  },
+  {
+   "id": "US.T",
+   "displayCode": "T",
+   "name": "AT&T",
+   "label": "AT&T",
+   "group": "US",
+   "file": "US.T.json",
+   "aliases": [
+    "US.T",
+    "T",
+    "AT&T"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "Cboe delayed quotes",
+   "sourceAsOf": "2026-12-24 01:04:45 (Cboe delayed_quotes timestamp, as given by Cboe)"
+  },
+  {
+   "id": "US.F",
+   "displayCode": "F",
+   "name": "福特汽車",
+   "label": "福特汽車",
+   "group": "US",
+   "file": "US.F.json",
+   "aliases": [
+    "US.F",
+    "F",
+    "福特汽車",
+    "Ford"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "Cboe delayed quotes",
+   "sourceAsOf": "2026-12-24 01:04:50 (Cboe delayed_quotes timestamp, as given by Cboe)"
+  },
+  {
+   "id": "US.DELL",
+   "displayCode": "DELL",
+   "name": "Dell",
+   "label": "Dell",
+   "group": "US",
+   "file": "US.DELL.json",
+   "aliases": [
+    "US.DELL",
+    "DELL",
+    "Dell"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "Cboe delayed quotes",
+   "sourceAsOf": "2026-12-24 01:04:51 (Cboe delayed_quotes timestamp, as given by Cboe)"
+  },
+  {
+   "id": "US.MRVL",
+   "displayCode": "MRVL",
+   "name": "Marvell",
+   "label": "Marvell",
+   "group": "US",
+   "file": "US.MRVL.json",
+   "aliases": [
+    "US.MRVL",
+    "MRVL",
+    "Marvell"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "Cboe delayed quotes",
+   "sourceAsOf": "2026-12-24 01:04:52 (Cboe delayed_quotes timestamp, as given by Cboe)"
+  },
+  {
+   "id": "US.SHOP",
+   "displayCode": "SHOP",
+   "name": "Shopify",
+   "label": "Shopify",
+   "group": "US",
+   "file": "US.SHOP.json",
+   "aliases": [
+    "US.SHOP",
+    "SHOP",
+    "Shopify"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "Cboe delayed quotes",
+   "sourceAsOf": "2026-12-24 01:04:47 (Cboe delayed_quotes timestamp, as given by Cboe)"
+  },
+  {
+   "id": "US.SMCI",
+   "displayCode": "SMCI",
+   "name": "美超微",
+   "label": "美超微",
+   "group": "US",
+   "file": "US.SMCI.json",
+   "aliases": [
+    "US.SMCI",
+    "SMCI",
+    "美超微",
+    "Super Micro Computer"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "Cboe delayed quotes",
+   "sourceAsOf": "2026-12-24 01:04:44 (Cboe delayed_quotes timestamp, as given by Cboe)"
+  },
+  {
+   "id": "US.SNDK",
+   "displayCode": "SNDK",
+   "name": "SanDisk",
+   "label": "SanDisk",
+   "group": "US",
+   "file": "US.SNDK.json",
+   "aliases": [
+    "US.SNDK",
+    "SNDK",
+    "SanDisk",
+    "Sandisk"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "Cboe delayed quotes",
+   "sourceAsOf": "2026-12-24 01:04:48 (Cboe delayed_quotes timestamp, as given by Cboe)"
+  },
+  {
+   "id": "US.CRWV",
+   "displayCode": "CRWV",
+   "name": "CoreWeave",
+   "label": "CoreWeave",
+   "group": "US",
+   "file": "US.CRWV.json",
+   "aliases": [
+    "US.CRWV",
+    "CRWV",
+    "CoreWeave"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "Cboe delayed quotes",
+   "sourceAsOf": "2026-12-24 01:04:43 (Cboe delayed_quotes timestamp, as given by Cboe)"
+  },
+  {
+   "id": "US.NBIS",
+   "displayCode": "NBIS",
+   "name": "Nebius",
+   "label": "Nebius",
+   "group": "US",
+   "file": "US.NBIS.json",
+   "aliases": [
+    "US.NBIS",
+    "NBIS",
+    "Nebius"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "Cboe delayed quotes",
+   "sourceAsOf": "2026-12-24 01:04:51 (Cboe delayed_quotes timestamp, as given by Cboe)"
+  },
+  {
+   "id": "US.FCX",
+   "displayCode": "FCX",
+   "name": "自由港麥克莫蘭",
+   "label": "自由港麥克莫蘭",
+   "group": "US",
+   "file": "US.FCX.json",
+   "aliases": [
+    "US.FCX",
+    "FCX",
+    "自由港麥克莫蘭",
+    "Freeport-McMoRan"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "Cboe delayed quotes",
+   "sourceAsOf": "2026-12-23 01:04:48 (Cboe delayed_quotes timestamp, as given by Cboe)"
+  },
+  {
+   "id": "US.RDDT",
+   "displayCode": "RDDT",
+   "name": "Reddit",
+   "label": "Reddit",
+   "group": "US",
+   "file": "US.RDDT.json",
+   "aliases": [
+    "US.RDDT",
+    "RDDT",
+    "Reddit"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "Cboe delayed quotes",
+   "sourceAsOf": "2026-12-22 01:04:39 (Cboe delayed_quotes timestamp, as given by Cboe)"
+  },
+  {
+   "id": "US.CCL",
+   "displayCode": "CCL",
+   "name": "嘉年華郵輪",
+   "label": "嘉年華郵輪",
+   "group": "US",
+   "file": "US.CCL.json",
+   "aliases": [
+    "US.CCL",
+    "CCL",
+    "嘉年華郵輪",
+    "Carnival"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "Cboe delayed quotes",
+   "sourceAsOf": "2026-12-22 01:04:43 (Cboe delayed_quotes timestamp, as given by Cboe)"
+  },
+  {
+   "id": "US.RKLB",
+   "displayCode": "RKLB",
+   "name": "Rocket Lab",
+   "label": "Rocket Lab",
+   "group": "US",
+   "file": "US.RKLB.json",
+   "aliases": [
+    "US.RKLB",
+    "RKLB",
+    "Rocket Lab"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "Cboe delayed quotes",
+   "sourceAsOf": "2026-12-24 01:04:40 (Cboe delayed_quotes timestamp, as given by Cboe)"
+  },
+  {
+   "id": "US.SOFI",
+   "displayCode": "SOFI",
+   "name": "SoFi",
+   "label": "SoFi",
+   "group": "US",
+   "file": "US.SOFI.json",
+   "aliases": [
+    "US.SOFI",
+    "SOFI",
+    "SoFi",
+    "SoFi Technologies"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "Cboe delayed quotes",
+   "sourceAsOf": "2026-12-24 01:04:44 (Cboe delayed_quotes timestamp, as given by Cboe)"
+  },
+  {
+   "id": "US.IONQ",
+   "displayCode": "IONQ",
+   "name": "IonQ",
+   "label": "IonQ",
+   "group": "US",
+   "file": "US.IONQ.json",
+   "aliases": [
+    "US.IONQ",
+    "IONQ",
+    "IonQ"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "Cboe delayed quotes",
+   "sourceAsOf": "2026-12-24 01:04:49 (Cboe delayed_quotes timestamp, as given by Cboe)"
+  },
+  {
+   "id": "US.ASTS",
+   "displayCode": "ASTS",
+   "name": "AST SpaceMobile",
+   "label": "AST SpaceMobile",
+   "group": "US",
+   "file": "US.ASTS.json",
+   "aliases": [
+    "US.ASTS",
+    "ASTS",
+    "AST SpaceMobile"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "Cboe delayed quotes",
+   "sourceAsOf": "2026-12-24 01:04:40 (Cboe delayed_quotes timestamp, as given by Cboe)"
+  },
+  {
+   "id": "US.RGTI",
+   "displayCode": "RGTI",
+   "name": "Rigetti",
+   "label": "Rigetti",
+   "group": "US",
+   "file": "US.RGTI.json",
+   "aliases": [
+    "US.RGTI",
+    "RGTI",
+    "Rigetti",
+    "Rigetti Computing"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "Cboe delayed quotes",
+   "sourceAsOf": "2026-12-22 01:04:48 (Cboe delayed_quotes timestamp, as given by Cboe)"
+  },
+  {
+   "id": "US.CLF",
+   "displayCode": "CLF",
+   "name": "克利夫蘭克里夫",
+   "label": "克利夫蘭克里夫",
+   "group": "US",
+   "file": "US.CLF.json",
+   "aliases": [
+    "US.CLF",
+    "CLF",
+    "克利夫蘭克里夫",
+    "Cleveland-Cliffs"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "Cboe delayed quotes",
+   "sourceAsOf": "2026-12-23 01:04:50 (Cboe delayed_quotes timestamp, as given by Cboe)"
+  },
+  {
+   "id": "US.AI",
+   "displayCode": "AI",
+   "name": "C3.ai",
+   "label": "C3.ai",
+   "group": "US",
+   "file": "US.AI.json",
+   "aliases": [
+    "US.AI",
+    "AI",
+    "C3.ai"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "Cboe delayed quotes",
+   "sourceAsOf": "2026-12-22 01:04:39 (Cboe delayed_quotes timestamp, as given by Cboe)"
+  },
+  {
+   "id": "HK.HSI",
+   "displayCode": "HSI",
+   "name": "恒生指數",
+   "label": "恒生指數（恒指期權，月度＋每周）",
+   "group": "INDEX",
+   "file": "HK.HSI.json",
+   "aliases": [
+    "HK.HSI",
+    "HSI",
+    "恒生指數",
+    "恒指"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "HKEX DTOP (HKCC index options, markets HSI + WK1) 2026-12-22",
+   "sourceAsOf": "2026-12-22 (HKEX DTOP report date; file generated 2026-12-22 21:00 HKT)",
+   "optionLabel": "恒指期權，月度＋每周"
+  },
+  {
+   "id": "US.IBIT",
+   "displayCode": "BTC",
+   "name": "比特幣",
+   "label": "BTC（IBIT 比特幣 ETF 期權）",
+   "group": "BTC",
+   "file": "US.IBIT.json",
+   "aliases": [
+    "US.IBIT",
+    "BTC",
+    "IBIT",
+    "比特幣"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "Cboe delayed quotes",
+   "sourceAsOf": "2026-12-22 16:15:30 (Cboe delayed_quotes timestamp, as given by Cboe)",
+   "optionLabel": "IBIT 比特幣 ETF 期權"
+  },
+  {
+   "id": "US.GLD",
+   "displayCode": "GOLD",
+   "name": "黃金",
+   "label": "黃金（GLD 期權）",
+   "group": "GOLD",
+   "file": "US.GLD.json",
+   "aliases": [
+    "US.GLD",
+    "GOLD",
+    "GLD",
+    "黃金"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "Cboe delayed quotes",
+   "sourceAsOf": "2026-12-22 16:15:26 (Cboe delayed_quotes timestamp, as given by Cboe)",
+   "optionLabel": "GLD 期權"
+  },
+  {
+   "id": "US.SLV",
+   "displayCode": "SILVER",
+   "name": "白銀",
+   "label": "白銀（SLV 期權）",
+   "group": "SILVER",
+   "file": "US.SLV.json",
+   "aliases": [
+    "US.SLV",
+    "SILVER",
+    "SLV",
+    "白銀",
+    "Silver"
+   ],
+   "status": "ok",
+   "noOptions": false,
+   "hasSnapshot": true,
+   "source": "Cboe delayed quotes",
+   "sourceAsOf": "2026-12-24 01:04:45 (Cboe delayed_quotes timestamp, as given by Cboe)",
+   "optionLabel": "SLV 期權"
+  }
+ ]
 }

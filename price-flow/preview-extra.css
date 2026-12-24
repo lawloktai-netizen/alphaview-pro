@@ -1,0 +1,58 @@
+/* Symbol picker, money-basis toggle, back link, empty state. */
+.back-link { font-size: 12px; color: var(--primary); text-decoration: none; white-space: nowrap; margin-right: 4px; }
+.back-link:hover { text-decoration: underline; }
+
+.symbol-picker { position: relative; max-width: 1480px; margin: 12px auto 0; padding: 0 22px; }
+.symbol-picker-bar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.symbol-picker-bar label { font-size: 12.5px; font-weight: 700; color: var(--text-muted); }
+.symbol-picker-bar input { flex: 1; min-width: 180px; max-width: 420px; padding: 8px 11px; border: 1px solid var(--border-strong); border-radius: 8px; background: var(--surface); color: var(--text); font-size: 13px; outline: none; }
+.symbol-picker-bar input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 16%, transparent); }
+.symbol-picker-panel { margin-top: 8px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; box-shadow: var(--shadow-sm); max-height: 320px; overflow-y: auto; }
+.pick-group + .pick-group { margin-top: 8px; }
+.pick-group-title { font-size: 11.5px; font-weight: 700; color: var(--text-muted); margin: 0 0 5px; }
+.pick-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.pick-chip { border: 1px solid var(--border); background: var(--surface-alt); color: var(--text); border-radius: 999px; padding: 5px 10px; font-size: 12px; cursor: pointer; }
+.pick-chip:hover { border-color: var(--primary); }
+.pick-chip.active { background: color-mix(in srgb, var(--primary) 12%, transparent); border-color: var(--primary); color: var(--primary); font-weight: 700; }
+.pick-chip.no-opt { color: var(--text-soft); border-style: dashed; }
+.pick-chip small { color: var(--text-muted); margin-left: 3px; }
+.pick-empty { font-size: 12.5px; color: var(--text-muted); }
+
+.basis-toggle { display: inline-flex; background: var(--surface-alt); border: 1px solid var(--border-strong); border-radius: 8px; padding: 2px; }
+.basis-toggle button { border: none; background: transparent; color: var(--text-muted); font-size: 11.5px; font-weight: 700; padding: 4px 9px; border-radius: 6px; cursor: pointer; white-space: nowrap; }
+.basis-toggle button.active { background: var(--accent); color: #fff; }
+
+.data-note { margin: 8px 0 0; font-size: 12px; color: var(--text-muted); }
+.empty-state { padding: 48px 20px; text-align: center; color: var(--text-muted); font-size: 14px; border: 1px dashed var(--border-strong); border-radius: 12px; margin-top: 12px; }
+.empty-state strong { display: block; color: var(--text); font-size: 16px; margin-bottom: 6px; }
+
+.cashflow-svg text { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; fill: var(--text-muted); }
+.cashflow-svg .strike-label { fill: var(--text); font-weight: 600; }
+.cashflow-svg .grid-line { stroke: var(--border); stroke-width: 1; }
+.cashflow-svg .axis-line { stroke: var(--border-strong); stroke-width: 1; }
+.cashflow-svg .spot-line { stroke: var(--danger); stroke-width: 1.6; stroke-dasharray: 6 4; }
+.cashflow-svg .spot-tag { fill: var(--danger); font-weight: 700; }
+.cashflow-svg .bar-hit { fill: transparent; cursor: pointer; }
+.cashflow-svg .bar-group.hl rect.seg { stroke: var(--text); stroke-width: 1.2; }
+.cashflow-svg .callout-line { stroke: var(--text-soft); stroke-width: 1; stroke-dasharray: 2 3; }
+.cashflow-svg .callout-box { rx: 6; }
+.cashflow-svg .callout-text { font-weight: 700; fill: #fff; font-size: 11px; }
+
+@media (max-width: 720px) {
+  .symbol-picker { padding: 0 12px; }
+  .symbol-picker-bar input { font-size: 16px; max-width: none; }
+  .symbol-picker-panel { max-height: 260px; }
+}
+
+/* Keep cards from being widened by the chart's minimum width (grid items default to min-width:auto). */
+.dashboard-grid > *, .chart-card, .sidebar > * { min-width: 0; }
+.chart-card, .table-card, .sidebar { max-width: 100%; }
+.chart-stage { max-width: 100%; }
+/* File input inside the upload label must stay within the label, otherwise it covers nearby buttons. */
+.file-upload-label { position: relative; overflow: hidden; }
+.file-upload-label input[type="file"] { max-width: 100%; }
+.meta-chip { max-width: 100%; }
+.expiry-select { max-width: 100%; }
+
+.table-card, .table-scroll { min-width: 0; max-width: 100%; }
+.main-container { max-width: min(1480px, 100%); }
