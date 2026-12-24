@@ -1,7 +1,7 @@
 <!DOCTYPE html>
-<html lang="zh-Hant-HK">
+<html lang="zh-Hant-HK" data-theme="light">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="UTF-8" />
 <script>
 (function(){
   var PASS_HASH = '21f3dc4db237caf55464ec97e07ecf20d5031b8e3a934436d00651b1e4b02614';
@@ -22,77 +22,285 @@
   });
 })();
 </script>
-  <meta name="robots" content="noindex, nofollow, noarchive">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="color-scheme" content="light only">
-  <meta name="theme-color" content="#F4F6F8">
-  <title>價格流向 | Ricky's Investment</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261222j">
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="期權價格流向" />
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="icon" href="data:," />
+  <title>期權價格流向分析 · Option Cash Flow</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./preview-extra.css" />
 </head>
 <body>
-  <main class="wrap">
-    <header>
-      <a class="back" href="../">← Ricky's Investment</a>
-      <h1>價格流向</h1>
-      <p class="lead">按行使價查看認購與認沽金額。預設用成交額。數據來自預先寫入的期權快照。</p>
-    </header>
-
-    <section class="card">
-      <label for="symbol">選擇代號 <span style="font-weight:400;color:#5B677A">可搜尋名稱或代號</span></label>
-      <div class="row">
-        <input id="symbol" autocomplete="off" autocapitalize="characters" placeholder="例如 00700、騰訊、NVDA、黃金" inputmode="search">
-        <button type="button" id="go">查看</button>
-      </div>
-      <div class="group-jumps" id="groupJumps"></div>
-      <div class="picker" id="picker" role="listbox" aria-label="代號列表"></div>
-      <div class="controls" id="controls" hidden>
-        <div class="field">
-          <label for="expiry">到期日</label>
-          <select id="expiry"></select>
+  <!-- Top Navigation & Toolbar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <span></span><span></span><span></span>
         </div>
-        <div class="field">
-          <label for="definition">金額定義</label>
-          <select id="definition">
-            <option value="turnover">成交額</option>
-            <option value="oi">未平倉 × 期權價</option>
-          </select>
+        <div>
+          <h1 id="app-title">期權價格流向分析</h1>
+          <p id="app-subtitle" class="brand-sub">Option Cash Flow · 價內值 / 時間值資金分佈</p>
         </div>
       </div>
-      <div class="meta" id="result" hidden>
-        <div id="nameLine"></div>
-        <div class="spot" id="spotLine"></div>
-        <div id="asofLine"></div>
-        <div id="sourceLine"></div>
-        <div id="viewLine"></div>
-        <div id="proxyLine"></div>
+
+      <div class="toolbar-controls">
+        <div class="preset-group" id="preset-buttons" role="group" aria-label="Quick Symbols">
+          <button class="pill-btn active" data-hkex="00700">HKEX 騰訊 00700</button>
+          <button class="pill-btn" data-hkex="09988">HKEX 阿里 09988</button>
+          <button class="pill-btn" data-hkex="03690">HKEX 美團 03690</button>
+          <button class="pill-btn" data-preset="00700" title="參考圖範例">範例 00700</button>
+          <button class="pill-btn" data-symbol="US.GLD" data-i18n="presetGold" title="GLD 期權">黃金 GLD</button>
+          <button class="pill-btn" data-symbol="US.SLV" data-i18n="presetSilver" title="SLV 期權">白銀 SLV</button>
+          <button class="pill-btn" data-symbol="US.IBIT" data-i18n="presetBtc" title="IBIT 比特幣 ETF 期權">BTC（IBIT）</button>
+        </div>
+
+        <form class="live-fetch-form" id="live-fetch-form">
+          <div class="market-switch" id="market-switch" role="group" aria-label="Exchange">
+            <button type="button" class="mkt-btn active" data-market="hkex" data-i18n="marketHkex">HKEX 港交所</button>
+            <button type="button" class="mkt-btn" data-market="cboe" data-i18n="marketCboe">CBOE 美股</button>
+          </div>
+          <input
+            type="text"
+            id="live-ticker-input"
+            list="ticker-suggestions"
+            placeholder="港股代號或類別如 00700, TCH, 09988, 03690"
+            autocomplete="off"
+          />
+          <datalist id="ticker-suggestions"></datalist>
+          <button type="submit" class="btn btn-primary" id="live-fetch-btn">抓取官方數據</button>
+        </form>
+
+        <div class="action-buttons">
+          <button type="button" class="btn btn-outline" id="open-import-btn">匯入 CSV / 貼上表格</button>
+          <button type="button" class="btn btn-ghost" id="lang-toggle-btn" title="Switch Language">EN</button>
+          <button type="button" class="btn btn-ghost" id="theme-toggle-btn" title="Toggle Theme">☾</button>
+        </div>
       </div>
+    </div>
+  </header>
+
+  <!-- Status Toast Banner -->
+  <div id="status-banner" class="status-banner hidden" role="status"></div>
+
+  <!-- Main Workspace -->
+  <main class="main-container">
+    <!-- Hero Grid: Chart Card + Insights & Simulator Sidebar -->
+    <section class="dashboard-grid">
+      <!-- Left: Option Cash Flow Chart Card -->
+      <article class="card chart-card">
+        <div class="chart-card-header">
+          <div class="symbol-block">
+            <div class="symbol-title-row">
+              <h2 id="chart-heading">價格流向</h2>
+              <span class="symbol-badge" id="symbol-display">騰訊控股 00700</span>
+              <span class="source-badge" id="source-badge">HKEX</span>
+              <span class="sim-badge hidden" id="simulated-badge">模擬中</span>
+            </div>
+            <div class="meta-pills">
+              <label class="meta-chip">
+                <span data-i18n="spotLabel">現價</span>
+                <input type="number" step="0.1" id="meta-spot-input" class="inline-num" />
+              </label>
+              <label class="meta-chip">
+                <span data-i18n="multiplierLabel">每張股數</span>
+                <input type="number" step="10" min="1" id="meta-mult-input" class="inline-num sm" />
+              </label>
+              <label class="meta-chip" id="expiry-chip">
+                <span data-i18n="expiryLabel">到期日</span>
+                <span id="meta-expiry-text" class="meta-val">2026-12-30</span>
+                <select id="expiry-select" class="expiry-select hidden"></select>
+              </label>
+            </div>
+          </div>
+
+          <div class="chart-export-actions">
+            <button type="button" class="btn btn-sm btn-outline" id="export-png-btn">匯出圖片</button>
+            <button type="button" class="btn btn-sm btn-outline" id="export-csv-btn">匯出 CSV</button>
+          </div>
+        </div>
+
+        <!-- Legend & View Filters -->
+        <div class="chart-controls-bar">
+          <div class="legend-pills" id="legend-pills">
+            <button type="button" class="legend-pill active" data-series="callIntrinsic">
+              <span class="swatch sw-call-itm"></span>
+              <span data-i18n="callIntrinsic">Call 價內</span>
+            </button>
+            <button type="button" class="legend-pill active" data-series="callTime">
+              <span class="swatch sw-call-time"></span>
+              <span data-i18n="callTime">Call 時間</span>
+            </button>
+            <button type="button" class="legend-pill active" data-series="putIntrinsic">
+              <span class="swatch sw-put-itm"></span>
+              <span data-i18n="putIntrinsic">Put 價內</span>
+            </button>
+            <button type="button" class="legend-pill active" data-series="putTime">
+              <span class="swatch sw-put-time"></span>
+              <span data-i18n="putTime">Put 時間</span>
+            </button>
+          </div>
+
+          <div class="filter-controls">
+            <div class="segmented" id="quick-filter-group">
+              <button type="button" class="seg-btn active" data-filter="all" data-i18n="filterAll">全部</button>
+              <button type="button" class="seg-btn" data-filter="call" data-i18n="filterCall">只看 Call</button>
+              <button type="button" class="seg-btn" data-filter="put" data-i18n="filterPut">只看 Put</button>
+              <button type="button" class="seg-btn" data-filter="intrinsic" data-i18n="filterIntrinsic">只看價內</button>
+              <button type="button" class="seg-btn" data-filter="time" data-i18n="filterTime">只看時間值</button>
+            </div>
+            <select id="zoom-select" class="select-sm" aria-label="Strike Range">
+              <option value="all" data-i18n="zoomAll">全部行使價</option>
+              <option value="near30" data-i18n="zoom30">現價 ±30%</option>
+              <option value="near20" data-i18n="zoom20">現價 ±20%</option>
+              <option value="near10" data-i18n="zoom10">現價 ±10%</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Main SVG Chart Stage -->
+        <div class="chart-stage" id="chart-container"></div>
+
+        <!-- Formula Footer -->
+        <p class="formula-note" id="formula-note"></p>
+      </article>
+
+      <!-- Right Sidebar: Simulator, Insights & KPIs -->
+      <aside class="sidebar">
+        <!-- Key Takeaways Card -->
+        <section class="card insights-card">
+          <div class="card-header-sm">
+            <h3 id="insights-title">主力資金重點解讀</h3>
+          </div>
+          <div id="insights-list" class="insights-list"></div>
+          <p id="preset-note" class="preset-note"></p>
+        </section>
+
+        <!-- What-If Spot Price Simulator -->
+        <section class="card simulator-card">
+          <div class="card-header-sm">
+            <h3 id="whatif-title">模擬現價 (What-If)</h3>
+            <button type="button" class="btn-link" id="reset-spot-btn">重設現價</button>
+          </div>
+          <div class="slider-row">
+            <span class="slider-bound" id="slider-min-label">280</span>
+            <input type="range" id="spot-slider" step="0.5" />
+            <span class="slider-bound" id="slider-max-label">420</span>
+          </div>
+          <div class="slider-readout">
+            <span class="readout-spot" id="slider-current-label">349.3</span>
+            <span class="readout-delta" id="slider-delta-label">0.0%</span>
+          </div>
+        </section>
+
+        <!-- Capital Structure & KPI Summary -->
+        <section class="card kpi-card">
+          <div class="card-header-sm">
+            <h3 id="sentiment-title">好淡資金結構</h3>
+          </div>
+
+          <div class="sentiment-bar-wrap">
+            <div class="sentiment-labels">
+              <span class="call-text" id="bar-call-pct">Call 0%</span>
+              <span class="put-text" id="bar-put-pct">Put 0%</span>
+            </div>
+            <div class="sentiment-bar">
+              <div class="seg-call-itm" id="bar-seg-ci"></div>
+              <div class="seg-call-time" id="bar-seg-ct"></div>
+              <div class="seg-put-itm" id="bar-seg-pi"></div>
+              <div class="seg-put-time" id="bar-seg-pt"></div>
+            </div>
+          </div>
+
+          <div class="kpi-grid" id="kpi-grid"></div>
+        </section>
+      </aside>
     </section>
 
-    <div class="empty" id="status">正在讀取快照…</div>
-
-    <section class="card" id="chartCard" hidden>
-      <h2 class="chart-title">價格流向</h2>
-      <p class="def" id="chartSource"></p>
-      <div class="legend">
-        <span><i class="swatch" style="background:#1D4ED8"></i>Call 價內</span>
-        <span><i class="swatch" style="background:#93C5FD"></i>Call 價外</span>
-        <span><i class="swatch" style="background:#DC2626"></i>Put 價內</span>
-        <span><i class="swatch" style="background:#F9A8D4"></i>Put 價外</span>
-        <span><i class="dot"></i>圓點標示 Put錢最多與 Call錢最多的行使價</span>
+    <!-- Editable Option Chain Data Table (Like the spreadsheet in the screenshot thumbnail) -->
+    <section class="card table-card">
+      <div class="table-card-header">
+        <h3 id="table-title">期權鏈原始數據（可直接編輯，圖表即時更新）</h3>
+        <button type="button" class="btn btn-sm btn-primary" id="add-row-btn">+ 新增行使價</button>
       </div>
-      <div class="notes" id="notes"></div>
-      <div class="chart-wrap">
-        <svg class="chart" id="chart" role="img" aria-label="價格流向橫條圖"></svg>
+      <div class="table-scroll">
+        <table class="chain-table" id="chain-table">
+          <thead>
+            <tr>
+              <th data-i18n="colStrike">行使價</th>
+              <th data-i18n="colCallPrice">Call 價</th>
+              <th data-i18n="colCallOI">Call 未平倉</th>
+              <th data-i18n="colCallCash">Call 資金</th>
+              <th data-i18n="colPutPrice">Put 價</th>
+              <th data-i18n="colPutOI">Put 未平倉</th>
+              <th data-i18n="colPutCash">Put 資金</th>
+              <th data-i18n="colTotalCash">總資金</th>
+              <th data-i18n="colActions">操作</th>
+            </tr>
+          </thead>
+          <tbody id="chain-table-body"></tbody>
+        </table>
       </div>
-      <p class="def" id="rangeLine"></p>
-      <p class="def" id="defLine"></p>
     </section>
-
-    <footer>只讀公開市場快照。瀏覽器不會連接券商，也不會顯示持倉。</footer>
   </main>
-  <script src="app.js?v=20261222k"></script>
+
+  <!-- Floating Tooltip -->
+  <div id="chart-tooltip" class="chart-tooltip hidden" role="tooltip"></div>
+
+  <!-- CSV / Excel Paste Import Modal -->
+  <div id="import-modal" class="modal-backdrop hidden" aria-hidden="true">
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="import-modal-title">
+      <div class="modal-header">
+        <h3 id="import-modal-title">匯入期權鏈數據（Excel / 富途 / HKEX / CSV）</h3>
+        <button type="button" class="modal-close" id="close-import-btn" aria-label="Close">×</button>
+      </div>
+      <p class="modal-desc" id="import-modal-desc"></p>
+
+      <div class="import-meta-grid">
+        <label>
+          <span data-i18n="importMetaSymbol">股票名稱 / 代號</span>
+          <input type="text" id="import-symbol" placeholder="e.g. 騰訊 00700" />
+        </label>
+        <label>
+          <span data-i18n="importMetaSpot">現價</span>
+          <input type="number" step="0.01" id="import-spot" placeholder="349.3" />
+        </label>
+        <label>
+          <span data-i18n="importMetaMult">每張合約股數</span>
+          <input type="number" step="1" id="import-mult" value="100" />
+        </label>
+        <label>
+          <span data-i18n="importMetaCurr">貨幣符號</span>
+          <input type="text" id="import-curr" value="HK$" />
+        </label>
+      </div>
+
+      <div class="import-toolbar">
+        <label class="file-upload-label">
+          <span data-i18n="importFileLabel">或上傳 CSV / JSON 檔案</span>
+          <input type="file" id="import-file-input" accept=".csv,.tsv,.txt,.json" />
+        </label>
+        <button type="button" class="btn-link" id="load-sample-csv-btn">填入範例 CSV</button>
+      </div>
+
+      <textarea
+        id="import-textarea"
+        rows="9"
+        placeholder="Strike,CallPrice,CallOI,PutPrice,PutOI&#10;420,0.82,3900,72.10,6377&#10;400,2.35,6400,53.50,5905&#10;350,19.20,3580,17.65,7320"
+      ></textarea>
+
+      <div id="import-error" class="import-error hidden"></div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" id="cancel-import-btn">取消</button>
+        <button type="button" class="btn btn-primary" id="apply-import-btn">套用數據並更新圖表</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./js/app.js"></script>
 </body>
 </html>
