@@ -1,7 +1,7 @@
 <!DOCTYPE html>
-<html lang="zh-HK">
+<html lang="zh-Hant" data-theme="light">
 <head>
-    <meta charset="UTF-8">
+  <meta charset="UTF-8" />
 <script>
 (function(){
   var PASS_HASH = '21f3dc4db237caf55464ec97e07ecf20d5031b8e3a934436d00651b1e4b02614';
@@ -23,2395 +23,436 @@
   });
 })();
 </script>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>QuantRaiser 波幅機率表 — 預計價位</title>
-    <style>
-        :root {
-            --bg-page: #F5F7FB;
-            --card-bg: #FFFFFF;
-            --border: #E5E7EB;
-            --border-focus: #6366F1;
-            --text-main: #111827;
-            --text-sub: #4B5563;
-            --text-muted: #9CA3AF;
-            --indigo: #4F46E5;
-            --indigo-hover: #4338CA;
-            --indigo-light: #EEF2FF;
-            --up-green: #059669;
-            --up-badge-bg: #D1FAE5;
-            --up-badge-text: #065F46;
-            --down-red: #DC2626;
-            --down-badge-bg: #FEE2E2;
-            --down-badge-text: #991B1B;
-            --max-orange: #D97706;
-            --max-badge-bg: #FEF3C7;
-            --max-badge-text: #92400E;
-            --pred-amber: #D97706;
-        }
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            -webkit-tap-highlight-color: transparent;
-        }
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang HK", "Helvetica Neue", Arial, sans-serif;
-            background-color: var(--bg-page);
-            color: var(--text-main);
-            line-height: 1.45;
-            font-size: 14px;
-            padding-bottom: 48px;
-        }
-        .mono {
-            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-        }
-
-        /* Top Navigation Bar (QuantRaiser style) */
-        .topbar {
-            position: sticky;
-            top: 0;
-            z-index: 40;
-            background: #FFFFFF;
-            border-bottom: 1px solid var(--border);
-            padding: 10px 14px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-        }
-        .topbar-left {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            min-width: 0;
-        }
-        .menu-btn {
-            width: 32px;
-            height: 32px;
-            border-radius: 8px;
-            border: 1px solid var(--border);
-            background: #FFF;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            font-size: 15px;
-            color: var(--text-main);
-        }
-        .topbar-title {
-            font-size: 15px;
-            font-weight: 700;
-            color: var(--text-main);
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            display: flex;
-            align-items: center;
-            gap: 5px;
-        }
-        .topbar-pills {
-            display: flex;
-            align-items: center;
-            gap: 5px;
-            flex-shrink: 0;
-        }
-        .top-pill {
-            padding: 4px 8px;
-            font-size: 10px;
-            font-weight: 600;
-            border-radius: 6px;
-            border: 1px solid var(--border);
-            background: #F9FAFB;
-            color: var(--text-sub);
-            cursor: pointer;
-            line-height: 1.15;
-            text-align: center;
-        }
-        .top-pill.active {
-            border-color: var(--indigo);
-            background: var(--indigo-light);
-            color: var(--indigo);
-        }
-
-        /* Main Container */
-        .page-wrap {
-            max-width: 560px;
-            margin: 0 auto;
-            padding: 14px 14px 36px;
-        }
-        .section-heading {
-            font-size: 20px;
-            font-weight: 800;
-            color: var(--text-main);
-            margin: 4px 0 12px 2px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-        .source-tag {
-            font-size: 11px;
-            font-weight: 600;
-            color: var(--text-sub);
-            background: #FFFFFF;
-            border: 1px solid var(--border);
-            padding: 3px 9px;
-            border-radius: 999px;
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-        }
-        .dot-live {
-            width: 7px;
-            height: 7px;
-            border-radius: 50%;
-            background: #10B981;
-            display: inline-block;
-        }
-
-        /* Form Card */
-        .q-card {
-            background: var(--card-bg);
-            border: 1px solid var(--border);
-            border-radius: 18px;
-            padding: 18px 16px;
-            box-shadow: 0 2px 10px rgba(17, 24, 39, 0.04);
-            margin-bottom: 14px;
-        }
-        .field-group {
-            margin-bottom: 14px;
-            position: relative;
-        }
-        .field-label-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 6px;
-        }
-        .field-label {
-            font-size: 13px;
-            font-weight: 700;
-            color: var(--text-main);
-        }
-        .req-star {
-            color: #EF4444;
-            margin-left: 2px;
-        }
-        .days-hint {
-            font-size: 12px;
-            color: var(--text-muted);
-            font-weight: 500;
-        }
-        .days-hint.over-limit {
-            color: #EF4444;
-            font-weight: 700;
-        }
-
-        /* Select / Input Controls */
-        .combo-trigger, .date-input, .select-input {
-            width: 100%;
-            padding: 10px 13px;
-            font-size: 15px;
-            font-weight: 500;
-            color: var(--text-main);
-            background: #FFFFFF;
-            border: 1px solid #D1D5DB;
-            border-radius: 11px;
-            outline: none;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            cursor: pointer;
-            transition: border-color 0.15s, box-shadow 0.15s;
-        }
-        .combo-trigger:focus, .date-input:focus, .select-input:focus {
-            border-color: var(--border-focus);
-            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.14);
-        }
-        .date-pill-wrap {
-            display: inline-block;
-            position: relative;
-        }
-        .date-input {
-            width: auto;
-            min-width: 165px;
-            display: inline-flex;
-            padding: 8px 14px;
-            border-radius: 10px;
-            font-size: 15px;
-            background: #F9FAFB;
-        }
-
-        /* Dropdown Menu Popover */
-        .dropdown-panel {
-            position: absolute;
-            top: calc(100% + 4px);
-            left: 0;
-            right: 0;
-            background: #FFFFFF;
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            box-shadow: 0 10px 25px rgba(17, 24, 39, 0.12);
-            z-index: 50;
-            padding: 8px;
-            display: none;
-        }
-        .dropdown-panel.open {
-            display: block;
-        }
-        .dropdown-search {
-            width: 100%;
-            padding: 9px 11px;
-            font-size: 14px;
-            border: 1px solid var(--border-focus);
-            border-radius: 8px;
-            outline: none;
-            margin-bottom: 6px;
-        }
-        .dropdown-list {
-            max-height: 210px;
-            overflow-y: auto;
-        }
-        .dropdown-item {
-            padding: 9px 10px;
-            font-size: 14px;
-            color: var(--text-main);
-            border-radius: 7px;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-        .dropdown-item:hover, .dropdown-item.selected {
-            background: #F3F4F6;
-            font-weight: 600;
-        }
-
-        /* Submit Button */
-        .submit-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            margin-top: 6px;
-        }
-        .btn-submit {
-            padding: 10px 22px;
-            font-size: 15px;
-            font-weight: 700;
-            color: #FFFFFF;
-            background: linear-gradient(135deg, #4F46E5 0%, #6366F1 100%);
-            border: none;
-            border-radius: 999px;
-            cursor: pointer;
-            box-shadow: 0 3px 10px rgba(79, 70, 229, 0.28);
-            display: inline-flex;
-            align-items: center;
-            gap: 7px;
-        }
-        .btn-submit:active {
-            transform: translateY(1px);
-        }
-        .btn-submit:disabled {
-            opacity: 0.65;
-            cursor: not-allowed;
-        }
-        .lookback-mini {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            font-size: 12px;
-            color: var(--text-sub);
-        }
-        .lookback-select {
-            padding: 5px 8px;
-            border-radius: 8px;
-            border: 1px solid var(--border);
-            font-size: 12px;
-            background: #F9FAFB;
-            color: var(--text-main);
-        }
-
-        /* Calculating Banner */
-        .calc-banner {
-            display: none;
-            background: #FFFFFF;
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            padding: 16px;
-            margin-bottom: 14px;
-            align-items: center;
-            gap: 12px;
-        }
-        .calc-banner.active {
-            display: flex;
-        }
-        .spinner {
-            width: 20px;
-            height: 20px;
-            border: 2.5px solid #E0E7FF;
-            border-top-color: var(--indigo);
-            border-radius: 50%;
-            animation: spin 0.75s linear infinite;
-            flex-shrink: 0;
-        }
-        @keyframes spin {
-            to { transform: rotate(360deg); }
-        }
-
-        /* Result Cards (升波幅 / 跌波幅 / 最大波幅) */
-        .res-card {
-            background: #FFFFFF;
-            border: 1px solid var(--border);
-            border-radius: 18px;
-            padding: 16px;
-            box-shadow: 0 2px 10px rgba(17, 24, 39, 0.04);
-            margin-bottom: 14px;
-        }
-        .res-header {
-            display: flex;
-            align-items: flex-start;
-            justify-content: space-between;
-            gap: 8px;
-            margin-bottom: 6px;
-        }
-        .res-title {
-            font-size: 17px;
-            font-weight: 800;
-            color: var(--text-main);
-        }
-        .res-actions {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            flex-wrap: wrap;
-            justify-content: flex-end;
-        }
-        .pill-btn {
-            padding: 4px 10px;
-            border-radius: 999px;
-            font-size: 12px;
-            font-weight: 700;
-            border: none;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
-        }
-        .pill-kline {
-            background: #F3F4F6;
-            color: #374151;
-        }
-        .pill-hist-up {
-            background: var(--up-badge-bg);
-            color: var(--up-badge-text);
-        }
-        .pill-hist-down {
-            background: var(--down-badge-bg);
-            color: var(--down-badge-text);
-        }
-        .pill-hist-max {
-            background: var(--max-badge-bg);
-            color: var(--max-badge-text);
-        }
-        .tag-badge {
-            padding: 3px 9px;
-            border-radius: 7px;
-            font-size: 12px;
-            font-weight: 700;
-        }
-        .tag-up {
-            background: #E6F4EA;
-            color: var(--up-green);
-            border: 1px solid #A7F3D0;
-        }
-        .tag-down {
-            background: #FCE8E6;
-            color: var(--down-red);
-            border: 1px solid #FECACA;
-        }
-        .tag-max {
-            background: #FEF3C7;
-            color: var(--max-orange);
-            border: 1px solid #FDE68A;
-        }
-
-        .window-range-text {
-            font-size: 14px;
-            color: var(--text-sub);
-            margin-bottom: 6px;
-            font-weight: 500;
-        }
-        .headline-move {
-            font-size: 17px;
-            font-weight: 800;
-            margin-bottom: 12px;
-        }
-        .move-up { color: var(--up-green); }
-        .move-down { color: var(--down-red); }
-        .move-max { color: var(--max-orange); }
-
-        .divider-dashed {
-            border-top: 1px dashed #E5E7EB;
-            margin: 10px 0;
-        }
-        .detail-line {
-            font-size: 14px;
-            color: var(--text-main);
-            margin-bottom: 4px;
-            font-weight: 500;
-        }
-        .detail-target {
-            font-size: 14px;
-            color: var(--text-main);
-            font-weight: 800;
-            margin-bottom: 4px;
-        }
-        .detail-pred {
-            font-size: 14px;
-            color: var(--pred-amber);
-            font-weight: 700;
-            margin-top: 6px;
-            margin-bottom: 4px;
-        }
-        .detail-pred.hit-done {
-            color: var(--up-green);
-        }
-        .detail-live {
-            font-size: 14px;
-            color: var(--text-sub);
-            font-weight: 500;
-        }
-
-        /* Toast Notification (Bottom) */
-        .toast-bar {
-            position: fixed;
-            bottom: 16px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: calc(100% - 28px);
-            max-width: 520px;
-            background: #FFFFFF;
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 11px 14px;
-            box-shadow: 0 8px 24px rgba(17, 24, 39, 0.14);
-            display: none;
-            align-items: center;
-            justify-content: space-between;
-            z-index: 60;
-        }
-        .toast-bar.show {
-            display: flex;
-        }
-
-        /* Modal Backdrop for 過去數據 / K線圖 / CSV */
-        .modal-backdrop {
-            position: fixed;
-            inset: 0;
-            background: rgba(17, 24, 39, 0.55);
-            z-index: 70;
-            display: none;
-            align-items: center;
-            justify-content: center;
-            padding: 14px;
-        }
-        .modal-backdrop.open {
-            display: flex;
-        }
-        .modal-box {
-            background: #FFFFFF;
-            border-radius: 18px;
-            width: 100%;
-            max-width: 600px;
-            max-height: 86vh;
-            display: flex;
-            flex-direction: column;
-            overflow: hidden;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
-        }
-        .modal-head {
-            padding: 14px 16px;
-            border-bottom: 1px solid var(--border);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-        .modal-title {
-            font-size: 15px;
-            font-weight: 800;
-            color: var(--text-main);
-        }
-        .modal-close {
-            border: none;
-            background: #F3F4F6;
-            width: 28px;
-            height: 28px;
-            border-radius: 50%;
-            font-size: 14px;
-            cursor: pointer;
-            color: var(--text-sub);
-        }
-        .modal-body {
-            padding: 14px 16px;
-            overflow-y: auto;
-        }
-        table.hist-table {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: 12px;
-        }
-        table.hist-table th {
-            background: #F9FAFB;
-            color: var(--text-sub);
-            padding: 8px 6px;
-            text-align: left;
-            font-weight: 700;
-            border-bottom: 1px solid var(--border);
-        }
-        table.hist-table td {
-            padding: 8px 6px;
-            border-bottom: 1px solid #F3F4F6;
-        }
-    </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#5e72e4" />
+  <title>波幅機率表 · Expected Price</title>
+  <link rel="stylesheet" href="./quantraise.css?v=8" />
+  <script src="https://unpkg.com/lightweight-charts@4.2.1/dist/lightweight-charts.standalone.production.js" defer></script>
 </head>
-<body>
-
-    <!-- Top Navigation Bar -->
-    <header class="topbar">
-        <div class="topbar-left">
-            <button type="button" id="openCsvModalBtn" class="menu-btn" title="匯入本地 CSV">☰</button>
-            <div class="topbar-title">
-                <span style="color:var(--indigo);">⑤</span>
-                <span>波幅機率表</span>
-            </div>
+<body class="liquid-body">
+  <!-- Top Header -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline>
+            <polyline points="16 7 22 7 22 13"></polyline>
+          </svg>
         </div>
-        <div class="topbar-pills">
-            <button type="button" id="modeQuantBtn" class="top-pill active">預計價位<br>Percent</button>
-            <button type="button" id="modeTouchBtn" class="top-pill">目標觸及率<br>Target%</button>
-            <button type="button" id="exportCsvBtn" class="top-pill">匯出<br>CSV</button>
-        </div>
-    </header>
-
-    <main class="page-wrap">
-        <div class="section-heading">
-            <span>預計價位</span>
-            <span id="dataStatusBadge" class="source-tag">
-                <span class="dot-live"></span>
-                <span id="sourceLabelText">準備就緒</span>
-            </span>
-        </div>
-
-        <!-- Main Input Card (Exact QuantRaiser Layout) -->
-        <section class="q-card">
-            <!-- Symbol Field with Searchable Dropdown -->
-            <div class="field-group" id="symbolDropdownGroup">
-                <div class="field-label-row">
-                    <label class="field-label">Symbol<span class="req-star">*</span></label>
-                    <span style="font-size:11px;color:var(--text-muted);">支援美股 / 港股 / 黃金商品 / 加密貨幣 (BTC/ETH)</span>
-                </div>
-                <button type="button" id="symbolTriggerBtn" class="combo-trigger">
-                    <span id="selectedSymbolText" class="mono" style="font-weight:700;">SPY</span>
-                    <span style="color:var(--text-muted);font-size:12px;">▼</span>
-                </button>
-
-                <!-- Symbol Search Popover -->
-                <div id="symbolDropdownPanel" class="dropdown-panel">
-                    <input type="text" id="tickerInput" placeholder="搜尋黃金/BTC/美港股 (如 GLD, GC=F, BTC-USD, SPY, 0700.HK)" class="dropdown-search mono">
-                    <div id="symbolListContainer" class="dropdown-list"></div>
-                </div>
-            </div>
-
-            <!-- Start Date -->
-            <div class="field-group">
-                <div class="field-label-row">
-                    <label for="startDateInput" class="field-label">Start Date<span class="req-star">*</span></label>
-                </div>
-                <input type="date" id="startDateInput" value="2026-11-05" class="date-input">
-            </div>
-
-            <!-- End Date -->
-            <div class="field-group">
-                <div class="field-label-row">
-                    <label for="endDateInput" class="field-label">End Date<span class="req-star">*</span></label>
-                    <span id="dayCountHint" class="days-hint">最多 180 天 (現 55 天)</span>
-                </div>
-                <input type="date" id="endDateInput" value="2026-12-30" class="date-input">
-            </div>
-
-            <!-- Percent Bucket Selector -->
-            <div class="field-group" id="percentDropdownGroup">
-                <div class="field-label-row">
-                    <label class="field-label">Percent<span class="req-star">*</span></label>
-                    <span style="font-size:11px;color:var(--text-muted);">歷史勝率分位數 (例如 95% 年份至少達標之波幅)</span>
-                </div>
-                <button type="button" id="percentTriggerBtn" class="combo-trigger">
-                    <span id="selectedPercentText" class="mono" style="font-weight:700;">95%</span>
-                    <span style="color:var(--text-muted);font-size:12px;">▼</span>
-                </button>
-
-                <!-- Percent Search Popover -->
-                <div id="percentDropdownPanel" class="dropdown-panel">
-                    <input type="text" id="percentSearchInput" placeholder="Search... (100% - 5%)" class="dropdown-search mono">
-                    <div id="percentListContainer" class="dropdown-list"></div>
-                </div>
-            </div>
-
-            <!-- Optional Base Price Override & Lookback Years -->
-            <div class="field-group" style="padding-top:4px;border-top:1px solid #F3F4F6;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
-                <div class="lookback-mini">
-                    <span>回測年數:</span>
-                    <select id="yearsSelect" class="lookback-select mono">
-                        <option value="10">過去 10 年</option>
-                        <option value="15">過去 15 年</option>
-                        <option value="20" selected>過去 20 年</option>
-                        <option value="25">過去 25 年</option>
-                    </select>
-                </div>
-                <div class="lookback-mini">
-                    <span>基準現價(選填):</span>
-                    <input type="number" id="customRefPrice" step="0.01" placeholder="自動取最新價" style="width:105px;padding:4px 7px;font-size:12px;border:1px solid var(--border);border-radius:7px;" class="mono">
-                </div>
-            </div>
-
-            <!-- Submit Row -->
-            <div class="submit-row">
-                <button type="button" id="runAnalysisBtn" class="btn-submit">
-                    <span>Submit</span>
-                </button>
-                <div style="display:flex;gap:5px;flex-wrap:wrap;">
-                    <button type="button" data-quick="^HSI" class="preset-ticker top-pill mono" style="border-color:#DC2626;color:#991B1B;background:#FEF2F2;">🇭🇰 恒指 ^HSI</button>
-                    <button type="button" data-quick="GLD" class="preset-ticker top-pill mono" style="border-color:#F59E0B;color:#B45309;background:#FFFBEB;">🪙 黃金 GLD</button>
-                    <button type="button" data-quick="GC=F" class="preset-ticker top-pill mono" style="border-color:#F59E0B;color:#B45309;background:#FFFBEB;">期金 GC=F</button>
-                    <button type="button" data-quick="BTC-USD" class="preset-ticker top-pill mono" style="border-color:#F97316;color:#C2410C;background:#FFF7ED;">₿ BTC-USD</button>
-                    <button type="button" data-quick="ETH-USD" class="preset-ticker top-pill mono" style="border-color:#6366F1;color:#4338CA;background:#EEF2FF;">Ξ ETH-USD</button>
-                    <button type="button" data-quick="SLV" class="preset-ticker top-pill mono">白銀 SLV</button>
-                    <button type="button" data-quick="USO" class="preset-ticker top-pill mono">原油 USO</button>
-                    <button type="button" data-quick="SPY" class="preset-ticker top-pill mono">SPY</button>
-                    <button type="button" data-quick="TSLA" class="preset-ticker top-pill mono">TSLA</button>
-                    <button type="button" data-quick="AAPL" class="preset-ticker top-pill mono">AAPL</button>
-                    <button type="button" data-quick="NVDA" class="preset-ticker top-pill mono">NVDA</button>
-                    <button type="button" data-quick="0700.HK" class="preset-ticker top-pill mono">0700.HK</button>
-                </div>
-            </div>
-        </section>
-
-        <!-- Calculating Loading Indicator -->
-        <div id="calcBanner" class="calc-banner">
-            <div class="spinner"></div>
-            <div>
-                <div style="font-weight:700;font-size:14px;color:var(--text-main);">Calculating expected price...</div>
-                <div id="calcSubText" class="mono" style="font-size:12px;color:var(--text-sub);">SPY / 2026-11-09 ~ 2026-12-21 / percent 95</div>
-            </div>
-        </div>
-
-        <!-- Card 1: 升波幅 (Up Volatility / Best Bullish Sub-window at selected Percent) -->
-        <section class="res-card" id="cardUp">
-            <div class="res-header">
-                <div class="res-title">升波幅</div>
-                <div class="res-actions">
-                    <button type="button" id="klineUpBtn" class="pill-btn pill-kline">📊 K線圖</button>
-                    <button type="button" id="histUpBtn" class="pill-btn pill-hist-up">🗓 過去數據</button>
-                    <span class="tag-badge tag-up">up</span>
-                </div>
-            </div>
-            <div id="upWindowText" class="window-range-text">11月17日 最低價 — 12月3日</div>
-            <div id="upHeadlineText" class="headline-move move-up">會上升 2.94%</div>
-            <div class="divider-dashed"></div>
-            <div id="upBaseDateLine" class="detail-line">2026年11月17日 最低價 (-)</div>
-            <div id="upTargetContainer"></div>
-            <div id="upPredLine" class="detail-pred">(未開始) 預測升幅 : 2.94%</div>
-            <div id="upLiveLine" class="detail-live">暫時升幅 : -</div>
-        </section>
-
-        <!-- Card 2: 跌波幅 (Down Volatility / Best Bearish Sub-window at selected Percent) -->
-        <section class="res-card" id="cardDown">
-            <div class="res-header">
-                <div class="res-title">跌波幅</div>
-                <div class="res-actions">
-                    <button type="button" id="klineDownBtn" class="pill-btn pill-kline">📊 K線圖</button>
-                    <button type="button" id="histDownBtn" class="pill-btn pill-hist-down">🗓 過去數據</button>
-                    <span class="tag-badge tag-down">down</span>
-                </div>
-            </div>
-            <div id="downWindowText" class="window-range-text">11月7日 最高價 — 12月17日</div>
-            <div id="downHeadlineText" class="headline-move move-down">會下跌 -3.28%</div>
-            <div class="divider-dashed"></div>
-            <div id="downBaseDateLine" class="detail-line">2026年11月07日 最高價 (71)</div>
-            <div id="downTargetContainer">
-                <div class="detail-target">90% 方目標 (68.6699)</div>
-            </div>
-            <div id="downPredLine" class="detail-pred">(未有結果) 預測跌幅 : 3.28%</div>
-            <div id="downLiveLine" class="detail-live">暫時跌幅 : 1.13%</div>
-        </section>
-
-        <!-- Card 3: 最大波幅 (Max Amplitude Sub-window at selected Percent) -->
-        <section class="res-card" id="cardMax">
-            <div class="res-header">
-                <div class="res-title">最大波幅</div>
-                <div class="res-actions">
-                    <button type="button" id="klineMaxBtn" class="pill-btn pill-kline">📊 K線圖</button>
-                    <button type="button" id="histMaxBtn" class="pill-btn pill-hist-max">🗓 過去數據</button>
-                    <span class="tag-badge tag-max">max</span>
-                </div>
-            </div>
-            <div id="maxWindowText" class="window-range-text">11月5日 最高價 — 12月17日</div>
-            <div id="maxHeadlineText" class="headline-move move-max">會波幅 5.60%</div>
-            <div class="divider-dashed"></div>
-            <div id="maxBaseDateLine" class="detail-line">2026年11月05日 最高價 (71.45)</div>
-            <div id="maxTargetContainer">
-                <div class="detail-target">90% 方目標 (75.4512)</div>
-                <div class="detail-target">90% 方目標 (67.4488)</div>
-            </div>
-            <div id="maxPredLine" class="detail-pred">(未有結果) 預測波幅 : 5.60%</div>
-            <div id="maxLiveLine" class="detail-live">暫時波幅 : 3.43%</div>
-        </section>
-
-        <!-- Extra Section: Full Percent Bucket Comparison Table (100% down to 50%) -->
-        <section class="q-card" id="bucketMatrixCard">
-            <div class="res-header" style="margin-bottom:10px;">
-                <div>
-                    <div class="field-label" style="font-size:15px;">📊 20 個 Percent Bucket 全機率分佈表</div>
-                    <div style="font-size:11px;color:var(--text-muted);">點擊任一機率行可即時切換上方三張卡片</div>
-                </div>
-            </div>
-            <div style="overflow-x:auto;max-height:280px;">
-                <table class="hist-table mono" id="bucketOverviewTable">
-                    <thead>
-                        <tr>
-                            <th>Percent (勝率)</th>
-                            <th>升波幅最佳子窗口</th>
-                            <th style="text-align:right;color:var(--up-green);">預計升幅</th>
-                            <th>跌波幅最佳子窗口</th>
-                            <th style="text-align:right;color:var(--down-red);">預計跌幅</th>
-                            <th style="text-align:right;color:var(--max-orange);">最大波幅</th>
-                        </tr>
-                    </thead>
-                    <tbody id="bucketTableBody"></tbody>
-                </table>
-            </div>
-        </section>
-
-        <!-- Reverse Mode Panel: Custom Target % Touch Probability (User's original Python logic) -->
-        <section class="q-card" id="reverseTouchCard" style="display:none;">
-            <div class="field-label" style="font-size:15px;margin-bottom:8px;">🎯 自訂目標升跌幅反查觸及機率</div>
-            <div style="display:flex;gap:8px;align-items:center;margin-bottom:10px;">
-                <select id="dirSelectTouch" class="lookback-select">
-                    <option value="call">📈 期間最高觸及 +目標%</option>
-                    <option value="put">📉 期間最低觸及 -目標%</option>
-                </select>
-                <input type="number" id="targetReturn" value="5.0" step="0.5" class="lookback-select mono" style="width:90px;">
-                <span style="font-size:12px;color:var(--text-sub);">%</span>
-                <button type="button" id="calcTouchBtn" class="pill-btn pill-hist-up" style="padding:6px 12px;">計算勝率</button>
-            </div>
-            <div id="touchResultBox" style="font-size:13px;padding:10px;background:#F9FAFB;border-radius:10px;border:1px solid var(--border);"></div>
-        </section>
-
-        <!-- Hidden Compatibility Elements from Previous Version -->
-        <div style="display:none;">
-            <input id="startMonth" type="number" value="11">
-            <input id="startDay" type="number" value="9">
-            <input id="endMonth" type="number" value="12">
-            <input id="endDay" type="number" value="21">
-            <input id="yearsSlider" type="range" value="20">
-            <span id="yearsValueDisplay">20 年</span>
-            <button id="dirCallBtn" type="button">📈 看漲觸及 (High ≥ +目標%)</button>
-            <button id="dirPutBtn" type="button">📉 看跌觸及 (Low ≤ -目標%)</button>
-            <span id="targetReturnLabel">目標升幅百分比 (%)</span>
-            <span id="kpiProbTitle"></span><span id="kpiHitProb"></span><span id="kpiHitCount"></span>
-            <span id="kpiAvgPeakTitle"></span><span id="kpiAvgMaxReturn"></span><span id="kpiMedianMaxReturn"></span>
-            <span id="kpiAvgCloseReturn"></span><span id="kpiCloseWinRate"></span>
-            <span id="kpiAvgDaysToHit"></span><span id="kpiWindowTradingDays"></span>
-            <span id="thPeakPrice"></span><span id="thMaxReturn"></span><span id="thAdverseExcursion"></span>
-            <span id="chartTitle"></span><span id="chartSubtitle"></span>
-            <div id="svgChartContainer"></div>
-            <canvas id="returnsChart"></canvas>
-            <div id="sensitivityGrid"></div>
-            <span id="tableSummaryText"></span>
-            <select id="filterHitSelect"><option value="all">all</option></select>
-            <table><tbody id="resultsTableBody"></tbody></table>
-            <div id="messageBox"></div>
-            <button type="button" data-quick="2800.HK">2800.HK</button>
-            <button type="button">⬇️ 匯出回測結果</button>
-            <button type="button">📂 匯入本地 CSV</button>
-            <button type="button">🚀 開始分析</button>
-
-        </div>
-    </main>
-
-    <!-- Bottom Toast ("Loaded 已載入 20 個 percent bucket") -->
-    <div id="toastBar" class="toast-bar">
         <div>
-            <div style="font-weight:700;font-size:13px;color:var(--text-main);">Loaded</div>
-            <div id="toastMsgText" style="font-size:12px;color:var(--text-sub);">已載入 20 個 percent bucket</div>
+          <h1>波幅機率表</h1>
+          <p class="brand-sub">Expected Price · 20年季節性歷史波幅機率分析</p>
         </div>
-        <button type="button" id="closeToastBtn" style="border:none;background:none;font-size:16px;color:var(--text-muted);cursor:pointer;">✕</button>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="view-tabs" id="view-tabs" role="tablist" aria-label="功能切換">
+          <button type="button" class="view-tab active" data-view="single" role="tab" aria-selected="true">單股查詢</button>
+          <button type="button" class="view-tab" data-view="screener" role="tab" aria-selected="false">高成交掃描 (Top 10 港美 + 指數)</button>
+        </div>
+        <span id="meta-pill" class="meta-pill hidden"></span>
+        <button type="button" id="theme-toggle" class="theme-switch" role="switch" aria-checked="false" aria-label="切換深色／淺色模式" title="切換主題">
+          <span class="theme-thumb" id="theme-thumb">☀</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <!-- Interactive Date Picker Calendar Popover -->
+  <div id="calendar-popover" class="cal-popover hidden" role="dialog" aria-label="選擇日期">
+    <div class="cal-header">
+      <button type="button" class="cal-nav-btn" id="cal-prev-btn" aria-label="上一個月">‹</button>
+      <div class="cal-ym-group">
+        <select id="cal-year-select" class="cal-select" aria-label="年份"></select>
+        <select id="cal-month-select" class="cal-select" aria-label="月份"></select>
+      </div>
+      <button type="button" class="cal-nav-btn" id="cal-next-btn" aria-label="下一個月">›</button>
     </div>
 
-    <!-- Modal for 過去數據 / K線圖 -->
-    <div id="detailModal" class="modal-backdrop">
-        <div class="modal-box">
-            <div class="modal-head">
-                <div id="modalTitle" class="modal-title">過去數據明細</div>
-                <button type="button" id="closeDetailModalBtn" class="modal-close">✕</button>
-            </div>
-            <div class="modal-body" id="modalBodyContent"></div>
+    <div class="cal-mode-banner" id="cal-mode-banner"></div>
+
+    <div class="cal-weekdays" aria-hidden="true">
+      <span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span>
+    </div>
+    <div class="cal-days" id="cal-days"></div>
+
+    <div class="cal-footer">
+      <div class="cal-presets">
+        <button type="button" class="cal-preset-btn" data-cal-preset="past30">近 30 天</button>
+        <button type="button" class="cal-preset-btn" data-cal-preset="past60">近 60 天</button>
+        <button type="button" class="cal-preset-btn" data-cal-preset="next30">未來 30 天</button>
+        <button type="button" class="cal-preset-btn" data-cal-preset="next60">未來 60 天</button>
+      </div>
+      <button type="button" class="cal-today-btn" id="cal-today-btn">今天</button>
+    </div>
+  </div>
+
+  <main class="container">
+    <!-- ==================== SINGLE STOCK VIEW ==================== -->
+    <div id="single-view">
+    <!-- Query Card -->
+    <section class="card query-card">
+      <div class="query-header">
+        <div>
+          <h2>預計價位查詢</h2>
+          <p class="query-desc">根據過去 20 年同一季節日期區間之歷史波幅分佈，計算升波幅、跌波幅及最大波幅目標價。</p>
         </div>
+        <div class="mode-switch" id="mode-switch" role="group" aria-label="掃描模式">
+          <button type="button" class="mode-btn active" data-mode="auto" title="於輸入日期範圍內自動搜尋最佳季節性子區間（QuantRaiser 風格）">最佳子區間</button>
+          <button type="button" class="mode-btn" data-mode="exact" title="直接按你輸入的完整 Start Date ~ End Date 計算">完整區間</button>
+          <button type="button" class="mode-btn" data-mode="max_vol" title="於輸入日期範圍內搜尋歷史波幅最大的子區間">最大波幅</button>
+        </div>
+      </div>
+
+      <form id="query-form" class="query-grid" autocomplete="off">
+        <!-- Symbol Combobox -->
+        <div class="field symbol-field">
+          <div class="label-row">
+            <label for="symbol-input">Symbol <span class="req">*</span></label>
+            <span id="catalog-count" class="days-hint">支援港股／美股／指數</span>
+          </div>
+          <div class="combobox" id="symbol-combobox">
+            <input
+              type="text"
+              id="symbol-input"
+              placeholder="搜尋代號或名稱（如 0700、騰訊、NVDA、^HSI）"
+              autocomplete="off"
+              spellcheck="false"
+            />
+            <button type="button" class="combo-caret" id="symbol-caret" aria-label="展開股票清單">▾</button>
+            <div class="combo-menu hidden" id="symbol-menu" role="listbox">
+              <div class="combo-tabs" id="combo-tabs" role="tablist">
+                <button type="button" class="combo-tab active" data-group="all">全部</button>
+                <button type="button" class="combo-tab" data-group="watchlist">★ 自選</button>
+                <button type="button" class="combo-tab" data-group="hk">港股</button>
+                <button type="button" class="combo-tab" data-group="us">美股</button>
+                <button type="button" class="combo-tab" data-group="index">指數/ETF</button>
+              </div>
+              <div class="combo-list" id="combo-list"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Start Date -->
+        <div class="field date-field">
+          <label for="start-date-input">Start Date <span class="req">*</span></label>
+          <div class="date-input-wrap" data-date-wrap="start">
+            <input type="text" id="start-date-input" placeholder="YYYY-MM-DD" maxlength="10" inputmode="numeric" />
+            <button type="button" class="date-cal-btn" id="start-cal-btn" aria-label="開啟開始日期月曆" title="開啟月曆">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- End Date -->
+        <div class="field date-field">
+          <div class="label-row">
+            <label for="end-date-input">End Date <span class="req">*</span></label>
+            <span id="days-hint" class="days-hint">最多 180 天</span>
+          </div>
+          <div class="date-input-wrap" data-date-wrap="end">
+            <input type="text" id="end-date-input" placeholder="YYYY-MM-DD" maxlength="10" inputmode="numeric" />
+            <button type="button" class="date-cal-btn" id="end-cal-btn" aria-label="開啟結束日期月曆" title="開啟月曆">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Percent Selector -->
+        <div class="field">
+          <label for="percent-btn">Percent <span class="req">*</span></label>
+          <div class="percent-wrap">
+            <button type="button" id="percent-btn" class="percent-trigger" aria-haspopup="listbox" aria-expanded="false">
+              <span id="percent-btn-text">80%</span>
+              <span class="caret">▾</span>
+            </button>
+            <div id="percent-menu" class="percent-menu hidden" role="listbox"></div>
+          </div>
+        </div>
+
+        <!-- Submit -->
+        <div class="field submit-field">
+          <label class="sr-only">查詢</label>
+          <button type="submit" id="submit-btn" class="btn btn-primary" disabled>
+            <span id="submit-label">Submit</span>
+          </button>
+        </div>
+      </form>
+
+      <!-- Quick Sample Chips -->
+      <div class="quick-bar" id="quick-bar">
+        <span class="quick-label">快速範例：</span>
+        <button type="button" class="quick-chip" data-sym="0005.HK">0005.HK 匯豐</button>
+        <button type="button" class="quick-chip" data-sym="0700.HK">0700.HK 騰訊</button>
+        <button type="button" class="quick-chip" data-sym="9988.HK">9988.HK 阿里</button>
+        <button type="button" class="quick-chip" data-sym="3690.HK">3690.HK 美團</button>
+        <button type="button" class="quick-chip" data-sym="1810.HK">1810.HK 小米</button>
+        <button type="button" class="quick-chip" data-sym="NVDA">NVDA</button>
+        <button type="button" class="quick-chip" data-sym="AAPL">AAPL</button>
+        <button type="button" class="quick-chip" data-sym="TSLA">TSLA</button>
+        <button type="button" class="quick-chip" data-sym="^HSI">^HSI 恒指</button>
+        <button type="button" class="quick-chip" data-sym="SPY">SPY</button>
+        <button type="button" class="quick-chip" data-sym="BAC">BAC 美銀</button>
+      </div>
+    </section>
+
+    <!-- Results Area -->
+    <section id="results-section" class="results-section">
+      <!-- Empty State -->
+      <div id="empty-state" class="card empty-state">
+        <div class="empty-icon" aria-hidden="true">📊</div>
+        <h3>尚未查詢</h3>
+        <p>請先選擇或輸入 Symbol、Start Date 及 End Date，再點擊 <strong>Percent</strong> 載入 20 年波幅機率桶並按 <strong>Submit</strong>。</p>
+      </div>
+
+      <!-- Skeleton Loading State -->
+      <div id="loading-state" class="cards-grid hidden" aria-busy="true">
+        <div class="card skeleton-card">
+          <div class="sk sk-title"></div>
+          <div class="sk sk-line"></div>
+          <div class="sk sk-big"></div>
+          <div class="sk sk-line short"></div>
+          <div class="sk sk-btns"></div>
+        </div>
+        <div class="card skeleton-card">
+          <div class="sk sk-title"></div>
+          <div class="sk sk-line"></div>
+          <div class="sk sk-big"></div>
+          <div class="sk sk-line short"></div>
+          <div class="sk sk-btns"></div>
+        </div>
+        <div class="card skeleton-card">
+          <div class="sk sk-title"></div>
+          <div class="sk sk-line"></div>
+          <div class="sk sk-big"></div>
+          <div class="sk sk-line short"></div>
+          <div class="sk sk-btns"></div>
+        </div>
+      </div>
+
+      <!-- Result Summary Bar + 3 Direction Cards -->
+      <div id="results-content" class="hidden">
+        <div class="results-meta-bar">
+          <div class="results-meta-left">
+            <span class="badge badge-indigo" id="res-symbol-badge"></span>
+            <span class="badge badge-neutral" id="res-exchange-badge"></span>
+            <span class="meta-text" id="res-window-text"></span>
+          </div>
+          <div class="results-meta-right">
+            <span class="meta-text" id="res-api-ms"></span>
+            <button type="button" class="btn btn-ghost btn-sm" id="recompute-btn" title="略過快取重新抓取 Yahoo Finance 最新數據">重新抓取</button>
+          </div>
+        </div>
+
+        <div class="cards-grid" id="cards-grid"></div>
+
+        <p class="formula-footer">
+          計算口徑：20 年季節性回測（<span id="footer-years-note">過去 20 年</span>）· <code>Up = (High − Open) / Open</code> · <code>Down = (Open − Low) / Open</code> · <code>Max = max(Up, Down)</code> · <code>100%</code> 代表過去所有年份均至少達成該波幅（最小波幅），<code>5%</code> 代表歷史最大波幅。
+        </p>
+      </div>
+    </section>
     </div>
 
-    <!-- Modal for CSV Upload -->
-    <div id="csvModal" class="modal-backdrop">
-        <div class="modal-box" style="max-width:440px;">
-            <div class="modal-head">
-                <div class="modal-title">📂 匯入本地歷史日線 CSV</div>
-                <button type="button" id="closeCsvModalBtn" class="modal-close">✕</button>
+    <!-- ==================== MARKET SCREENER VIEW ==================== -->
+    <div id="screener-view" class="hidden">
+      <section class="card query-card">
+        <div class="query-header">
+          <div>
+            <h2>高成交股票及指數波幅掃描</h2>
+            <p class="query-desc">只需輸入日期與機率 %，自動篩選 <strong>港股日成交 Top 10</strong>、<strong>美股日成交 Top 10</strong> 及 <strong>港美 5 大指數</strong>，即時繪製波幅對比圖。</p>
+          </div>
+          <div class="screener-switches">
+            <div class="mode-switch" id="scr-rank-switch" role="group" aria-label="熱門排序">
+              <button type="button" class="mode-btn active" data-rank="volume">最高成交量</button>
+              <button type="button" class="mode-btn" data-rank="turnover">最高成交額</button>
             </div>
-            <div class="modal-body">
-                <p style="font-size:12px;color:var(--text-sub);margin-bottom:12px;">
-                    支援從 Yahoo Finance、TradingView 或 Interactive Brokers 匯出的日線 CSV（包含 <code>Date</code>, <code>Open</code>, <code>High</code>, <code>Low</code>, <code>Close</code> 欄位）。
-                </p>
-                <input type="file" id="csvFileInput" accept=".csv" style="width:100%;margin-bottom:14px;font-size:12px;">
-                <div style="display:flex;justify-content:flex-end;">
-                    <button type="button" id="cancelCsvModalBtn" class="top-pill" style="padding:6px 14px;font-size:12px;">取消</button>
-                </div>
+            <div class="mode-switch" id="scr-mode-switch" role="group" aria-label="掃描模式">
+              <button type="button" class="mode-btn active" data-mode="auto">最佳子區間</button>
+              <button type="button" class="mode-btn" data-mode="exact">完整區間</button>
+              <button type="button" class="mode-btn" data-mode="max_vol">最大波幅</button>
             </div>
+          </div>
         </div>
+
+        <form id="screener-form" class="screener-grid" autocomplete="off">
+          <div class="field date-field">
+            <label for="scr-start-input">Start Date <span class="req">*</span></label>
+            <div class="date-input-wrap" data-date-wrap="scr-start">
+              <input type="text" id="scr-start-input" placeholder="YYYY-MM-DD" maxlength="10" inputmode="numeric" />
+              <button type="button" class="date-cal-btn" id="scr-start-cal-btn" aria-label="開啟開始日期月曆">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                  <line x1="16" y1="2" x2="16" y2="6"></line>
+                  <line x1="8" y1="2" x2="8" y2="6"></line>
+                  <line x1="3" y1="10" x2="21" y2="10"></line>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="field date-field">
+            <div class="label-row">
+              <label for="scr-end-input">End Date <span class="req">*</span></label>
+              <span id="scr-days-hint" class="days-hint">最多 180 天</span>
+            </div>
+            <div class="date-input-wrap" data-date-wrap="scr-end">
+              <input type="text" id="scr-end-input" placeholder="YYYY-MM-DD" maxlength="10" inputmode="numeric" />
+              <button type="button" class="date-cal-btn" id="scr-end-cal-btn" aria-label="開啟結束日期月曆">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                  <line x1="16" y1="2" x2="16" y2="6"></line>
+                  <line x1="8" y1="2" x2="8" y2="6"></line>
+                  <line x1="3" y1="10" x2="21" y2="10"></line>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="scr-percent-select">Percent <span class="req">*</span></label>
+            <select id="scr-percent-select" class="select-input"></select>
+          </div>
+
+          <div class="field submit-field">
+            <label class="sr-only">掃描</label>
+            <button type="submit" id="scr-submit-btn" class="btn btn-primary">
+              <span id="scr-submit-label">開始掃描 (25 隻)</span>
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Screener Empty State -->
+      <div id="scr-empty-state" class="card empty-state">
+        <div class="empty-icon" aria-hidden="true">🚀</div>
+        <h3>一鍵掃描港美 20 大高成交股 + 5 大指數</h3>
+        <p>選擇日期區間與機率 %，再按 <strong>開始掃描</strong>，系統會自動抓取當日成交量最高之 10 隻港股、10 隻美股及恒指／國指／標普／納指／道指，直接生成波幅對比圖與明細表。</p>
+      </div>
+
+      <!-- Screener Loading State -->
+      <div id="scr-loading-state" class="card empty-state hidden">
+        <div class="spinner" aria-hidden="true"></div>
+        <h3>正在掃描 25 隻高成交股票及指數…</h3>
+        <p>系統會讀取本站已儲存的 20 年日線數據，完成後切換日期或 % 即可重算。</p>
+      </div>
+
+      <!-- Screener Results -->
+      <div id="scr-results-content" class="hidden">
+        <!-- Comparative Bar Chart Card -->
+        <section class="card scr-chart-card">
+          <div class="scr-chart-header">
+            <div>
+              <h3 id="scr-chart-title">波幅對比圖（點擊任意長條可立即開啟 K 線圖）</h3>
+              <p id="scr-chart-subtitle" class="query-desc"></p>
+            </div>
+            <div class="scr-chart-controls">
+              <div class="mode-switch" id="scr-chart-dir-switch">
+                <button type="button" class="mode-btn active" data-cdir="both">UP / DOWN 雙向</button>
+                <button type="button" class="mode-btn" data-cdir="max">最大波幅 MAX</button>
+                <button type="button" class="mode-btn" data-cdir="up">升波幅 UP</button>
+                <button type="button" class="mode-btn" data-cdir="down">跌波幅 DOWN</button>
+              </div>
+              <div class="mode-switch" id="scr-chart-grp-switch">
+                <button type="button" class="mode-btn active" data-cgrp="all">全部 (25)</button>
+                <button type="button" class="mode-btn" data-cgrp="indices">指數 (5)</button>
+                <button type="button" class="mode-btn" data-cgrp="hk">港股 Top 10</button>
+                <button type="button" class="mode-btn" data-cgrp="us">美股 Top 10</button>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm" id="scr-chart-sort-btn">排序：按波幅高低</button>
+            </div>
+          </div>
+
+          <div class="scr-chart-legend" id="scr-chart-legend"></div>
+          <div class="scr-chart-stage" id="scr-chart-stage"></div>
+        </section>
+
+        <!-- Grouped Tables: Indices, HK Top 10, US Top 10 -->
+        <div class="scr-tables-stack" id="scr-tables-stack"></div>
+      </div>
     </div>
-
-    <script>
-        // Symbol Catalog (HK/US Indices, Commodities, Crypto, Expanded US Stocks & Sector ETFs, HK Blue Chips)
-        var SYMBOL_CATALOG = [
-            // 港股與美股大盤指數 & 核心 ETF
-            "^HSI", "2800.HK", "2828.HK", "3033.HK", "FXI", "KWEB",
-            "^GSPC", "^NDX", "^DJI", "^RUT", "^VIX",
-            "SPY", "QQQ", "DIA", "IWM", "SMH", "SOXX", "XLK", "XLF", "XLE", "XLV", "XLI", "XLP", "XLY", "XLU", "ARKK",
-            // 貴金屬、能源、大宗商品與債券
-            "GLD", "GC=F", "IAU", "2840.HK", "SLV", "SI=F", "USO", "CL=F", "UNG", "NG=F", "CPER", "HG=F", "DBA", "TLT",
-            // 加密貨幣與區塊鏈概念
-            "BTC-USD", "ETH-USD", "SOL-USD", "IBIT", "3047.HK", "MSTR", "COIN", "MARA", "RIOT", "HOOD",
-            // 美股科技巨頭與 AI / 半導體
-            "AAPL", "MSFT", "NVDA", "AMZN", "META", "GOOGL", "TSLA", "AVGO", "AMD", "NFLX", "TSM", "ASML", "INTC", "QCOM", "MU", "ARM", "SMCI", "DELL", "MRVL", "LRCX", "AMAT", "KLAC", "TXN", "ADI",
-            // 美股軟件、網絡安全與高增長股
-            "PLTR", "CRM", "ORCL", "ADBE", "NOW", "PANW", "CRWD", "SNOW", "SHOP", "UBER", "ABNB", "SPOT", "APP", "RDDT", "DKNG", "RBLX", "U", "NET", "DDOG", "ZS",
-            // 美股金融、傳統藍籌、醫藥與消費
-            "BRK-B", "JPM", "BAC", "GS", "MS", "WFC", "C", "V", "MA", "AXP", "PYPL", "SQ", "BLK", "SCHW",
-            "LLY", "UNH", "JNJ", "ABBV", "MRK", "PFE", "AMGN", "ISRG", "NVO", "VRTX",
-            "WMT", "COST", "HD", "LOW", "MCD", "SBUX", "NKE", "DIS", "CMG", "LULU", "KO", "PEP", "PG", "PM",
-            "XOM", "CVX", "COP", "OXY", "CAT", "DE", "BA", "GE", "LMT", "RTX", "HON", "UNP", "UPS", "NEE",
-            "A", "AAL", "DAL", "UAL", "CCL", "RCL", "SBAC", "SHW", "SJM",
-            // 中概股與港股藍籌
-            "BABA", "PDD", "JD", "BIDU", "NIO", "XPEV", "LI", "FUTU", "TIGR", "TCOM", "BEKE",
-            "0700.HK", "9988.HK", "3690.HK", "1810.HK", "1211.HK", "0388.HK", "0941.HK", "0005.HK", "1299.HK",
-            "0001.HK", "0002.HK", "0003.HK", "0006.HK", "0011.HK", "0012.HK", "0016.HK", "0017.HK", "0027.HK", "0066.HK",
-            "0883.HK", "0939.HK", "1398.HK", "3988.HK", "2318.HK", "0992.HK", "9618.HK", "9999.HK", "9888.HK", "2015.HK", "9868.HK"
-        ];
-
-        var SYMBOL_LABELS = {
-            "^HSI": "恒生指數 (Hang Seng Index)",
-            "2800.HK": "盈富基金 (Tracker Fund)",
-            "2828.HK": "恒生中國企業 ETF (國指)",
-            "3033.HK": "南方東英恒生科技 ETF (科指)",
-            "FXI": "iShares 中國大盤股 ETF",
-            "KWEB": "KraneShares 中國海外互聯網 ETF",
-            "^GSPC": "標普 500 指數 (S&P 500)",
-            "^NDX": "納斯達克 100 指數 (Nasdaq 100)",
-            "^DJI": "道瓊斯工業平均指數 (Dow Jones)",
-            "^RUT": "羅素 2000 小盤股指數",
-            "^VIX": "CBOE 波動率恐慌指數",
-            "SPY": "標普 500 指數 ETF",
-            "QQQ": "納指 100 ETF",
-            "DIA": "道瓊斯指數 ETF",
-            "IWM": "羅素 2000 ETF",
-            "SMH": "VanEck 半導體 ETF",
-            "SOXX": "iShares 半導體 ETF",
-            "XLK": "科技行業 ETF",
-            "XLF": "金融行業 ETF",
-            "XLE": "能源行業 ETF",
-            "XLV": "醫療保健行業 ETF",
-            "XLI": "工業行業 ETF",
-            "XLP": "必需消費品 ETF",
-            "XLY": "非必需消費品 ETF",
-            "XLU": "公用事業 ETF",
-            "ARKK": "ARK 創新主動型 ETF",
-            "GLD": "SPDR 黃金 ETF (Gold)",
-            "GC=F": "紐約期金 (Gold Futures)",
-            "IAU": "iShares 黃金信託 (Gold)",
-            "2840.HK": "SPDR 金 ETF (港股黃金)",
-            "SLV": "iShares 白銀 ETF (Silver)",
-            "SI=F": "紐約期銀 (Silver Futures)",
-            "USO": "美國原油基金 (WTI Oil ETF)",
-            "CL=F": "WTI 原油期貨 (Crude Oil)",
-            "UNG": "美國天然氣基金 (NatGas ETF)",
-            "NG=F": "天然氣期貨 (Natural Gas)",
-            "CPER": "美國期銅基金 (Copper ETF)",
-            "HG=F": "紐約期銅 (Copper Futures)",
-            "DBA": "Invesco 農產品基金 (Agri)",
-            "TLT": "20年期以上美債 ETF (Bonds)",
-            "BTC-USD": "比特幣現貨 (Bitcoin USD)",
-            "ETH-USD": "以太幣現貨 (Ethereum USD)",
-            "SOL-USD": "Solana 現貨 (SOL USD)",
-            "IBIT": "iShares 比特幣現貨 ETF",
-            "3047.HK": "華夏比特幣 ETF (港股 BTC)",
-            "MSTR": "Strategy (比特幣概念股)",
-            "COIN": "Coinbase (加密貨幣交易所)",
-            "MARA": "MARA Holdings (比特幣礦企)",
-            "RIOT": "Riot Platforms (比特幣礦企)",
-            "HOOD": "Robinhood Markets",
-            "AAPL": "蘋果 (Apple)",
-            "MSFT": "微軟 (Microsoft)",
-            "NVDA": "輝達 (NVIDIA)",
-            "AMZN": "亞馬遜 (Amazon)",
-            "META": "Meta Platforms",
-            "GOOGL": "Alphabet (Google)",
-            "TSLA": "特斯拉 (Tesla)",
-            "AVGO": "博通 (Broadcom)",
-            "AMD": "超微半導體 (AMD)",
-            "NFLX": "Netflix",
-            "TSM": "台積電 ADR (TSMC)",
-            "ASML": "艾司摩爾 (ASML)",
-            "INTC": "英特爾 (Intel)",
-            "QCOM": "高通 (Qualcomm)",
-            "MU": "美光科技 (Micron)",
-            "ARM": "Arm Holdings",
-            "SMCI": "超微電腦 (Super Micro)",
-            "DELL": "戴爾科技 (Dell)",
-            "MRVL": "邁威爾科技 (Marvell)",
-            "LRCX": "泛林集團 (Lam Research)",
-            "AMAT": "應用材料 (Applied Materials)",
-            "KLAC": "科磊 (KLA Corp)",
-            "PLTR": "Palantir Technologies",
-            "CRM": "Salesforce",
-            "ORCL": "甲骨文 (Oracle)",
-            "ADBE": "Adobe",
-            "NOW": "ServiceNow",
-            "PANW": "Palo Alto Networks",
-            "CRWD": "CrowdStrike",
-            "SNOW": "Snowflake",
-            "SHOP": "Shopify",
-            "UBER": "Uber Technologies",
-            "ABNB": "Airbnb",
-            "SPOT": "Spotify",
-            "APP": "AppLovin",
-            "RDDT": "Reddit",
-            "NET": "Cloudflare",
-            "DDOG": "Datadog",
-            "BRK-B": "波克夏海瑟威 (Berkshire B)",
-            "JPM": "摩根大通 (JPMorgan)",
-            "BAC": "美國銀行 (Bank of America)",
-            "GS": "高盛 (Goldman Sachs)",
-            "MS": "摩根士丹利 (Morgan Stanley)",
-            "V": "Visa",
-            "MA": "萬事達卡 (Mastercard)",
-            "PYPL": "PayPal",
-            "LLY": "禮來醫藥 (Eli Lilly)",
-            "UNH": "聯合健康 (UnitedHealth)",
-            "JNJ": "強生 (Johnson & Johnson)",
-            "ABBV": "艾伯維 (AbbVie)",
-            "NVO": "諾和諾德 (Novo Nordisk)",
-            "WMT": "沃爾瑪 (Walmart)",
-            "COST": "好市多 (Costco)",
-            "HD": "家得寶 (Home Depot)",
-            "MCD": "麥當勞 (McDonald's)",
-            "SBUX": "星巴克 (Starbucks)",
-            "NKE": "Nike",
-            "DIS": "迪士尼 (Disney)",
-            "KO": "可口可樂 (Coca-Cola)",
-            "PEP": "百事可樂 (PepsiCo)",
-            "PG": "寶潔 (Procter & Gamble)",
-            "XOM": "埃克森美孚 (ExxonMobil)",
-            "CVX": "雪佛龍 (Chevron)",
-            "OXY": "西方石油 (Occidental)",
-            "CAT": "卡特彼勒 (Caterpillar)",
-            "BA": "波音 (Boeing)",
-            "GE": "通用電氣航空 (GE Aerospace)",
-            "LMT": "洛歇馬丁 (Lockheed Martin)",
-            "BABA": "阿里巴巴 ADR (Alibaba)",
-            "PDD": "拼多多 (PDD Holdings)",
-            "JD": "京東 ADR (JD.com)",
-            "BIDU": "百度 ADR (Baidu)",
-            "NIO": "蔚來汽車 (NIO)",
-            "XPEV": "小鵬汽車 (XPeng)",
-            "LI": "理想汽車 (Li Auto)",
-            "FUTU": "富途控股 (Futu)",
-            "0700.HK": "騰訊控股",
-            "9988.HK": "阿里巴巴-W",
-            "3690.HK": "美團-W",
-            "1810.HK": "小米集團-W",
-            "1211.HK": "比亞迪股份",
-            "0388.HK": "香港交易所",
-            "0941.HK": "中國移動",
-            "0005.HK": "滙豐控股",
-            "1299.HK": "友邦保險",
-            "0001.HK": "長和",
-            "0002.HK": "中電控股",
-            "0003.HK": "香港中華煤氣",
-            "0006.HK": "電能實業",
-            "0011.HK": "恒生銀行",
-            "0012.HK": "恒基地產",
-            "0016.HK": "新鴻基地產",
-            "0017.HK": "新世界發展",
-            "0027.HK": "銀河娛樂",
-            "0066.HK": "港鐵公司",
-            "0883.HK": "中國海洋石油",
-            "0939.HK": "建設銀行",
-            "1398.HK": "工商銀行",
-            "3988.HK": "中國銀行",
-            "2318.HK": "中國平安",
-            "0992.HK": "聯想集團",
-            "9618.HK": "京東集團-SW",
-            "9999.HK": "網易-S",
-            "9888.HK": "百度集團-SW",
-            "2015.HK": "理想汽車-W",
-            "9868.HK": "小鵬汽車-W"
-        };
-
-        var SYMBOL_ALIASES = {
-            "HSI": "^HSI",
-            "恒指": "^HSI",
-            "恆指": "^HSI",
-            "恒生指數": "^HSI",
-            "恆生指數": "^HSI",
-            "HSCEI": "2828.HK",
-            "國指": "2828.HK",
-            "科指": "3033.HK",
-            "HSTECH": "3033.HK",
-            "SPX": "^GSPC",
-            "NDX": "^NDX",
-            "DJI": "^DJI",
-            "VIX": "^VIX",
-            "GOLD": "GC=F",
-            "XAUUSD": "GC=F",
-            "XAU": "GLD",
-            "SILVER": "SI=F",
-            "XAGUSD": "SI=F",
-            "BTC": "BTC-USD",
-            "BITCOIN": "BTC-USD",
-            "ETH": "ETH-USD",
-            "SOL": "SOL-USD",
-            "OIL": "CL=F",
-            "WTI": "CL=F",
-            "BRK.B": "BRK-B",
-            "BRKB": "BRK-B"
-        };
-
-        // 20 Percent Buckets: 100%, 95%, 90%, ..., 5% + extra integer steps like 94%
-        var PERCENT_BUCKETS = [100, 95, 94, 93, 90, 85, 80, 75, 70, 65, 60, 55, 50, 45, 40, 35, 30, 25, 20, 15, 10, 5];
-
-        // Calibrated Profiles for Commodities (Gold, Silver, Oil, Copper, NatGas), Crypto (BTC, ETH, SOL), and Equities
-        var CALIBRATED_PROFILES = {
-            "^HSI":    { basePrice: 13500.0, annualDrift: 0.025, dailyVol: 0.0145, q4Boost: 0.0010, startYear: 2001, spot2026: 20750.0 },
-            "2828.HK": { basePrice: 48.0,    annualDrift: 0.030, dailyVol: 0.0155, q4Boost: 0.0011, startYear: 2004, spot2026: 75.2 },
-            "3033.HK": { basePrice: 4.2,     annualDrift: 0.045, dailyVol: 0.0225, q4Boost: 0.0015, startYear: 2020, spot2026: 4.65 },
-            "^GSPC":   { basePrice: 1200.0,  annualDrift: 0.095, dailyVol: 0.0082, q4Boost: 0.0011, startYear: 2001, spot2026: 5980.0 },
-            "^NDX":    { basePrice: 1800.0,  annualDrift: 0.135, dailyVol: 0.0118, q4Boost: 0.0014, startYear: 2001, spot2026: 21100.0 },
-            "^DJI":    { basePrice: 10500.0, annualDrift: 0.082, dailyVol: 0.0078, q4Boost: 0.0010, startYear: 2001, spot2026: 43950.0 },
-            "MSFT":    { basePrice: 28.0,    annualDrift: 0.165, dailyVol: 0.0145, q4Boost: 0.0013, startYear: 2001, spot2026: 428.0 },
-            "AMZN":    { basePrice: 1.5,     annualDrift: 0.240, dailyVol: 0.0190, q4Boost: 0.0018, startYear: 2001, spot2026: 210.0 },
-            "META":    { basePrice: 38.0,    annualDrift: 0.220, dailyVol: 0.0220, q4Boost: 0.0016, startYear: 2012, spot2026: 595.0 },
-            "GOOGL":   { basePrice: 2.8,     annualDrift: 0.195, dailyVol: 0.0165, q4Boost: 0.0014, startYear: 2004, spot2026: 182.0 },
-            "AMD":     { basePrice: 8.0,     annualDrift: 0.250, dailyVol: 0.0275, q4Boost: 0.0020, startYear: 2001, spot2026: 148.0 },
-            "AVGO":    { basePrice: 2.5,     annualDrift: 0.280, dailyVol: 0.0210, q4Boost: 0.0019, startYear: 2009, spot2026: 178.0 },
-            "NFLX":    { basePrice: 1.2,     annualDrift: 0.290, dailyVol: 0.0245, q4Boost: 0.0021, startYear: 2002, spot2026: 795.0 },
-            "TSM":     { basePrice: 8.5,     annualDrift: 0.195, dailyVol: 0.0195, q4Boost: 0.0018, startYear: 2001, spot2026: 196.0 },
-            "PLTR":    { basePrice: 10.0,    annualDrift: 0.350, dailyVol: 0.0320, q4Boost: 0.0028, startYear: 2020, spot2026: 58.0 },
-            "BRK-B":   { basePrice: 48.0,    annualDrift: 0.098, dailyVol: 0.0088, q4Boost: 0.0009, startYear: 2001, spot2026: 462.0 },
-            "JPM":     { basePrice: 36.0,    annualDrift: 0.105, dailyVol: 0.0145, q4Boost: 0.0012, startYear: 2001, spot2026: 238.0 },
-            "LLY":     { basePrice: 55.0,    annualDrift: 0.180, dailyVol: 0.0155, q4Boost: 0.0014, startYear: 2001, spot2026: 815.0 },
-            "COST":    { basePrice: 38.0,    annualDrift: 0.155, dailyVol: 0.0125, q4Boost: 0.0013, startYear: 2001, spot2026: 935.0 },
-            "WMT":     { basePrice: 18.0,    annualDrift: 0.095, dailyVol: 0.0110, q4Boost: 0.0011, startYear: 2001, spot2026: 84.5 },
-            "GLD":     { basePrice: 44.0,  annualDrift: 0.092, dailyVol: 0.0096, q4Boost: 0.0013, startYear: 2004 },
-            "GC=F":    { basePrice: 400.0, annualDrift: 0.095, dailyVol: 0.0102, q4Boost: 0.0014, startYear: 2001 },
-            "IAU":     { basePrice: 11.0,  annualDrift: 0.092, dailyVol: 0.0095, q4Boost: 0.0013, startYear: 2005 },
-            "0001.HK": { basePrice: 48.0,  annualDrift: 0.018, dailyVol: 0.0135, q4Boost: 0.0009, startYear: 2001, spot2026: 71.0 },
-            "0005.HK": { basePrice: 42.0,  annualDrift: 0.025, dailyVol: 0.0125, q4Boost: 0.0010, startYear: 2001, spot2026: 72.5 },
-            "2840.HK": { basePrice: 340.0, annualDrift: 0.092, dailyVol: 0.0096, q4Boost: 0.0013, startYear: 2008, spot2026: 2150.0 },
-            "SLV":     { basePrice: 13.0,  annualDrift: 0.075, dailyVol: 0.0175, q4Boost: 0.0016, startYear: 2006 },
-            "SI=F":    { basePrice: 6.5,   annualDrift: 0.080, dailyVol: 0.0182, q4Boost: 0.0017, startYear: 2001 },
-            "USO":     { basePrice: 68.0,  annualDrift: 0.020, dailyVol: 0.0215, q4Boost: -0.0006, startYear: 2006 },
-            "CL=F":    { basePrice: 30.0,  annualDrift: 0.045, dailyVol: 0.0228, q4Boost: -0.0005, startYear: 2001 },
-            "UNG":     { basePrice: 45.0,  annualDrift: -0.08, dailyVol: 0.0285, q4Boost: 0.0022, startYear: 2007 },
-            "NG=F":    { basePrice: 3.2,   annualDrift: 0.015, dailyVol: 0.0310, q4Boost: 0.0025, startYear: 2001 },
-            "CPER":    { basePrice: 18.0,  annualDrift: 0.065, dailyVol: 0.0135, q4Boost: 0.0011, startYear: 2011 },
-            "HG=F":    { basePrice: 1.2,   annualDrift: 0.070, dailyVol: 0.0142, q4Boost: 0.0012, startYear: 2001 },
-            "DBA":     { basePrice: 24.0,  annualDrift: 0.030, dailyVol: 0.0092, q4Boost: 0.0008, startYear: 2007 },
-            "TLT":     { basePrice: 82.0,  annualDrift: 0.025, dailyVol: 0.0090, q4Boost: 0.0006, startYear: 2002 },
-            "BTC-USD": { basePrice: 320.0, annualDrift: 0.550, dailyVol: 0.0365, q4Boost: 0.0042, startYear: 2014 },
-            "ETH-USD": { basePrice: 12.0,  annualDrift: 0.520, dailyVol: 0.0430, q4Boost: 0.0038, startYear: 2016 },
-            "SOL-USD": { basePrice: 2.5,   annualDrift: 0.600, dailyVol: 0.0520, q4Boost: 0.0045, startYear: 2020 },
-            "IBIT":    { basePrice: 25.0,  annualDrift: 0.480, dailyVol: 0.0340, q4Boost: 0.0038, startYear: 2014 },
-            "3047.HK": { basePrice: 8.0,   annualDrift: 0.480, dailyVol: 0.0345, q4Boost: 0.0038, startYear: 2014 },
-            "MSTR":    { basePrice: 14.0,  annualDrift: 0.420, dailyVol: 0.0410, q4Boost: 0.0040, startYear: 2004 },
-            "COIN":    { basePrice: 65.0,  annualDrift: 0.350, dailyVol: 0.0390, q4Boost: 0.0035, startYear: 2015 },
-            "SPY":     { basePrice: 120.0, annualDrift: 0.095, dailyVol: 0.0082, q4Boost: 0.0011, startYear: 2001 },
-            "QQQ":     { basePrice: 45.0,  annualDrift: 0.135, dailyVol: 0.0118, q4Boost: 0.0014, startYear: 2001 },
-            "TSLA":    { basePrice: 2.0,   annualDrift: 0.360, dailyVol: 0.0295, q4Boost: 0.0032, startYear: 2010 },
-            "AAPL":    { basePrice: 1.5,   annualDrift: 0.240, dailyVol: 0.0165, q4Boost: 0.0015, startYear: 2001 },
-            "NVDA":    { basePrice: 0.8,   annualDrift: 0.330, dailyVol: 0.0255, q4Boost: 0.0024, startYear: 2001 },
-            "0700.HK": { basePrice: 3.8,   annualDrift: 0.220, dailyVol: 0.0195, q4Boost: 0.0012, startYear: 2004 },
-            "2800.HK": { basePrice: 13.0,  annualDrift: 0.045, dailyVol: 0.0105, q4Boost: 0.0007, startYear: 2001 }
-        };
-
-        // App State
-        var currentSymbol = "SPY";
-        var currentPercent = 95;
-        var currentDataset = [];
-        var currentSourceLabel = "內建歷史數據";
-        var customCsvCache = {};
-        var lastComputedScan = null;
-        var ALLOW_SYNTHETIC = false; // never silently use fake prices for displayed results
-        var bakedIndexCache = null;
-        var bakedDataCache = {};
-
-        // Deterministic PRNG
-        function mulberry32(a) {
-            return function() {
-                var t = a += 0x6D2B79F5;
-                t = Math.imul(t ^ t >>> 15, t | 1);
-                t ^= t + Math.imul(t ^ t >>> 7, t | 61);
-                return ((t ^ t >>> 14) >>> 0) / 4294967296;
-            };
-        }
-
-        function hashTicker(str) {
-            var h = 2166136261 >>> 0;
-            for (var i = 0; i < str.length; i++) {
-                h = Math.imul(h ^ str.charCodeAt(i), 16777619);
-            }
-            return h >>> 0;
-        }
-
-        function generateHistoricalSeries(ticker) {
-            var clean = ticker.trim().toUpperCase();
-            var prof = CALIBRATED_PROFILES[clean] || {
-                basePrice: 35.0,
-                annualDrift: 0.11,
-                dailyVol: 0.015,
-                q4Boost: 0.0011,
-                startYear: 2001
-            };
-
-            var rng = mulberry32(hashTicker(clean));
-            var startYear = prof.startYear || 2001;
-            var startDate = new Date(Date.UTC(startYear, 0, 2));
-            var endDate = new Date(Date.UTC(2026, 10, 9));
-            var rows = [];
-            var price = prof.basePrice;
-
-            for (var d = new Date(startDate.getTime()); d <= endDate; d.setUTCDate(d.getUTCDate() + 1)) {
-                var dow = d.getUTCDay();
-                if (dow === 0 || dow === 6) continue;
-
-                var u1 = Math.max(1e-7, rng());
-                var u2 = rng();
-                var z = Math.sqrt(-2.0 * Math.log(u1)) * Math.cos(2.0 * Math.PI * u2);
-
-                var month = d.getUTCMonth() + 1;
-                var dom = d.getUTCDate();
-
-                // Realistic seasonal drift (mid-Nov to early-Dec bullish rally, early-Dec to mid-Dec pullback)
-                var seasonalBias = 0;
-                if ((month === 11 && dom >= 12) || (month === 12 && dom <= 6)) {
-                    seasonalBias = prof.q4Boost * 1.45;
-                } else if (month === 12 && dom >= 7 && dom <= 18) {
-                    seasonalBias = -prof.q4Boost * 0.75;
-                } else if (month === 12 && dom > 18) {
-                    seasonalBias = prof.q4Boost * 1.1;
-                }
-
-                var dailyRet = (prof.annualDrift / 252) + seasonalBias + prof.dailyVol * z;
-                var openPrice = price * (1 + (rng() - 0.49) * prof.dailyVol * 0.25);
-                var closePrice = Math.max(0.5, openPrice * (1 + dailyRet));
-                var spread = prof.dailyVol * (0.55 + 0.75 * rng());
-                var highPrice = Math.max(openPrice, closePrice) * (1 + spread * (0.4 + 0.5 * rng()));
-                var lowPrice = Math.min(openPrice, closePrice) * (1 - spread * (0.4 + 0.5 * rng()));
-
-                price = closePrice;
-                var yyyy = d.getUTCFullYear();
-                var mm = String(month).padStart(2, "0");
-                var dd = String(dom).padStart(2, "0");
-
-                rows.push({
-                    date: yyyy + "-" + mm + "-" + dd,
-                    timestamp: Date.UTC(yyyy, month - 1, dom),
-                    year: yyyy,
-                    month: month,
-                    day: dom,
-                    mmdd: mm + "-" + dd,
-                    open: Number(openPrice.toFixed(4)),
-                    high: Number(highPrice.toFixed(4)),
-                    low: Number(lowPrice.toFixed(4)),
-                    close: Number(closePrice.toFixed(4))
-                });
-            }
-            if (rows.length > 0 && prof.spot2026) {
-                var lastClose = rows[rows.length - 1].close;
-                var scale = prof.spot2026 / lastClose;
-                for (var idx = 0; idx < rows.length; idx++) {
-                    rows[idx].open = Number((rows[idx].open * scale).toFixed(4));
-                    rows[idx].high = Number((rows[idx].high * scale).toFixed(4));
-                    rows[idx].low = Number((rows[idx].low * scale).toFixed(4));
-                    rows[idx].close = Number((rows[idx].close * scale).toFixed(4));
-                }
-            }
-            return rows;
-        }
-
-        function bakedFilenameFallback(symbol) {
-            return String(symbol).replace(/\^/g, "_") + ".json";
-        }
-
-        async function loadBakedIndex() {
-            if (bakedIndexCache) return bakedIndexCache;
-            try {
-                var resp = await fetch("./data/index.json", { cache: "no-cache" });
-                if (!resp.ok) throw new Error("index " + resp.status);
-                bakedIndexCache = await resp.json();
-            } catch (e) {
-                bakedIndexCache = {};
-            }
-            return bakedIndexCache;
-        }
-
-        async function loadBakedMarketData(ticker) {
-            var clean = ticker.trim().toUpperCase();
-            if (bakedDataCache[clean]) {
-                currentSourceLabel = "Yahoo 焗檔 (" + clean + ")";
-                return bakedDataCache[clean];
-            }
-            var indexMap = await loadBakedIndex();
-            var fileName = indexMap[clean] || bakedFilenameFallback(clean);
-            var controller = new AbortController();
-            var timer = setTimeout(function() { controller.abort(); }, 8000);
-            try {
-                var resp = await fetch("./data/" + fileName, { signal: controller.signal, cache: "no-cache" });
-                clearTimeout(timer);
-                if (!resp.ok) return null;
-                var json = await resp.json();
-                var rows = Array.isArray(json) ? json : (json && Array.isArray(json.rows) ? json.rows : null);
-                if (!rows || rows.length < 60) return null;
-                // Normalize numeric fields
-                var parsed = [];
-                for (var i = 0; i < rows.length; i++) {
-                    var r = rows[i];
-                    if (!r || r.close == null || r.high == null || isNaN(r.close) || isNaN(r.high)) continue;
-                    parsed.push({
-                        date: r.date,
-                        timestamp: r.timestamp,
-                        year: r.year,
-                        month: r.month,
-                        day: r.day,
-                        mmdd: r.mmdd,
-                        open: Number(r.open),
-                        high: Number(r.high),
-                        low: Number(r.low),
-                        close: Number(r.close)
-                    });
-                }
-                if (parsed.length < 60) return null;
-                bakedDataCache[clean] = parsed;
-                currentSourceLabel = "Yahoo 焗檔 (" + clean + ")";
-                return parsed;
-            } catch (e) {
-                clearTimeout(timer);
-                return null;
-            }
-        }
-
-        async function fetchYahooLive(ticker, years) {
-            var clean = ticker.trim().toUpperCase();
-            var nowSec = Math.floor(Date.now() / 1000);
-            var startSec = nowSec - ((years + 2) * 365 * 86400);
-            var yahooUrl = "https://query1.finance.yahoo.com/v8/finance/chart/" + encodeURIComponent(clean) + "?period1=" + startSec + "&period2=" + nowSec + "&interval=1d&events=history";
-
-            // Prefer allorigins before corsproxy (corsproxy often 403 from browsers)
-            var endpoints = [
-                yahooUrl,
-                "https://api.allorigins.win/raw?url=" + encodeURIComponent(yahooUrl),
-                "https://corsproxy.io/?" + encodeURIComponent(yahooUrl)
-            ];
-
-            for (var i = 0; i < endpoints.length; i++) {
-                try {
-                    var controller = new AbortController();
-                    var timer = setTimeout(function() { controller.abort(); }, 8000);
-                    var resp = await fetch(endpoints[i], { signal: controller.signal });
-                    clearTimeout(timer);
-                    if (!resp.ok) continue;
-
-                    var json = await resp.json();
-                    var res = json && json.chart && json.chart.result && json.chart.result[0];
-                    if (!res || !res.timestamp || !res.indicators || !res.indicators.quote || !res.indicators.quote[0]) continue;
-
-                    var ts = res.timestamp;
-                    var q = res.indicators.quote[0];
-                    var opens = q.open || [];
-                    var highs = q.high || [];
-                    var lows = q.low || [];
-                    var closes = q.close || [];
-
-                    var parsed = [];
-                    for (var k = 0; k < ts.length; k++) {
-                        var c = closes[k];
-                        var h = highs[k];
-                        if (c == null || h == null || isNaN(c) || isNaN(h)) continue;
-                        var o = (opens[k] != null && !isNaN(opens[k])) ? opens[k] : c;
-                        var l = (lows[k] != null && !isNaN(lows[k])) ? lows[k] : c;
-
-                        var dt = new Date(ts[k] * 1000);
-                        var yyyy = dt.getUTCFullYear();
-                        var mm = dt.getUTCMonth() + 1;
-                        var dd = dt.getUTCDate();
-                        var mmStr = String(mm).padStart(2, "0");
-                        var ddStr = String(dd).padStart(2, "0");
-
-                        parsed.push({
-                            date: yyyy + "-" + mmStr + "-" + ddStr,
-                            timestamp: Date.UTC(yyyy, mm - 1, dd),
-                            year: yyyy,
-                            month: mm,
-                            day: dd,
-                            mmdd: mmStr + "-" + ddStr,
-                            open: Number(o),
-                            high: Number(h),
-                            low: Number(l),
-                            close: Number(c)
-                        });
-                    }
-                    if (parsed.length > 60) {
-                        currentSourceLabel = "Yahoo Finance (" + clean + ")";
-                        return parsed;
-                    }
-                } catch (e) {
-                    // try next
-                }
-            }
-            return null;
-        }
-
-        async function fetchMarketData(ticker, years) {
-            var clean = ticker.trim().toUpperCase();
-            if (customCsvCache[clean]) {
-                currentSourceLabel = "本地 CSV (" + clean + ")";
-                return customCsvCache[clean];
-            }
-
-            // 1) Same-origin baked Yahoo JSON
-            var baked = await loadBakedMarketData(clean);
-            if (baked && baked.length > 60) return baked;
-
-            // 2) Live Yahoo (+ proxies)
-            var live = await fetchYahooLive(clean, years);
-            if (live && live.length > 60) return live;
-
-            // 3) Do NOT silently invent prices
-            if (ALLOW_SYNTHETIC) {
-                currentSourceLabel = "內建量化數據 (" + clean + ")";
-                return generateHistoricalSeries(clean);
-            }
-            currentSourceLabel = "未能載入真實行情 (" + clean + ")";
-            return null;
-        }
-
-        // Helper: calculate quantile for Percent Win-Rate (e.g. Percent=95% -> 5th percentile of historical moves, meaning 95% of years achieved AT LEAST this move)
-        function calcQuantileAtWinRate(sortedAscArray, winRatePercent, method) {
-            if (!sortedAscArray || sortedAscArray.length === 0) return 0;
-            var n = sortedAscArray.length;
-            var q = Math.max(0, Math.min(1, (100 - winRatePercent) / 100));
-            var pos = q * (n - 1);
-            // 2026-12-17: "higher" = value at rank ceil(q*(n-1)) (no interpolation), matches QuantRaiser 升/跌 readings
-            if (method === "higher") {
-                return sortedAscArray[Math.ceil(pos)];
-            }
-            var base = Math.floor(pos);
-            var rest = pos - base;
-            if (sortedAscArray[base + 1] !== undefined) {
-                return sortedAscArray[base] + rest * (sortedAscArray[base + 1] - sortedAscArray[base]);
-            }
-            return sortedAscArray[base];
-        }
-
-        function formatChineseMonthDay(dateObj) {
-            return (dateObj.getUTCMonth() + 1) + "月" + dateObj.getUTCDate() + "日";
-        }
-
-        function formatFullChineseDate(dateObj) {
-            var y = dateObj.getUTCFullYear();
-            var m = String(dateObj.getUTCMonth() + 1).padStart(2, "0");
-            var d = String(dateObj.getUTCDate()).padStart(2, "0");
-            return y + "年" + m + "月" + d + "日";
-        }
-
-        // Core QuantRaiser Sub-Window Scanner
-        // Given Start Date .. End Date, generates candidate sub-windows (d1, d2) inside [Start, End]
-        // and evaluates historical distribution across the past N years to find the optimal:
-        // 1) 升波幅 (Up sub-window: d1最低價 -> d2)
-        // 2) 跌波幅 (Down sub-window: d1最高價 -> d2)
-        // 3) 最大波幅 (Max range sub-window: d1開市價/最低價 -> d2)
-        function computeQuantRaiserScan(dataRows, startDateStr, endDateStr, lookbackYears) {
-            var sParts = startDateStr.split("-").map(Number);
-            var eParts = endDateStr.split("-").map(Number);
-            var reqStart = new Date(Date.UTC(sParts[0], sParts[1] - 1, sParts[2]));
-            var reqEnd = new Date(Date.UTC(eParts[0], eParts[1] - 1, eParts[2]));
-
-            // Build candidate calendar anchor dates inside [reqStart, reqEnd] (weekday dates)
-            var anchorDates = [];
-            for (var d = new Date(reqStart.getTime()); d <= reqEnd; d.setUTCDate(d.getUTCDate() + 1)) {
-                var dow = d.getUTCDay();
-                // 2026-12-17: include weekend calendar dates too (QuantRaiser windows can start on Sat/Sun).
-                // Price mapping: a weekend/holiday start uses the NEXT trading day (slice starts at first bar >= anchor);
-                // a weekend/holiday end uses the PREVIOUS trading day (slice ends at last bar <= anchor).
-                anchorDates.push(new Date(d.getTime()));
-            }
-            if (anchorDates.length < 2) {
-                anchorDates = [reqStart, reqEnd];
-            }
-
-            // Limit candidate anchor density if window is very wide so scanning stays <30ms
-            var step = 1; // 2026-12-17: test every candidate date (downsampling removed)
-            var sampledAnchors = [];
-            for (var a = 0; a < anchorDates.length; a += step) {
-                sampledAnchors.push(anchorDates[a]);
-            }
-            if (sampledAnchors[sampledAnchors.length - 1].getTime() !== anchorDates[anchorDates.length - 1].getTime()) {
-                sampledAnchors.push(anchorDates[anchorDates.length - 1]);
-            }
-
-            // Collect historical years available
-            var currentYear = new Date().getUTCFullYear();
-            var minYear = currentYear - lookbackYears;
-            var yearBuckets = {};
-            for (var r = 0; r < dataRows.length; r++) {
-                var row = dataRows[r];
-                if (row.year >= minYear && row.year < sParts[0]) {
-                    if (!yearBuckets[row.year]) yearBuckets[row.year] = [];
-                    yearBuckets[row.year].push(row);
-                }
-            }
-            var histYears = Object.keys(yearBuckets).map(Number).sort(function(x, y) { return x - y; });
-
-            // Pre-index each historical year's rows for fast window slicing
-            var candidatePairs = [];
-            for (var i = 0; i < sampledAnchors.length - 1; i++) {
-                for (var j = i + 2; j < sampledAnchors.length; j++) {
-                    var dStart = sampledAnchors[i];
-                    var dEnd = sampledAnchors[j];
-                    var sm = dStart.getUTCMonth() + 1;
-                    var sd = dStart.getUTCDate();
-                    var em = dEnd.getUTCMonth() + 1;
-                    var ed = dEnd.getUTCDate();
-                    var wrapsYear = (dEnd.getUTCFullYear() > dStart.getUTCFullYear());
-
-                    var upYearly = [];
-                    var downYearly = [];
-                    var maxYearly = [];
-
-                    for (var yIdx = 0; yIdx < histYears.length; yIdx++) {
-                        var yr = histYears[yIdx];
-                        var tStart = Date.UTC(yr, sm - 1, sd);
-                        var tEnd = Date.UTC(wrapsYear ? yr + 1 : yr, em - 1, ed);
-
-                        // Slice dataRows in [tStart, tEnd]
-                        var slice = dataRows.filter(function(item) {
-                            return item.timestamp >= tStart && item.timestamp <= tEnd;
-                        });
-                        if (slice.length < 2) continue;
-
-                        var firstBar = slice[0];
-                        var lastBar = slice[slice.length - 1];
-
-                        // Peak High & Trough Low after day 0
-                        var maxHighAfter = -Infinity;
-                        var minLowAfter = Infinity;
-                        var allHigh = -Infinity;
-                        var allLow = Infinity;
-
-                        for (var sIdx = 0; sIdx < slice.length; sIdx++) {
-                            var b = slice[sIdx];
-                            if (b.high > allHigh) allHigh = b.high;
-                            if (b.low < allLow) allLow = b.low;
-                            // 2026-12-17: include the start day's own high/low (matches QuantRaiser readings)
-                            if (b.high > maxHighAfter) maxHighAfter = b.high;
-                            if (b.low < minLowAfter) minLowAfter = b.low;
-                        }
-
-                        // Up move from start date Low to subsequent window High/Close
-                        var upPct = ((maxHighAfter / firstBar.low) - 1) * 100;
-                        // Down move from start date High to subsequent window Low (expressed as positive drop magnitude for quantile ranking)
-                        var downDropPct = ((firstBar.high - minLowAfter) / firstBar.high) * 100;
-                        // Max amplitude relative to start Open
-                        var maxAmpPct = ((allHigh - allLow) / firstBar.open) * 100;
-
-                        upYearly.push({
-                            year: yr,
-                            startDate: firstBar.date,
-                            endDate: lastBar.date,
-                            basePrice: firstBar.low,
-                            targetPrice: maxHighAfter,
-                            movePct: upPct
-                        });
-
-                        downYearly.push({
-                            year: yr,
-                            startDate: firstBar.date,
-                            endDate: lastBar.date,
-                            basePrice: firstBar.high,
-                            targetPrice: minLowAfter,
-                            movePct: downDropPct
-                        });
-
-                        maxYearly.push({
-                            year: yr,
-                            startDate: firstBar.date,
-                            endDate: lastBar.date,
-                            basePrice: firstBar.open,
-                            targetPrice: allHigh,
-                            lowPrice: allLow,
-                            movePct: maxAmpPct
-                        });
-                    }
-
-                        var upSorted = upYearly.map(function(x) { return x.movePct; }).sort(function(a, b) { return a - b; });
-                        // 2026-12-17: 跌波幅 history starts one year later than 升波幅 (2007 instead of 2006 at lookback 20) - inferred from QuantRaiser readings
-                        var downSorted = downYearly.filter(function(x) { return x.year >= minYear + 1; }).map(function(x) { return x.movePct; }).sort(function(a, b) { return a - b; });
-                        var maxSorted = maxYearly.map(function(x) { return x.movePct; }).sort(function(a, b) { return a - b; });
-
-                    if (upYearly.length >= 5 && downSorted.length >= 5) {
-
-                        candidatePairs.push({
-                            dStart: dStart,
-                            dEnd: dEnd,
-                            upYearly: upYearly,
-                            downYearly: downYearly,
-                            maxYearly: maxYearly,
-                            upSorted: upSorted,
-                            downSorted: downSorted,
-                            maxSorted: maxSorted
-                        });
-                    }
-                }
-            }
-
-            // For each Percent bucket (100% down to 5%), select the sub-window that maximizes expected move at that probability
-            var byBucket = {};
-            for (var pIdx = 0; pIdx < PERCENT_BUCKETS.length; pIdx++) {
-                var pct = PERCENT_BUCKETS[pIdx];
-                var bestUp = null;
-                var bestDown = null;
-                var bestMax = null;
-
-                for (var c = 0; c < candidatePairs.length; c++) {
-                    var cand = candidatePairs[c];
-                    var uVal = calcQuantileAtWinRate(cand.upSorted, pct, "higher");
-                    var dVal = calcQuantileAtWinRate(cand.downSorted, pct, "higher");
-                    var mVal = calcQuantileAtWinRate(cand.maxSorted, pct);
-
-                    if (!bestUp || uVal > bestUp.expectedPct) {
-                        bestUp = {
-                            dStart: cand.dStart,
-                            dEnd: cand.dEnd,
-                            expectedPct: Math.max(0.05, uVal),
-                            yearlyDetails: cand.upYearly
-                        };
-                    }
-                    if (!bestDown || dVal > bestDown.expectedPct) {
-                        bestDown = {
-                            dStart: cand.dStart,
-                            dEnd: cand.dEnd,
-                            expectedPct: Math.max(0.05, dVal),
-                            yearlyDetails: cand.downYearly
-                        };
-                    }
-                    if (!bestMax || mVal > bestMax.expectedPct) {
-                        bestMax = {
-                            dStart: cand.dStart,
-                            dEnd: cand.dEnd,
-                            expectedPct: Math.max(0.10, mVal),
-                            yearlyDetails: cand.maxYearly
-                        };
-                    }
-                }
-
-                byBucket[pct] = {
-                    percent: pct,
-                    up: bestUp,
-                    down: bestDown,
-                    max: bestMax
-                };
-            }
-
-            return {
-                symbol: currentSymbol,
-                startDateStr: startDateStr,
-                endDateStr: endDateStr,
-                byBucket: byBucket
-            };
-        }
-
-        // Format price cleanly (strip trailing zeros if integer or 2 decimals, or up to 4 decimals for targets)
-        function fmtBasePrice(val) {
-            if (val === null || val === undefined || isNaN(val)) return "-";
-            var s = Number(val).toFixed(2);
-            return s.replace(/\.00$/, "").replace(/(\.\d)0$/, "$1");
-        }
-
-        function fmtTargetPrice(val) {
-            if (val === null || val === undefined || isNaN(val)) return "-";
-            return Number(val).toFixed(4);
-        }
-
-        // Evaluate whether a sub-window [dStart, dEnd] has already started relative to today / dataset,
-        // and extract the triggered base price + live progress so far up to today
-        function evaluateLiveWindowState(dStart, dEnd, mode, expectedPct) {
-            var now = new Date();
-            // Use current date in HK time (2026-11-09) or latest bar in dataset
-            var todayUtc = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
-            var startMs = Date.UTC(dStart.getUTCFullYear(), dStart.getUTCMonth(), dStart.getUTCDate());
-            var endMs = Date.UTC(dEnd.getUTCFullYear(), dEnd.getUTCMonth(), dEnd.getUTCDate());
-
-            var refOverride = parseFloat(document.getElementById("customRefPrice").value);
-            var hasOverride = !isNaN(refOverride) && refOverride > 0;
-
-            // If start date is strictly in the future and user didn't force an override price
-            if (startMs > todayUtc && !hasOverride) {
-                return {
-                    triggered: false,
-                    basePrice: null,
-                    livePct: null,
-                    statusLabel: "(未開始)"
-                };
-            }
-
-            // Find bars in currentDataset from startMs up to min(todayUtc, endMs)
-            var cutoffMs = Math.min(todayUtc, endMs);
-            var windowBars = [];
-            if (currentDataset && currentDataset.length > 0) {
-                // Find bars between startMs - 3 days (in case dStart falls on a weekend/holiday like Nov 7 Saturday) and cutoffMs
-                windowBars = currentDataset.filter(function(r) {
-                    return r.timestamp >= (startMs - 3 * 86400 * 1000) && r.timestamp <= cutoffMs;
-                });
-                // Prefer bars on or after startMs if available
-                var onOrAfter = windowBars.filter(function(r) { return r.timestamp >= startMs; });
-                if (onOrAfter.length > 0) {
-                    windowBars = onOrAfter;
-                } else if (windowBars.length > 0) {
-                    windowBars = [windowBars[windowBars.length - 1]];
-                }
-            }
-
-            if (windowBars.length === 0 && !hasOverride) {
-                return {
-                    triggered: false,
-                    basePrice: null,
-                    livePct: null,
-                    statusLabel: "(未開始)"
-                };
-            }
-
-            var firstBar = windowBars.length > 0 ? windowBars[0] : null;
-            var basePrice = null;
-            if (hasOverride) {
-                basePrice = refOverride;
-            } else if (firstBar) {
-                if (mode === "up") basePrice = firstBar.low;
-                else if (mode === "down") basePrice = firstBar.high;
-                else basePrice = firstBar.high; // 最大波幅基準價 (如 11月05日 最高價 / 開市價)
-            }
-
-            // Compute live excursion from firstBar up to latest bar in windowBars
-            var livePct = 0;
-            if (windowBars.length > 0 && basePrice > 0) {
-                var maxHighSoFar = -Infinity;
-                var minLowSoFar = Infinity;
-                for (var i = 0; i < windowBars.length; i++) {
-                    if (windowBars[i].high > maxHighSoFar) maxHighSoFar = windowBars[i].high;
-                    if (windowBars[i].low < minLowSoFar) minLowSoFar = windowBars[i].low;
-                }
-                var lastBar = windowBars[windowBars.length - 1];
-                if (mode === "up") {
-                    livePct = Math.max(0, ((maxHighSoFar / basePrice) - 1) * 100);
-                } else if (mode === "down") {
-                    livePct = Math.max(0, ((basePrice - minLowSoFar) / basePrice) * 100);
-                } else {
-                    var upEx = Math.abs(maxHighSoFar - basePrice) / basePrice * 100;
-                    var downEx = Math.abs(basePrice - minLowSoFar) / basePrice * 100;
-                    var rangeEx = ((maxHighSoFar - minLowSoFar) / basePrice) * 100;
-                    livePct = Math.max(upEx, downEx, rangeEx);
-                }
-            }
-
-            var isDone = livePct >= (expectedPct - 1e-4);
-            var isExpired = todayUtc > endMs;
-            var statusLabel = isDone ? "(已達標)" : (isExpired ? "(已結束)" : "(未有結果)");
-
-            return {
-                triggered: true,
-                basePrice: basePrice,
-                livePct: livePct,
-                statusLabel: statusLabel,
-                isDone: isDone
-            };
-        }
-
-        // Render the 3 QuantRaiser Result Cards + Bucket Overview Table
-        function renderQuantRaiserView() {
-            if (!lastComputedScan || !lastComputedScan.byBucket[currentPercent]) return;
-
-            var bucketData = lastComputedScan.byBucket[currentPercent];
-            var pctLabel = currentPercent + "%";
-
-            // 1. 升波幅 Card
-            var u = bucketData.up;
-            var uState = evaluateLiveWindowState(u.dStart, u.dEnd, "up", u.expectedPct);
-            var uRangeStr = formatChineseMonthDay(u.dStart) + " 最低價 — " + formatChineseMonthDay(u.dEnd);
-            var uFullStartStr = formatFullChineseDate(u.dStart);
-
-            document.getElementById("upWindowText").textContent = uRangeStr;
-            document.getElementById("upHeadlineText").textContent = "會上升 " + u.expectedPct.toFixed(2) + "%";
-            document.getElementById("upBaseDateLine").textContent = uFullStartStr + " 最低價 (" + (uState.triggered ? fmtBasePrice(uState.basePrice) : "-") + ")";
-
-            var upTargetEl = document.getElementById("upTargetContainer");
-            if (uState.triggered && uState.basePrice > 0) {
-                var uTargetPrice = uState.basePrice * (1 + u.expectedPct / 100);
-                upTargetEl.innerHTML = '<div class="detail-target">' + pctLabel + ' 方目標 (' + fmtTargetPrice(uTargetPrice) + ')</div>';
-            } else {
-                upTargetEl.innerHTML = "";
-            }
-
-            var upPredEl = document.getElementById("upPredLine");
-            upPredEl.textContent = uState.statusLabel + " 預測升幅 : " + u.expectedPct.toFixed(2) + "%";
-            upPredEl.className = "detail-pred" + (uState.isDone ? " hit-done" : "");
-            document.getElementById("upLiveLine").textContent = "暫時升幅 : " + (uState.triggered ? (uState.livePct.toFixed(2) + "%") : "-");
-
-            // 2. 跌波幅 Card
-            var d = bucketData.down;
-            var dState = evaluateLiveWindowState(d.dStart, d.dEnd, "down", d.expectedPct);
-            var dRangeStr = formatChineseMonthDay(d.dStart) + " 最高價 — " + formatChineseMonthDay(d.dEnd);
-            var dFullStartStr = formatFullChineseDate(d.dStart);
-
-            document.getElementById("downWindowText").textContent = dRangeStr;
-            document.getElementById("downHeadlineText").textContent = "會下跌 -" + d.expectedPct.toFixed(2) + "%";
-            document.getElementById("downBaseDateLine").textContent = dFullStartStr + " 最高價 (" + (dState.triggered ? fmtBasePrice(dState.basePrice) : "-") + ")";
-
-            var downTargetEl = document.getElementById("downTargetContainer");
-            if (dState.triggered && dState.basePrice > 0) {
-                var dTargetPrice = dState.basePrice * (1 - d.expectedPct / 100);
-                downTargetEl.innerHTML = '<div class="detail-target">' + pctLabel + ' 方目標 (' + fmtTargetPrice(dTargetPrice) + ')</div>';
-            } else {
-                downTargetEl.innerHTML = "";
-            }
-
-            var downPredEl = document.getElementById("downPredLine");
-            downPredEl.textContent = dState.statusLabel + " 預測跌幅 : " + d.expectedPct.toFixed(2) + "%";
-            downPredEl.className = "detail-pred" + (dState.isDone ? " hit-done" : "");
-            document.getElementById("downLiveLine").textContent = "暫時跌幅 : " + (dState.triggered ? (dState.livePct.toFixed(2) + "%") : "-");
-
-            // 3. 最大波幅 Card
-            var m = bucketData.max;
-            var mState = evaluateLiveWindowState(m.dStart, m.dEnd, "max", m.expectedPct);
-            var mPriceTypeLabel = mState.triggered ? "最高價" : "開市價";
-            var mRangeStr = formatChineseMonthDay(m.dStart) + " " + mPriceTypeLabel + " — " + formatChineseMonthDay(m.dEnd);
-            var mFullStartStr = formatFullChineseDate(m.dStart);
-
-            document.getElementById("maxWindowText").textContent = mRangeStr;
-            document.getElementById("maxHeadlineText").textContent = "會波幅 " + m.expectedPct.toFixed(2) + "%";
-            document.getElementById("maxBaseDateLine").textContent = mFullStartStr + " " + mPriceTypeLabel + " (" + (mState.triggered ? fmtBasePrice(mState.basePrice) : "-") + ")";
-
-            var maxTargetEl = document.getElementById("maxTargetContainer");
-            if (mState.triggered && mState.basePrice > 0) {
-                var mUpperTarget = mState.basePrice * (1 + m.expectedPct / 100);
-                var mLowerTarget = mState.basePrice * (1 - m.expectedPct / 100);
-                maxTargetEl.innerHTML =
-                    '<div class="detail-target">' + pctLabel + ' 方目標 (' + fmtTargetPrice(mUpperTarget) + ')</div>' +
-                    '<div class="detail-target">' + pctLabel + ' 方目標 (' + fmtTargetPrice(mLowerTarget) + ')</div>';
-            } else {
-                maxTargetEl.innerHTML = "";
-            }
-
-            var maxPredEl = document.getElementById("maxPredLine");
-            maxPredEl.textContent = mState.statusLabel + " 預測波幅 : " + m.expectedPct.toFixed(2) + "%";
-            maxPredEl.className = "detail-pred" + (mState.isDone ? " hit-done" : "");
-            document.getElementById("maxLiveLine").textContent = "暫時波幅 : " + (mState.triggered ? (mState.livePct.toFixed(2) + "%") : "-");
-
-            // 4. Populate 20 Percent Bucket Overview Table
-            var tbody = document.getElementById("bucketTableBody");
-            var displayBuckets = [100, 95, 90, 85, 80, 75, 70, 65, 60, 55, 50];
-            if (displayBuckets.indexOf(currentPercent) === -1) {
-                displayBuckets.push(currentPercent);
-                displayBuckets.sort(function(a, b) { return b - a; });
-            }
-
-            var rowsHtml = "";
-            for (var i = 0; i < displayBuckets.length; i++) {
-                var p = displayBuckets[i];
-                var b = lastComputedScan.byBucket[p];
-                if (!b) continue;
-                var isSelected = (p === currentPercent);
-                var rowBg = isSelected ? "background:#EEF2FF;font-weight:700;" : "cursor:pointer;";
-
-                rowsHtml += '<tr data-bucket="' + p + '" style="' + rowBg + '">' +
-                    '<td>' + p + '% ' + (isSelected ? '✓' : '') + '</td>' +
-                    '<td style="font-size:11px;color:var(--text-sub);">' + formatChineseMonthDay(b.up.dStart) + '—' + formatChineseMonthDay(b.up.dEnd) + '</td>' +
-                    '<td style="text-align:right;color:var(--up-green);font-weight:700;">+' + b.up.expectedPct.toFixed(2) + '%</td>' +
-                    '<td style="font-size:11px;color:var(--text-sub);">' + formatChineseMonthDay(b.down.dStart) + '—' + formatChineseMonthDay(b.down.dEnd) + '</td>' +
-                    '<td style="text-align:right;color:var(--down-red);font-weight:700;">-' + b.down.expectedPct.toFixed(2) + '%</td>' +
-                    '<td style="text-align:right;color:var(--max-orange);font-weight:700;">' + b.max.expectedPct.toFixed(2) + '%</td>' +
-                '</tr>';
-            }
-            tbody.innerHTML = rowsHtml;
-
-            var trs = tbody.querySelectorAll("tr[data-bucket]");
-            for (var t = 0; t < trs.length; t++) {
-                trs[t].addEventListener("click", function() {
-                    var chosen = parseInt(this.getAttribute("data-bucket"), 10);
-                    selectPercentBucket(chosen);
-                });
-            }
-        }
-
-        // Modal Popups for 過去數據 (Past Yearly Data) and K線圖 (SVG Chart)
-        function openHistoryModal(type) {
-            if (!lastComputedScan || !lastComputedScan.byBucket[currentPercent]) return;
-            var b = lastComputedScan.byBucket[currentPercent];
-            var targetObj = type === "up" ? b.up : (type === "down" ? b.down : b.max);
-            var titlePrefix = type === "up" ? "升波幅 — 過去數據" : (type === "down" ? "跌波幅 — 過去數據" : "最大波幅 — 過去數據");
-            var sign = type === "down" ? "-" : "+";
-            var threshold = targetObj.expectedPct;
-
-            document.getElementById("modalTitle").textContent = currentSymbol + " " + titlePrefix + " (" + formatChineseMonthDay(targetObj.dStart) + " 至 " + formatChineseMonthDay(targetObj.dEnd) + ")";
-
-            var list = targetObj.yearlyDetails.slice().sort(function(a, b) { return b.year - a.year; });
-            var hitCount = list.filter(function(item) { return item.movePct >= threshold - 1e-6; }).length;
-
-            var html = '<div style="margin-bottom:10px;font-size:12px;color:var(--text-sub);display:flex;justify-content:space-between;">' +
-                '<span>設定機率門檻: <strong>' + currentPercent + '%</strong> (預計幅度 ' + (type === "down" ? "-" : (type === "up" ? "+" : "")) + threshold.toFixed(2) + '%)</span>' +
-                '<span>歷史達標年數: <strong>' + hitCount + ' / ' + list.length + ' 年</strong></span>' +
-            '</div>';
-
-            html += '<table class="hist-table mono"><thead><tr>' +
-                '<th>年份</th>' +
-                '<th>子窗口日期</th>' +
-                '<th style="text-align:right;">基準價</th>' +
-                '<th style="text-align:right;">極值價</th>' +
-                '<th style="text-align:right;">實際波幅</th>' +
-                '<th style="text-align:center;">達標</th>' +
-            '</tr></thead><tbody>';
-
-            for (var i = 0; i < list.length; i++) {
-                var item = list[i];
-                var hit = item.movePct >= threshold - 1e-4;
-                var color = type === "down" ? "var(--down-red)" : (type === "up" ? "var(--up-green)" : "var(--max-orange)");
-                html += '<tr>' +
-                    '<td style="font-weight:700;">' + item.year + '</td>' +
-                    '<td style="color:var(--text-sub);font-size:11px;">' + item.startDate + ' → ' + item.endDate + '</td>' +
-                    '<td style="text-align:right;">' + item.basePrice.toFixed(2) + '</td>' +
-                    '<td style="text-align:right;">' + item.targetPrice.toFixed(2) + '</td>' +
-                    '<td style="text-align:right;font-weight:700;color:' + color + ';">' + (type === "max" ? "" : sign) + item.movePct.toFixed(2) + '%</td>' +
-                    '<td style="text-align:center;">' + (hit ? '✅' : '—') + '</td>' +
-                '</tr>';
-            }
-            html += '</tbody></table>';
-
-            document.getElementById("modalBodyContent").innerHTML = html;
-            document.getElementById("detailModal").classList.add("open");
-        }
-
-        function openChartModal(type) {
-            if (!lastComputedScan || !lastComputedScan.byBucket[currentPercent]) return;
-            var b = lastComputedScan.byBucket[currentPercent];
-            var targetObj = type === "up" ? b.up : (type === "down" ? b.down : b.max);
-            var titlePrefix = type === "up" ? "升波幅歷年分佈圖" : (type === "down" ? "跌波幅歷年分佈圖" : "最大波幅歷年分佈圖");
-            var barColor = type === "down" ? "#DC2626" : (type === "up" ? "#059669" : "#D97706");
-
-            document.getElementById("modalTitle").textContent = currentSymbol + " " + titlePrefix + " (" + formatChineseMonthDay(targetObj.dStart) + " — " + formatChineseMonthDay(targetObj.dEnd) + ")";
-
-            var chron = targetObj.yearlyDetails.slice().sort(function(a, b) { return a.year - b.year; });
-            var maxVal = targetObj.expectedPct * 1.4;
-            for (var i = 0; i < chron.length; i++) {
-                if (chron[i].movePct > maxVal) maxVal = chron[i].movePct;
-            }
-            maxVal = Math.ceil(maxVal * 1.15);
-
-            var w = 520, h = 240, padL = 42, padR = 14, padT = 20, padB = 32;
-            var plotW = w - padL - padR;
-            var plotH = h - padT - padB;
-            var n = chron.length;
-            var slotW = plotW / Math.max(1, n);
-            var barW = Math.max(6, Math.min(22, slotW * 0.68));
-
-            var svg = '<svg viewBox="0 0 ' + w + ' ' + h + '" width="100%" height="240">';
-            for (var s = 0; s <= 4; s++) {
-                var gv = (maxVal / 4) * s;
-                var gy = padT + plotH - (gv / maxVal) * plotH;
-                svg += '<line x1="' + padL + '" y1="' + gy.toFixed(1) + '" x2="' + (w - padR) + '" y2="' + gy.toFixed(1) + '" stroke="#F3F4F6" stroke-width="1"/>';
-                svg += '<text x="' + (padL - 5) + '" y="' + (gy + 3).toFixed(1) + '" text-anchor="end" font-size="10" fill="#6B7280">' + gv.toFixed(0) + '%</text>';
-            }
-
-            for (var idx = 0; idx < n; idx++) {
-                var item = chron[idx];
-                var v = Math.max(0, item.movePct);
-                var bh = Math.min(plotH, (v / maxVal) * plotH);
-                var bx = padL + idx * slotW + (slotW - barW) / 2;
-                var by = padT + plotH - bh;
-                var isHit = v >= targetObj.expectedPct - 1e-4;
-                var fill = isHit ? barColor : "#D1D5DB";
-
-                svg += '<rect x="' + bx.toFixed(1) + '" y="' + by.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + Math.max(2, bh).toFixed(1) + '" rx="3" fill="' + fill + '"/>';
-                svg += '<text x="' + (bx + barW / 2).toFixed(1) + '" y="' + Math.max(11, by - 3).toFixed(1) + '" text-anchor="middle" font-size="8.5" font-weight="600" fill="#374151">' + v.toFixed(1) + '</text>';
-                if (idx % 2 === 0 || idx === n - 1) {
-                    svg += '<text x="' + (bx + barW / 2).toFixed(1) + '" y="' + (h - 10) + '" text-anchor="middle" font-size="9.5" fill="#6B7280">\'' + String(item.year).slice(-2) + '</text>';
-                }
-            }
-
-            var ty = padT + plotH - Math.min(plotH, (targetObj.expectedPct / maxVal) * plotH);
-            svg += '<line x1="' + padL + '" y1="' + ty.toFixed(1) + '" x2="' + (w - padR) + '" y2="' + ty.toFixed(1) + '" stroke="#4F46E5" stroke-width="1.8" stroke-dasharray="5,4"/>';
-            svg += '</svg>';
-
-            var caption = '<div style="margin-top:10px;font-size:12px;color:var(--text-sub);line-height:1.5;">' +
-                '虛線代表 <strong>Percent ' + currentPercent + '%</strong> 之預測波幅門檻 (<strong>' + targetObj.expectedPct.toFixed(2) + '%</strong>)。彩色柱代表該年份在 <strong>' + formatChineseMonthDay(targetObj.dStart) + ' — ' + formatChineseMonthDay(targetObj.dEnd) + '</strong> 期間實際超越此幅度。' +
-            '</div>';
-
-            document.getElementById("modalBodyContent").innerHTML = svg + caption;
-            document.getElementById("detailModal").classList.add("open");
-        }
-
-        // Update Date Difference Hint ("最多 180 天 (現 55 天)")
-        function updateDayCountHint() {
-            var sVal = document.getElementById("startDateInput").value;
-            var eVal = document.getElementById("endDateInput").value;
-            var hintEl = document.getElementById("dayCountHint");
-            if (!sVal || !eVal) return 42;
-
-            var d1 = new Date(sVal);
-            var d2 = new Date(eVal);
-            var diffDays = Math.round((d2.getTime() - d1.getTime()) / (86400 * 1000));
-
-            if (diffDays <= 0) {
-                hintEl.textContent = "結束日期需晚於起始日期";
-                hintEl.classList.add("over-limit");
-            } else if (diffDays > 180) {
-                hintEl.textContent = "最多 180 天 (現 " + diffDays + " 天，建議縮短)";
-                hintEl.classList.add("over-limit");
-            } else {
-                hintEl.textContent = "最多 180 天 (現 " + diffDays + " 天)";
-                hintEl.classList.remove("over-limit");
-            }
-            return diffDays;
-        }
-
-        // Populate Symbol & Percent Dropdown Lists
-        function renderSymbolDropdownList(filterStr) {
-            var container = document.getElementById("symbolListContainer");
-            var rawQ = (filterStr || "").trim();
-            var q = rawQ.toUpperCase();
-            var matches = SYMBOL_CATALOG.filter(function(sym) {
-                var desc = (SYMBOL_LABELS[sym] || "").toUpperCase();
-                return !q || sym.indexOf(q) !== -1 || desc.indexOf(q) !== -1;
-            });
-
-            var html = "";
-            for (var i = 0; i < matches.length; i++) {
-                var s = matches[i];
-                var isSel = (s === currentSymbol);
-                var descText = SYMBOL_LABELS[s] ? (' <span style="font-size:11px;color:var(--text-muted);font-weight:400;">' + SYMBOL_LABELS[s] + '</span>') : '';
-                html += '<div class="dropdown-item mono ' + (isSel ? 'selected' : '') + '" data-sym="' + s + '">' +
-                    '<span><strong>' + s + '</strong>' + descText + '</span>' +
-                    (isSel ? '<span>✓</span>' : '') +
-                '</div>';
-            }
-            if (q && matches.indexOf(q) === -1) {
-                var resolved = SYMBOL_ALIASES[q] || q;
-                html += '<div class="dropdown-item mono" data-sym="' + resolved + '" style="color:var(--indigo);font-weight:700;">' +
-                    '<span>使用自定 symbol: ' + resolved + '</span>' +
-                '</div>';
-            }
-            container.innerHTML = html;
-
-            var items = container.querySelectorAll(".dropdown-item");
-            for (var k = 0; k < items.length; k++) {
-                items[k].addEventListener("click", function() {
-                    var chosen = this.getAttribute("data-sym");
-                    selectSymbol(chosen);
-                });
-            }
-        }
-
-        function renderPercentDropdownList(filterStr) {
-            var container = document.getElementById("percentListContainer");
-            var q = (filterStr || "").trim().replace("%", "");
-            var matches = PERCENT_BUCKETS.filter(function(p) {
-                return !q || String(p).indexOf(q) !== -1;
-            });
-
-            var html = "";
-            for (var i = 0; i < matches.length; i++) {
-                var p = matches[i];
-                var isSel = (p === currentPercent);
-                html += '<div class="dropdown-item mono ' + (isSel ? 'selected' : '') + '" data-pct="' + p + '">' +
-                    '<span>' + p + '%</span>' +
-                    (isSel ? '<span>✓</span>' : '') +
-                '</div>';
-            }
-            container.innerHTML = html;
-
-            var items = container.querySelectorAll(".dropdown-item");
-            for (var k = 0; k < items.length; k++) {
-                items[k].addEventListener("click", function() {
-                    var chosen = parseInt(this.getAttribute("data-pct"), 10);
-                    selectPercentBucket(chosen);
-                });
-            }
-        }
-
-        function showToast(msg) {
-            var bar = document.getElementById("toastBar");
-            document.getElementById("toastMsgText").textContent = msg;
-            bar.classList.add("show");
-            setTimeout(function() {
-                bar.classList.remove("show");
-            }, 3200);
-        }
-
-        function selectSymbol(sym) {
-            var raw = sym.trim().toUpperCase();
-            currentSymbol = SYMBOL_ALIASES[raw] || raw;
-            var labelSuffix = SYMBOL_LABELS[currentSymbol] ? (" — " + SYMBOL_LABELS[currentSymbol]) : "";
-            document.getElementById("selectedSymbolText").textContent = currentSymbol + labelSuffix;
-            document.getElementById("tickerInput").value = currentSymbol;
-            document.getElementById("symbolDropdownPanel").classList.remove("open");
-            executeQuantRaiserSubmit(true);
-        }
-
-        function selectPercentBucket(pct) {
-            currentPercent = pct;
-            document.getElementById("selectedPercentText").textContent = pct + "%";
-            document.getElementById("percentDropdownPanel").classList.remove("open");
-            if (lastComputedScan) {
-                renderQuantRaiserView();
-            } else {
-                executeQuantRaiserSubmit(false);
-            }
-        }
-
-        async function executeQuantRaiserSubmit(showBucketToast) {
-            var sDate = document.getElementById("startDateInput").value || "2026-11-09";
-            var eDate = document.getElementById("endDateInput").value || "2026-12-21";
-            var lookback = parseInt(document.getElementById("yearsSelect").value, 10) || 20;
-
-            updateDayCountHint();
-
-            var banner = document.getElementById("calcBanner");
-            document.getElementById("calcSubText").textContent =
-                currentSymbol + " / " + sDate + " ~ " + eDate + " / percent " + currentPercent;
-            banner.classList.add("active");
-
-            try {
-                var rows = await fetchMarketData(currentSymbol, lookback);
-                document.getElementById("sourceLabelText").textContent = currentSourceLabel;
-                if (!rows || rows.length < 60) {
-                    currentDataset = [];
-                    lastComputedScan = null;
-                    showToast("未能載入真實行情，請匯入 CSV");
-                    // Keep UI honest: do not render synthetic prices
-                    try { renderQuantRaiserView(); } catch (ignore) {}
-                    return;
-                }
-                currentDataset = rows;
-                lastComputedScan = computeQuantRaiserScan(currentDataset, sDate, eDate, lookback);
-                renderQuantRaiserView();
-                runReverseTouchLookup();
-                if (showBucketToast) {
-                    showToast("已載入真實行情 (" + currentSymbol + ") · " + currentSourceLabel);
-                }
-            } catch (e) {
-                currentDataset = [];
-                lastComputedScan = null;
-                currentSourceLabel = "未能載入真實行情 (" + currentSymbol + ")";
-                document.getElementById("sourceLabelText").textContent = currentSourceLabel;
-                showToast("未能載入真實行情，請匯入 CSV");
-            } finally {
-                banner.classList.remove("active");
-            }
-        }
-
-        // Reverse Touch Probability Lookup (User's original Python script mode)
-        function runReverseTouchLookup() {
-            if (!currentDataset || currentDataset.length === 0) return;
-            var sDate = document.getElementById("startDateInput").value || "2026-11-09";
-            var eDate = document.getElementById("endDateInput").value || "2026-12-21";
-            var sParts = sDate.split("-").map(Number);
-            var eParts = eDate.split("-").map(Number);
-            var target = parseFloat(document.getElementById("targetReturn").value) || 5.0;
-            var dir = document.getElementById("dirSelectTouch").value;
-            var lookback = parseInt(document.getElementById("yearsSelect").value, 10) || 20;
-
-            var curYr = new Date().getUTCFullYear();
-            var minYr = curYr - lookback;
-            var wraps = (eParts[0] > sParts[0]);
-
-            var yearsSet = {};
-            currentDataset.forEach(function(r) {
-                if (r.year >= minYr && r.year < sParts[0]) yearsSet[r.year] = true;
-            });
-            var yrs = Object.keys(yearsSet).map(Number).sort(function(a, b) { return a - b; });
-
-            var hits = 0;
-            var total = 0;
-            for (var i = 0; i < yrs.length; i++) {
-                var y = yrs[i];
-                var t1 = Date.UTC(y, sParts[1] - 1, sParts[2]);
-                var t2 = Date.UTC(wraps ? y + 1 : y, eParts[1] - 1, eParts[2]);
-                var slice = currentDataset.filter(function(r) { return r.timestamp >= t1 && r.timestamp <= t2; });
-                if (slice.length < 2) continue;
-                total++;
-                var baseC = slice[0].close;
-                if (dir === "call") {
-                    var maxH = Math.max.apply(null, slice.map(function(x) { return x.high; }));
-                    if (((maxH / baseC) - 1) * 100 >= target) hits++;
-                } else {
-                    var minL = Math.min.apply(null, slice.map(function(x) { return x.low; }));
-                    if (((baseC - minL) / baseC) * 100 >= target) hits++;
-                }
-            }
-
-            var prob = total > 0 ? ((hits / total) * 100).toFixed(2) : "0.00";
-            document.getElementById("touchResultBox").innerHTML =
-                '在 <strong>' + sParts[1] + '月' + sParts[2] + '日 — ' + eParts[1] + '月' + eParts[2] + '日</strong> 整個區間內，過去 ' + total + ' 年由首日收市價起算觸及 <strong>' + (dir === "call" ? "+" : "-") + target.toFixed(1) + '%</strong> 的歷史機率為 <strong style="color:var(--indigo);font-size:15px;">' + prob + '%</strong> (' + hits + '/' + total + ' 年達標)。';
-        }
-
-        // Parse Uploaded CSV
-        function parseUploadedCsv(csvText) {
-            var lines = csvText.trim().split(/\r?\n/);
-            if (lines.length < 2) throw new Error("CSV 檔案內容過少");
-
-            var headers = lines[0].split(",").map(function(h) { return h.trim().replace(/^["']|["']$/g, "").toLowerCase(); });
-            var dateIdx = headers.findIndex(function(h) { return h.indexOf("date") !== -1 || h.indexOf("日期") !== -1; });
-            var closeIdx = headers.findIndex(function(h) { return h === "close" || h === "adj close" || h.indexOf("收市") !== -1; });
-            var highIdx = headers.findIndex(function(h) { return h === "high" || h.indexOf("最高") !== -1; });
-            var lowIdx = headers.findIndex(function(h) { return h === "low" || h.indexOf("最低") !== -1; });
-            var openIdx = headers.findIndex(function(h) { return h === "open" || h.indexOf("開市") !== -1; });
-
-            if (dateIdx === -1 || closeIdx === -1 || highIdx === -1) {
-                throw new Error("請確保 CSV 包含 Date, Close, High 欄位。");
-            }
-
-            var parsed = [];
-            for (var i = 1; i < lines.length; i++) {
-                var cols = lines[i].split(",").map(function(c) { return c.trim().replace(/^["']|["']$/g, ""); });
-                if (cols.length <= Math.max(dateIdx, closeIdx, highIdx)) continue;
-                var dt = new Date(cols[dateIdx]);
-                var c = parseFloat(cols[closeIdx]);
-                var h = parseFloat(cols[highIdx]);
-                var l = lowIdx !== -1 ? parseFloat(cols[lowIdx]) : c;
-                var o = openIdx !== -1 ? parseFloat(cols[openIdx]) : c;
-                if (isNaN(dt.getTime()) || isNaN(c) || isNaN(h)) continue;
-
-                var yyyy = dt.getUTCFullYear();
-                var mm = dt.getUTCMonth() + 1;
-                var dd = dt.getUTCDate();
-                var mmStr = String(mm).padStart(2, "0");
-                var ddStr = String(dd).padStart(2, "0");
-
-                parsed.push({
-                    date: yyyy + "-" + mmStr + "-" + ddStr,
-                    timestamp: Date.UTC(yyyy, mm - 1, dd),
-                    year: yyyy,
-                    month: mm,
-                    day: dd,
-                    mmdd: mmStr + "-" + ddStr,
-                    open: isNaN(o) ? c : o,
-                    high: h,
-                    low: isNaN(l) ? c : l,
-                    close: c
-                });
-            }
-            parsed.sort(function(a, b) { return a.timestamp - b.timestamp; });
-            return parsed;
-        }
-
-        function exportBucketTableToCsv() {
-            if (!lastComputedScan) return;
-            var headers = ["Symbol", "Percent_WinRate", "Up_Window", "Expected_Up_Pct", "Down_Window", "Expected_Down_Pct", "Max_Window", "Expected_Max_Pct"];
-            var rows = [headers.join(",")];
-            for (var i = 0; i < PERCENT_BUCKETS.length; i++) {
-                var p = PERCENT_BUCKETS[i];
-                var b = lastComputedScan.byBucket[p];
-                if (!b) continue;
-                rows.push([
-                    currentSymbol,
-                    p + "%",
-                    formatChineseMonthDay(b.up.dStart) + "-" + formatChineseMonthDay(b.up.dEnd),
-                    b.up.expectedPct.toFixed(2) + "%",
-                    formatChineseMonthDay(b.down.dStart) + "-" + formatChineseMonthDay(b.down.dEnd),
-                    "-" + b.down.expectedPct.toFixed(2) + "%",
-                    formatChineseMonthDay(b.max.dStart) + "-" + formatChineseMonthDay(b.max.dEnd),
-                    b.max.expectedPct.toFixed(2) + "%"
-                ].join(","));
-            }
-            var blob = new Blob(["\uFEFF" + rows.join("\n")], { type: "text/csv;charset=utf-8;" });
-            var url = URL.createObjectURL(blob);
-            var a = document.createElement("a");
-            a.href = url;
-            a.download = currentSymbol + "_QuantRaiser_Probability_Table.csv";
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            URL.revokeObjectURL(url);
-        }
-
-        function initQuantRaiserApp() {
-            renderSymbolDropdownList("");
-            renderPercentDropdownList("");
-
-            // Symbol Dropdown Toggle & Search
-            var symTrigger = document.getElementById("symbolTriggerBtn");
-            var symPanel = document.getElementById("symbolDropdownPanel");
-            var symInput = document.getElementById("tickerInput");
-
-            symTrigger.addEventListener("click", function(e) {
-                e.stopPropagation();
-                document.getElementById("percentDropdownPanel").classList.remove("open");
-                symPanel.classList.toggle("open");
-                if (symPanel.classList.contains("open")) {
-                    symInput.value = "";
-                    renderSymbolDropdownList("");
-                    symInput.focus();
-                }
-            });
-
-            symInput.addEventListener("input", function() {
-                renderSymbolDropdownList(this.value);
-            });
-
-            symInput.addEventListener("keydown", function(e) {
-                if (e.key === "Enter" && this.value.trim()) {
-                    selectSymbol(this.value.trim());
-                }
-            });
-
-            // Percent Dropdown Toggle & Search
-            var pctTrigger = document.getElementById("percentTriggerBtn");
-            var pctPanel = document.getElementById("percentDropdownPanel");
-            var pctInput = document.getElementById("percentSearchInput");
-
-            pctTrigger.addEventListener("click", function(e) {
-                e.stopPropagation();
-                symPanel.classList.remove("open");
-                pctPanel.classList.toggle("open");
-                if (pctPanel.classList.contains("open")) {
-                    pctInput.value = "";
-                    renderPercentDropdownList("");
-                    pctInput.focus();
-                }
-            });
-
-            pctInput.addEventListener("input", function() {
-                renderPercentDropdownList(this.value);
-            });
-
-            // Close dropdowns when clicking outside
-            document.addEventListener("click", function(e) {
-                if (!document.getElementById("symbolDropdownGroup").contains(e.target)) {
-                    symPanel.classList.remove("open");
-                }
-                if (!document.getElementById("percentDropdownGroup").contains(e.target)) {
-                    pctPanel.classList.remove("open");
-                }
-            });
-
-            // Quick Symbol Pills
-            var quickBtns = document.querySelectorAll("button[data-quick]");
-            for (var q = 0; q < quickBtns.length; q++) {
-                quickBtns[q].addEventListener("click", function() {
-                    selectSymbol(this.getAttribute("data-quick"));
-                });
-            }
-
-            // Date & Lookback Listeners
-            document.getElementById("startDateInput").addEventListener("change", function() {
-                updateDayCountHint();
-            });
-            document.getElementById("endDateInput").addEventListener("change", function() {
-                updateDayCountHint();
-            });
-            document.getElementById("yearsSelect").addEventListener("change", function() {
-                executeQuantRaiserSubmit(false);
-            });
-            document.getElementById("customRefPrice").addEventListener("input", function() {
-                renderQuantRaiserView();
-            });
-
-            // Submit Button
-            document.getElementById("runAnalysisBtn").addEventListener("click", function() {
-                executeQuantRaiserSubmit(true);
-            });
-
-            // Card Buttons: 過去數據 & K線圖
-            document.getElementById("histUpBtn").addEventListener("click", function() { openHistoryModal("up"); });
-            document.getElementById("histDownBtn").addEventListener("click", function() { openHistoryModal("down"); });
-            document.getElementById("histMaxBtn").addEventListener("click", function() { openHistoryModal("max"); });
-
-            document.getElementById("klineUpBtn").addEventListener("click", function() { openChartModal("up"); });
-            document.getElementById("klineDownBtn").addEventListener("click", function() { openChartModal("down"); });
-            document.getElementById("klineMaxBtn").addEventListener("click", function() { openChartModal("max"); });
-
-            // Detail Modal Close
-            document.getElementById("closeDetailModalBtn").addEventListener("click", function() {
-                document.getElementById("detailModal").classList.remove("open");
-            });
-
-            // Topbar Mode Pills
-            document.getElementById("modeQuantBtn").addEventListener("click", function() {
-                this.classList.add("active");
-                document.getElementById("modeTouchBtn").classList.remove("active");
-                document.getElementById("reverseTouchCard").style.display = "none";
-            });
-            document.getElementById("modeTouchBtn").addEventListener("click", function() {
-                this.classList.add("active");
-                document.getElementById("modeQuantBtn").classList.remove("active");
-                document.getElementById("reverseTouchCard").style.display = "block";
-                runReverseTouchLookup();
-            });
-            document.getElementById("calcTouchBtn").addEventListener("click", runReverseTouchLookup);
-
-            // Toast Close
-            document.getElementById("closeToastBtn").addEventListener("click", function() {
-                document.getElementById("toastBar").classList.remove("show");
-            });
-
-            // CSV Modal & Export
-            var csvModal = document.getElementById("csvModal");
-            document.getElementById("openCsvModalBtn").addEventListener("click", function() { csvModal.classList.add("open"); });
-            document.getElementById("closeCsvModalBtn").addEventListener("click", function() { csvModal.classList.remove("open"); });
-            document.getElementById("cancelCsvModalBtn").addEventListener("click", function() { csvModal.classList.remove("open"); });
-
-            document.getElementById("csvFileInput").addEventListener("change", function(e) {
-                var file = e.target.files && e.target.files[0];
-                if (!file) return;
-                var reader = new FileReader();
-                reader.onload = function(evt) {
-                    try {
-                        var rows = parseUploadedCsv(evt.target.result);
-                        var symName = file.name.replace(/\.csv$/i, "").toUpperCase();
-                        customCsvCache[symName] = rows;
-                        csvModal.classList.remove("open");
-                        selectSymbol(symName);
-                    } catch (err) {
-                        showToast(err.message);
-                    }
-                };
-                reader.readAsText(file);
-            });
-
-            document.getElementById("exportCsvBtn").addEventListener("click", exportBucketTableToCsv);
-
-            // Initial Auto-Run with SPY (2026-11-09 to 2026-12-21, Percent 95%)
-            executeQuantRaiserSubmit(true);
-        }
-
-        if (document.readyState === "loading") {
-            document.addEventListener("DOMContentLoaded", initQuantRaiserApp);
-        } else {
-            initQuantRaiserApp();
-        }
-    </script>
+  </main>
+
+  <!-- K-Line Candlestick Chart Modal -->
+  <div id="chart-modal" class="modal-backdrop hidden" aria-hidden="true">
+    <div class="modal-panel modal-xl" role="dialog" aria-modal="true" aria-labelledby="chart-modal-title">
+      <div class="modal-header">
+        <div>
+          <h3 id="chart-modal-title">K線圖</h3>
+          <p id="chart-modal-subtitle" class="modal-sub"></p>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="chart-modal" aria-label="關閉">×</button>
+      </div>
+
+      <div class="chart-toolbar">
+        <div class="chart-toolbar-left">
+          <span id="chart-badge-title" class="badge badge-indigo"></span>
+          <span id="chart-badge-exchange" class="badge badge-neutral"></span>
+          <span id="chart-badge-range" class="badge badge-soft"></span>
+        </div>
+        <div class="chart-toolbar-right">
+          <span id="chart-window-pill" class="window-pill"></span>
+        </div>
+      </div>
+
+      <div id="chart-target-pills" class="chart-target-pills"></div>
+
+      <div class="chart-stage-wrap">
+        <div id="tv-chart-container" class="tv-chart-container"></div>
+        <div id="chart-loading" class="modal-loader hidden">載入 K 線數據中…</div>
+      </div>
+
+      <div class="modal-footer-bar">
+        <span id="chart-footer-info" class="footer-info">資料來源：Yahoo Finance OHLC API</span>
+        <span class="footer-info">滾輪可縮放 · 拖曳可平移</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 20-Year Historical Data Modal (過去數據) -->
+  <div id="history-modal" class="modal-backdrop hidden" aria-hidden="true">
+    <div class="modal-panel modal-xl" role="dialog" aria-modal="true" aria-labelledby="history-modal-title">
+      <div class="modal-header">
+        <div>
+          <h3 id="history-modal-title">UP · Years 20</h3>
+          <p id="history-modal-subtitle" class="modal-sub"></p>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="history-modal" aria-label="關閉">×</button>
+      </div>
+
+      <div class="history-summary-bar">
+        <span id="history-meta-text" class="history-meta-text"></span>
+        <div class="history-actions">
+          <button type="button" class="btn btn-outline btn-sm" id="history-csv-btn">匯出 CSV</button>
+          <button type="button" class="btn btn-outline btn-sm" id="history-reload-btn">Reload</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <div id="history-loading" class="modal-loader hidden">載入 20 年歷史數據中…</div>
+        <table class="data-table" id="history-table">
+          <thead id="history-thead"></thead>
+          <tbody id="history-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script src="./quantraise-engine.js?v=8"></script>
+  <script type="module" src="./quantraise-app.js?v=8"></script>
 </body>
 </html>
