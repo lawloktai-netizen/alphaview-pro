@@ -1,0 +1,3819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Option Screener and Calculator | Ricky's Investment</title>
+<script>
+(function(){
+  var PASS_HASH = '21f3dc4db237caf55464ec97e07ecf20d5031b8e3a934436d00651b1e4b02614';
+  var SESSION_KEY = 'ricky_invest_unlocked_v2';
+  if (sessionStorage.getItem(SESSION_KEY) === PASS_HASH) return;
+  // Standalone unlock UI if opened directly
+  document.documentElement.style.visibility = 'hidden';
+  document.addEventListener('DOMContentLoaded', function(){
+    document.body.innerHTML = '<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;background:#F4F6F8;color:#0F172A;font-family:system-ui,sans-serif;padding:16px"><form id="g" style="max-width:360px;width:100%;background:#fff;border:1px solid #E2E8F0;border-radius:16px;padding:24px;box-shadow:0 8px 24px rgba(15,23,42,.06)"><h1 style="margin:0 0 4px;font-size:18px">Ricky\'s Investment</h1><p style="margin:0 0 16px;font-size:12px;color:#5B677A">Option Screener and Calculator · 請輸入通行密碼</p><input id="p" type="password" required autofocus placeholder="通行密碼" style="width:100%;box-sizing:border-box;padding:10px;border-radius:8px;border:1px solid #E2E8F0;background:#fff;color:#0F172A;margin-bottom:8px"><p id="e" style="color:#BE123C;font-size:12px;display:none">密碼不正確</p><button style="width:100%;padding:10px;border:0;border-radius:8px;background:#2563EB;color:#fff;font-weight:600;cursor:pointer">解鎖</button><p style="margin-top:12px;font-size:11px"><a href="../../" style="color:#1D4ED8">← 返回儀表板</a></p></form></div>';
+    document.documentElement.style.visibility = 'visible';
+    document.getElementById('g').onsubmit = async function(ev){
+      ev.preventDefault();
+      var pwd = document.getElementById('p').value||'';
+      var buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(pwd));
+      var h = [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');
+      if (h === PASS_HASH) { sessionStorage.setItem(SESSION_KEY, PASS_HASH); location.reload(); }
+      else { document.getElementById('e').style.display='block'; document.getElementById('p').value=''; }
+    };
+  });
+})();
+</script>
+<style>
+  :root {
+    --bg-0: #070b11;
+    --bg-1: #0d141f;
+    --bg-2: #121c2a;
+    --bg-3: #182538;
+    --bg-hover: #172334;
+    --border: #223247;
+    --border-hi: #344a67;
+    --text: #e6edf6;
+    --text-dim: #94a6be;
+    --text-muted: #5f738e;
+    --cyan: #38bdf8;
+    --cyan-soft: rgba(56, 189, 248, 0.14);
+    --green: #10b981;
+    --green-soft: rgba(16, 185, 129, 0.14);
+    --amber: #f59e0b;
+    --amber-soft: rgba(245, 158, 11, 0.15);
+    --red: #f43f5e;
+    --red-soft: rgba(244, 63, 94, 0.14);
+    --purple: #a78bfa;
+    --purple-soft: rgba(167, 139, 250, 0.15);
+    --mono: 'JetBrains Mono', 'SF Mono', 'Fira Code', ui-monospace, Menlo, Monaco, Consolas, monospace;
+    --sans: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    --radius: 10px;
+    --radius-sm: 6px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg-0);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 13px;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+  }
+  .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+  .num { font-family: var(--mono); font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+  .hidden { display: none !important; }
+
+  /* Scrollbars */
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-track { background: var(--bg-0); }
+  ::-webkit-scrollbar-thumb { background: #26364d; border-radius: 99px; }
+  ::-webkit-scrollbar-thumb:hover { background: #364d6d; }
+
+  /* Topbar */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: rgba(13, 20, 31, 0.94);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar-inner {
+    max-width: 1480px;
+    margin: 0 auto;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .brand-mark {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%);
+    display: grid;
+    place-items: center;
+    font-family: var(--mono);
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    color: #fff;
+    box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.35), 0 6px 18px rgba(14, 165, 233, 0.2);
+  }
+  .brand h1 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+    color: var(--text);
+  }
+  .brand-sub {
+    font-size: 11px;
+    color: var(--text-dim);
+    margin-top: 1px;
+  }
+  .topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .source-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 600;
+    border: 1px solid var(--border);
+    background: var(--bg-2);
+    color: var(--text-dim);
+  }
+  .source-pill .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--amber);
+    box-shadow: 0 0 6px var(--amber);
+  }
+  .source-pill.live {
+    color: #6ee7b7;
+    border-color: rgba(16, 185, 129, 0.4);
+    background: var(--green-soft);
+  }
+  .source-pill.live .dot {
+    background: var(--green);
+    box-shadow: 0 0 6px var(--green);
+  }
+  .source-pill.demo {
+    color: #fcd34d;
+    border-color: rgba(245, 158, 11, 0.35);
+    background: var(--amber-soft);
+  }
+
+  /* Buttons */
+  .btn {
+    appearance: none;
+    border: 1px solid var(--border);
+    background: var(--bg-2);
+    color: var(--text);
+    padding: 6px 12px;
+    border-radius: var(--radius-sm);
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 550;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: background 0.14s, border-color 0.14s, color 0.14s;
+    white-space: nowrap;
+  }
+  .btn:hover { background: var(--bg-3); border-color: var(--border-hi); }
+  .btn-primary {
+    background: rgba(56, 189, 248, 0.16);
+    border-color: rgba(56, 189, 248, 0.45);
+    color: #7dd3fc;
+  }
+  .btn-primary:hover {
+    background: rgba(56, 189, 248, 0.25);
+    border-color: rgba(56, 189, 248, 0.7);
+  }
+  .btn-sm { padding: 4px 9px; font-size: 11px; }
+  .btn-ghost {
+    background: transparent;
+    border-color: transparent;
+    color: var(--text-dim);
+  }
+  .btn-ghost:hover { background: var(--bg-2); color: var(--text); }
+
+  /* Shell */
+  .container {
+    max-width: 1480px;
+    margin: 0 auto;
+    padding: 14px 20px 44px;
+  }
+
+  /* Notice banner */
+  .notice {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 9px 14px;
+    border-radius: var(--radius-sm);
+    border: 1px solid rgba(245, 158, 11, 0.3);
+    background: rgba(245, 158, 11, 0.08);
+    color: #fde68a;
+    font-size: 12px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+  .notice strong { color: #fef3c7; }
+
+  /* Tabs */
+  .tabs {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 16px;
+    overflow-x: auto;
+  }
+  .tab-btn {
+    appearance: none;
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid transparent;
+    color: var(--text-dim);
+    padding: 10px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+    transition: color 0.15s, border-color 0.15s;
+  }
+  .tab-btn:hover { color: var(--text); }
+  .tab-btn.active {
+    color: var(--cyan);
+    border-bottom-color: var(--cyan);
+  }
+  .tab-count {
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: var(--bg-2);
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+  }
+  .tab-btn.active .tab-count {
+    background: var(--cyan-soft);
+    border-color: rgba(56, 189, 248, 0.35);
+    color: #7dd3fc;
+  }
+
+  /* Cards & Panels */
+  .panel {
+    background: var(--bg-1);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 14px;
+  }
+  .panel-header {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .panel-title {
+    font-size: 13px;
+    font-weight: 650;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .panel-sub {
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+  .panel-body { padding: 14px 16px; }
+
+  /* Presets */
+  .preset-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .preset-label {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    margin-right: 4px;
+  }
+  .pill {
+    appearance: none;
+    border: 1px solid var(--border);
+    background: var(--bg-2);
+    color: var(--text-dim);
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 550;
+    cursor: pointer;
+    transition: all 0.14s;
+  }
+  .pill:hover { border-color: var(--border-hi); color: var(--text); }
+  .pill.active {
+    background: var(--cyan-soft);
+    border-color: rgba(56, 189, 248, 0.55);
+    color: #7dd3fc;
+  }
+
+  /* Filter Grid */
+  .filter-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
+    gap: 10px;
+    align-items: end;
+  }
+  .field label {
+    display: block;
+    font-size: 10.5px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+  }
+  .field input, .field select {
+    width: 100%;
+    background: var(--bg-0);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 6px 8px;
+    border-radius: var(--radius-sm);
+    font-family: var(--mono);
+    font-size: 12px;
+    outline: none;
+    transition: border-color 0.14s;
+  }
+  .field input.text-input { font-family: var(--sans); }
+  .field input:focus, .field select:focus { border-color: var(--cyan); }
+  .checkbox-field {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 2px;
+    cursor: pointer;
+    font-size: 12px;
+    color: var(--text-dim);
+    user-select: none;
+  }
+  .checkbox-field input { accent-color: var(--cyan); width: 14px; height: 14px; cursor: pointer; }
+  .filter-footer {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(34, 50, 71, 0.65);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  /* KPI Cards */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  @media (max-width: 900px) {
+    .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .kpi {
+    background: var(--bg-1);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 13px 15px;
+    position: relative;
+    overflow: hidden;
+  }
+  .kpi::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: var(--border-hi);
+  }
+  .kpi.accent-cyan::before { background: var(--cyan); }
+  .kpi.accent-green::before { background: var(--green); }
+  .kpi.accent-amber::before { background: var(--amber); }
+  .kpi.accent-red::before { background: var(--red); }
+  .kpi-label {
+    font-size: 10.5px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+  }
+  .kpi-val {
+    margin-top: 5px;
+    font-family: var(--mono);
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.02em;
+  }
+  .kpi-sub {
+    margin-top: 3px;
+    font-size: 11px;
+    color: var(--text-dim);
+  }
+
+  /* Tables */
+  .table-wrap {
+    overflow-x: auto;
+    max-height: 620px;
+    overflow-y: auto;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+  }
+  thead th {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    background: var(--bg-2);
+    color: var(--text-dim);
+    font-weight: 600;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 9px 10px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+    transition: color 0.12s, background 0.12s;
+  }
+  thead th:hover { color: var(--text); background: var(--bg-3); }
+  thead th.num { text-align: right; }
+  thead th.sorted { color: var(--cyan); }
+  .sort-arrow {
+    display: inline-block;
+    margin-left: 4px;
+    font-size: 10px;
+    opacity: 0.7;
+  }
+  tbody tr {
+    border-bottom: 1px solid rgba(34, 50, 71, 0.55);
+    cursor: pointer;
+    transition: background 0.12s;
+  }
+  tbody tr:hover { background: var(--bg-hover); }
+  tbody td {
+    padding: 9px 10px;
+    vertical-align: middle;
+    white-space: nowrap;
+  }
+  .ticker-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+  .ticker-sym {
+    font-family: var(--mono);
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--text);
+  }
+  .ticker-meta {
+    font-size: 10.5px;
+    color: var(--text-muted);
+  }
+  .sub-line {
+    font-size: 10.5px;
+    color: var(--text-muted);
+    margin-top: 1px;
+  }
+
+  /* Badges */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 7px;
+    border-radius: 5px;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    border: 1px solid transparent;
+    white-space: nowrap;
+  }
+  .b-put { background: var(--red-soft); color: #fda4af; border-color: rgba(244, 63, 94, 0.35); }
+  .b-call { background: var(--green-soft); color: #6ee7b7; border-color: rgba(16, 185, 129, 0.35); }
+  .b-bs {
+    background: var(--purple-soft);
+    color: #c4b5fd;
+    border-color: rgba(167, 139, 250, 0.4);
+    font-size: 9px;
+    padding: 1px 4px;
+    margin-left: 4px;
+    vertical-align: middle;
+  }
+  .b-src {
+    background: rgba(148, 163, 184, 0.12);
+    color: var(--text-dim);
+    border-color: var(--border);
+    font-size: 9px;
+    padding: 1px 4px;
+    margin-left: 4px;
+  }
+  .b-green { background: var(--green-soft); color: #6ee7b7; border-color: rgba(16, 185, 129, 0.35); }
+  .b-amber { background: var(--amber-soft); color: #fcd34d; border-color: rgba(245, 158, 11, 0.35); }
+  .b-red { background: var(--red-soft); color: #fda4af; border-color: rgba(244, 63, 94, 0.35); }
+  .b-cyan { background: var(--cyan-soft); color: #7dd3fc; border-color: rgba(56, 189, 248, 0.35); }
+  .b-muted { background: var(--bg-2); color: var(--text-muted); border-color: var(--border); }
+
+  .c-green { color: #34d399; }
+  .c-amber { color: #fbbf24; }
+  .c-red { color: #fb7185; }
+  .c-cyan { color: #38bdf8; }
+  .c-muted { color: var(--text-muted); }
+
+  .empty-state {
+    padding: 40px 20px;
+    text-align: center;
+    color: var(--text-dim);
+  }
+  .empty-state p { margin: 6px 0 14px; font-size: 13px; }
+
+  /* Earnings Chart */
+  .chart-legend {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 11.5px;
+    color: var(--text-dim);
+    flex-wrap: wrap;
+  }
+  .legend-dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    margin-right: 6px;
+    vertical-align: middle;
+  }
+  .svg-container {
+    position: relative;
+    width: 100%;
+    overflow-x: auto;
+  }
+  .chart-tooltip {
+    position: fixed;
+    pointer-events: none;
+    z-index: 60;
+    background: rgba(10, 15, 24, 0.96);
+    border: 1px solid var(--border-hi);
+    border-radius: 7px;
+    padding: 8px 11px;
+    font-size: 11.5px;
+    color: var(--text);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+    max-width: 260px;
+  }
+  .q-chips {
+    display: flex;
+    gap: 4px;
+    flex-wrap: nowrap;
+  }
+  .q-chip {
+    font-family: var(--mono);
+    font-size: 10px;
+    padding: 1px 5px;
+    border-radius: 4px;
+    background: var(--bg-2);
+    border: 1px solid var(--border);
+  }
+  .q-chip.up { color: #6ee7b7; border-color: rgba(16, 185, 129, 0.35); background: var(--green-soft); }
+  .q-chip.dn { color: #fda4af; border-color: rgba(244, 63, 94, 0.35); background: var(--red-soft); }
+
+  /* Pipeline Setup */
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  @media (max-width: 900px) {
+    .steps-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .step-card {
+    background: var(--bg-1);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 13px 14px;
+  }
+  .step-num {
+    display: inline-grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    background: var(--cyan-soft);
+    color: var(--cyan);
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .step-card h3 { margin: 0 0 4px; font-size: 13px; color: var(--text); }
+  .step-card p { margin: 0; font-size: 11.5px; color: var(--text-dim); }
+  .code-block {
+    margin: 0;
+    padding: 14px 16px;
+    background: #060a0f;
+    color: #cfe0f5;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    line-height: 1.5;
+    overflow-x: auto;
+    max-height: 400px;
+    overflow-y: auto;
+    border-radius: 0 0 var(--radius) var(--radius);
+    white-space: pre;
+    tab-size: 2;
+  }
+
+  /* Slide-over Drawer */
+  .drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    background: rgba(2, 6, 12, 0.72);
+    backdrop-filter: blur(3px);
+  }
+  .drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 55;
+    width: min(560px, 100vw);
+    background: var(--bg-1);
+    border-left: 1px solid var(--border-hi);
+    display: flex;
+    flex-direction: column;
+    box-shadow: -12px 0 40px rgba(0, 0, 0, 0.55);
+  }
+  .drawer-header {
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    background: var(--bg-2);
+  }
+  .drawer-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    font-family: var(--mono);
+    color: var(--text);
+  }
+  .drawer-sub {
+    margin-top: 2px;
+    font-size: 11.5px;
+    color: var(--text-dim);
+  }
+  .drawer-badges {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-top: 7px;
+  }
+  .drawer-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px 18px;
+  }
+  .drawer-section {
+    margin-bottom: 18px;
+  }
+  .drawer-section-title {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    margin: 0 0 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .drawer-footer {
+    padding: 12px 18px;
+    border-top: 1px solid var(--border);
+    background: var(--bg-2);
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .greeks-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+  }
+  @media (max-width: 500px) {
+    .metrics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .greeks-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .stat-box {
+    background: var(--bg-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 8px 10px;
+  }
+  .stat-box .k { font-size: 10px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+  .stat-box .v { font-family: var(--mono); font-size: 13px; font-weight: 700; margin-top: 2px; color: var(--text); }
+
+  .payoff-card {
+    background: #080d14;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 10px 10px 6px;
+  }
+  .payoff-readout {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-dim);
+    margin-bottom: 6px;
+    min-height: 18px;
+    flex-wrap: wrap;
+  }
+  .strat-toggle {
+    display: inline-flex;
+    background: var(--bg-0);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 2px;
+    gap: 2px;
+  }
+  .strat-btn {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--text-dim);
+    font-size: 10.5px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+  .strat-btn.active {
+    background: var(--cyan-soft);
+    color: #7dd3fc;
+  }
+
+  /* Modal */
+  .modal-wrap {
+    position: fixed;
+    inset: 0;
+    z-index: 65;
+    display: grid;
+    place-items: center;
+    background: rgba(2, 6, 12, 0.72);
+    backdrop-filter: blur(3px);
+    padding: 16px;
+  }
+  .modal {
+    width: min(460px, 100%);
+    background: var(--bg-1);
+    border: 1px solid var(--border-hi);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65);
+  }
+  .modal-head {
+    padding: 13px 16px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .modal-head h3 { margin: 0; font-size: 14px; }
+  .modal-body { padding: 16px; }
+  .modal-body p { margin: 0 0 12px; font-size: 12px; color: var(--text-dim); }
+  .modal-foot {
+    padding: 11px 16px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    background: var(--bg-2);
+  }
+  .err-msg {
+    margin-top: 8px;
+    font-size: 11.5px;
+    color: #fda4af;
+    background: var(--red-soft);
+    border: 1px solid rgba(244, 63, 94, 0.35);
+    padding: 6px 9px;
+    border-radius: 5px;
+  }
+
+  /* Drag Overlay */
+  .drop-overlay {
+    position: fixed;
+    inset: 10px;
+    z-index: 80;
+    border: 2px dashed var(--cyan);
+    border-radius: 14px;
+    background: rgba(7, 11, 17, 0.88);
+    display: grid;
+    place-items: center;
+    text-align: center;
+    pointer-events: none;
+  }
+  .drop-overlay h2 { margin: 0 0 6px; font-size: 20px; color: #7dd3fc; }
+  .drop-overlay p { margin: 0; color: var(--text-dim); font-size: 13px; }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 90;
+    background: var(--bg-3);
+    border: 1px solid var(--border-hi);
+    color: var(--text);
+    padding: 9px 14px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 550;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  }
+  .toast.ok { border-color: rgba(16, 185, 129, 0.55); color: #a7f3d0; }
+  .toast.err { border-color: rgba(244, 63, 94, 0.55); color: #fecdd3; }
+
+  html, body { max-width: 100%; overflow-x: hidden; }
+  .site-switch {
+    background: #0a1018;
+    border-bottom: 1px solid var(--border);
+  }
+  .site-switch-inner {
+    max-width: 1480px;
+    margin: 0 auto;
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .site-switch a.home-link {
+    color: var(--text-dim);
+    text-decoration: none;
+    font-size: 12px;
+  }
+  .site-switch a.home-link:hover { color: var(--text); }
+  .site-switch-tabs {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .site-switch-tabs a {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--bg-2);
+    color: var(--text-dim);
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .site-switch-tabs a:hover { color: var(--text); border-color: var(--border-hi); }
+  .site-switch-tabs a.on {
+    background: var(--cyan-soft);
+    border-color: rgba(56, 189, 248, 0.55);
+    color: #7dd3fc;
+  }
+  @media (max-width: 500px) {
+    .site-switch-inner, .topbar-inner, .container { padding-left: 12px; padding-right: 12px; }
+    .filter-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .filter-grid .field[style] { grid-column: 1 / -1 !important; }
+    .brand h1 { font-size: 15px; }
+    .kpi-val { font-size: 18px; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="site-switch" aria-label="Option Screener and Calculator">
+  <div class="site-switch-inner">
+    <a class="home-link" href="../../">← Ricky's Investment</a>
+    <div class="site-switch-tabs">
+      <a href="../">Calculator</a>
+      <a class="on" href="./" aria-current="page">Options Screener</a>
+    </div>
+  </div>
+</nav>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-mark">OES</div>
+      <div>
+        <h1>Option Screener and Calculator</h1>
+        <div class="brand-sub">Options &amp; Earnings Screener &middot; Futu bid/ask mid &middot; Yield uses extrinsic (time) value</div>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <span id="sourceBadge" class="source-pill demo">
+        <span class="dot"></span>
+        <span>DEMO SNAPSHOT &middot; 2026-12-24</span>
+      </span>
+      <input id="fileInput" type="file" accept=".json,application/json" class="hidden" />
+      <button id="btnLoadFile" class="btn btn-primary" type="button">Load data.json</button>
+      <button id="btnFetchUrl" class="btn" type="button">Fetch JSON URL</button>
+      <button id="btnResetDemo" class="btn btn-ghost" type="button">Reset Demo</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <div id="demoNotice" class="notice">
+    <div>
+      <strong>Illustrative Demo Snapshot:</strong> Showing 12 tickers &amp; 38 Black-Scholes-priced sample contracts (reference date <span class="mono">2026-12-24</span>) with 3 contracts intentionally missing Greeks to demonstrate auto <span class="badge b-bs">BS</span> fallback. Drag &amp; drop your <span class="mono">data.json</span> anywhere on this page or generate one from the <strong>Pipeline Setup</strong> tab for live data.
+    </div>
+    <button id="btnJumpPipeline" class="btn btn-sm" type="button">View Pipeline Setup &rarr;</button>
+  </div>
+
+  <nav class="tabs" role="tablist">
+    <button id="tabBtnScreener" class="tab-btn active" type="button" role="tab">
+      Screener <span id="tabCountScreener" class="tab-count">0</span>
+    </button>
+    <button id="tabBtnEarnings" class="tab-btn" type="button" role="tab">
+      Earnings Move Lab <span id="tabCountEarnings" class="tab-count">0</span>
+    </button>
+    <button id="tabBtnPipeline" class="tab-btn" type="button" role="tab">
+      Pipeline Setup
+    </button>
+  </nav>
+
+  <!-- ==================== TAB 1: SCREENER ==================== -->
+  <section id="viewScreener">
+    <div class="panel">
+      <div class="panel-body">
+        <div id="presetRow" class="preset-row">
+          <span class="preset-label">Presets</span>
+          <button class="pill" data-preset="short_put" type="button">Short Put Income · Wheel (|Δ| 0.10–0.20, ≥30 DTE, no earnings)</button>
+          <button class="pill" data-preset="covered_call" type="button">Covered Call (14–30 DTE, |Δ| 0.10–0.20, no earnings)</button>
+          <button class="pill" data-preset="earnings" type="button">Earnings Plays (|Δ| 0.35–0.65)</button>
+          <button class="pill" data-preset="rich_iv" type="button">Rich IV / High Cushion</button>
+          <button class="pill active" data-preset="all" type="button">All Contracts</button>
+        </div>
+
+        <div class="filter-grid">
+          <div class="field" style="grid-column: span 2 / span 2;">
+            <label for="fSearch">Search Ticker / Sector / Symbol</label>
+            <input id="fSearch" class="text-input" type="text" placeholder="e.g. NVDA, Semi, TSLA270129..." />
+          </div>
+          <div class="field">
+            <label for="fType">Type</label>
+            <select id="fType">
+              <option value="ALL">All (Put &amp; Call)</option>
+              <option value="PUT">PUT</option>
+              <option value="CALL">CALL</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="fExp">Expiration</label>
+            <select id="fExp">
+              <option value="ALL">All Expirations</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="fDteMin">DTE Min</label>
+            <input id="fDteMin" type="number" step="1" min="0" placeholder="0" />
+          </div>
+          <div class="field">
+            <label for="fDteMax">DTE Max</label>
+            <input id="fDteMax" type="number" step="1" min="0" placeholder="90" />
+          </div>
+          <div class="field">
+            <label for="fDeltaMin">|Delta| Min</label>
+            <input id="fDeltaMin" type="number" step="0.01" min="0" max="1" placeholder="0.00" />
+          </div>
+          <div class="field">
+            <label for="fDeltaMax">|Delta| Max</label>
+            <input id="fDeltaMax" type="number" step="0.01" min="0" max="1" placeholder="1.00" />
+          </div>
+          <div class="field">
+            <label for="fMinYield">Min Ann. Yield %</label>
+            <input id="fMinYield" type="number" step="0.5" placeholder="0" />
+          </div>
+          <div class="field">
+            <label for="fMaxSpread">Max Spread %</label>
+            <input id="fMaxSpread" type="number" step="0.5" placeholder="25" />
+          </div>
+          <div class="field">
+            <label for="fMinIvHv">Min IV / HV</label>
+            <input id="fMinIvHv" type="number" step="0.05" placeholder="0.00" />
+          </div>
+        </div>
+
+        <div class="filter-footer">
+          <label class="checkbox-field">
+            <input id="fExcludeEarn" type="checkbox" />
+            <span>Exclude contracts spanning earnings date (<span class="mono">PRE-EARN</span>)</span>
+          </label>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <span class="panel-sub">Click any row for Greeks, interactive payoff chart &amp; copyable ticket.</span>
+            <button id="btnResetFilters" class="btn btn-sm" type="button">Clear Filters</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="kpiScreener" class="kpi-grid"></div>
+
+    <div class="panel">
+      <div class="panel-header">
+        <div>
+          <span class="panel-title">Filtered Option Chain <span id="tableCountLabel" class="badge b-cyan">0 rows</span></span>
+          <div class="panel-sub">
+            Spread colors: <span class="c-green">&le;5% tight</span> &middot; <span class="c-amber">5–10% fair</span> &middot; <span class="c-red">&gt;10% wide</span>
+            &nbsp;|&nbsp; <span class="badge b-bs">BS</span> = client-side Black-Scholes Greeks fallback
+          </div>
+        </div>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <button id="btnExportCsv" class="btn btn-sm" type="button">Export CSV</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead id="screenerHead">
+            <tr>
+              <th data-sort="ticker">Ticker / Spot</th>
+              <th data-sort="type">Type</th>
+              <th data-sort="dte">Exp (DTE)</th>
+              <th class="num" data-sort="strike">Strike</th>
+              <th class="num" data-sort="mid">Bid / Ask / Mid</th>
+              <th class="num" data-sort="spread_pct">Spread %</th>
+              <th class="num" data-sort="delta">Delta</th>
+              <th class="num" data-sort="iv">IV</th>
+              <th class="num" data-sort="iv_hv_ratio">IV / HV</th>
+              <th class="num" data-sort="ann_yield_pct" title="Annualized extrinsic (time) value: put = TV/strike, call = TV/spot, × 365/DTE">Ann. Yield % (TV)</th>
+              <th class="num" data-sort="cushion_pct">Cushion / BE</th>
+              <th data-sort="days_to_earn">Earnings</th>
+              <th class="num" data-sort="open_interest">OI / Vol</th>
+            </tr>
+          </thead>
+          <tbody id="screenerBody"></tbody>
+        </table>
+      </div>
+      <div id="screenerEmpty" class="empty-state hidden">
+        <strong>No contracts match your current filters.</strong>
+        <p>Try widening |Delta|, Max Spread %, or turning off the earnings exclusion toggle.</p>
+        <button id="btnEmptyReset" class="btn btn-primary btn-sm" type="button">Reset to All Contracts</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 2: EARNINGS MOVE LAB ==================== -->
+  <section id="viewEarnings" class="hidden">
+    <div id="kpiEarnings" class="kpi-grid"></div>
+
+    <div class="panel">
+      <div class="panel-header">
+        <div>
+          <div class="panel-title">Implied Move vs. 4-Quarter Average Historical Move</div>
+          <div class="panel-sub">Click any ticker row or bar group to inspect quarterly post-earnings reactions &amp; contracts.</div>
+        </div>
+        <div class="chart-legend">
+          <span><span class="legend-dot" style="background:#38bdf8;"></span>Options-Implied Move %</span>
+          <span><span class="legend-dot" style="background:#f59e0b;"></span>4Q Avg |Historical Move| %</span>
+          <span><span class="badge b-green">RICH</span> &ge; 1.15&times;</span>
+          <span><span class="badge b-amber">FAIR</span> 0.90–1.15&times;</span>
+          <span><span class="badge b-cyan">CHEAP</span> &lt; 0.90&times;</span>
+        </div>
+      </div>
+      <div class="panel-body">
+        <div id="earningsChartWrap" class="svg-container"></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-header">
+        <div class="panel-title">Earnings Breakdown Table</div>
+        <div class="panel-sub">Implied % = earnings-only ATM straddle &divide; spot. Event straddle&sup2; = post-earnings straddle&sup2; &minus; pre-earnings straddle&sup2; &times; T(post)&divide;T(pre). Ratio = Implied &divide; 4Q Avg |Hist|</div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead id="earningsHead">
+            <tr>
+              <th data-esort="ticker">Ticker / Sector</th>
+              <th class="num" data-esort="spot">Spot</th>
+              <th data-esort="earnings_date">Earnings Date</th>
+              <th class="num" data-esort="days_to_earn">Days</th>
+              <th class="num" data-esort="implied_move_pct">Implied % (&plusmn;$)</th>
+              <th class="num" data-esort="avg_hist_move_pct">4Q Avg |Hist| %</th>
+              <th class="num" data-esort="max_hist_move_pct">Max |Hist| %</th>
+              <th class="num" data-esort="move_ratio">Imp / Hist</th>
+              <th data-esort="verdict">Setup</th>
+              <th class="num" data-esort="straddle_est">Straddle</th>
+              <th data-esort="expiry_used">Expiry Used</th>
+              <th class="num" data-esort="iv_rank">IV Rank</th>
+              <th>Last 4Q Moves</th>
+            </tr>
+          </thead>
+          <tbody id="earningsBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 3: PIPELINE SETUP ==================== -->
+  <section id="viewPipeline" class="hidden">
+    <div class="steps-grid">
+      <div class="step-card">
+        <span class="step-num">1</span>
+        <h3>Create GitHub Repo</h3>
+        <p>Upload this HTML file (rename to <span class="mono">index.html</span>), <span class="mono">scripts/fetch_options.py</span>, and <span class="mono">.github/workflows/update_options.yml</span>.</p>
+      </div>
+      <div class="step-card">
+        <span class="step-num">2</span>
+        <h3>Enable Actions Write</h3>
+        <p>In Repo Settings &rarr; Actions &rarr; General, set Workflow permissions to <strong>Read and write permissions</strong>.</p>
+      </div>
+      <div class="step-card">
+        <span class="step-num">3</span>
+        <h3>Enable GitHub Pages</h3>
+        <p>Settings &rarr; Pages &rarr; Deploy from branch (<span class="mono">main</span>, <span class="mono">/root</span>). Run the workflow manually once to generate <span class="mono">data.json</span>.</p>
+      </div>
+      <div class="step-card">
+        <span class="step-num">4</span>
+        <h3>Load Same-Origin JSON</h3>
+        <p>Open your Pages URL, click <strong>Fetch JSON URL</strong>, and load <span class="mono">./data.json</span>. Zero browser CORS errors.</p>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-header">
+        <div>
+          <div class="panel-title">1. Expected <span class="mono">data.json</span> Schema</div>
+          <div class="panel-sub">Set <span class="mono">delta / gamma / theta / vega</span> to <span class="mono">null</span> if your data feed omits Greeks — this app computes them automatically via Black-Scholes.</div>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <button class="btn btn-sm" data-copy-target="codeSchema" type="button">Copy JSON</button>
+        </div>
+      </div>
+      <pre id="codeSchema" class="code-block"></pre>
+    </div>
+
+    <div class="panel">
+      <div class="panel-header">
+        <div>
+          <div class="panel-title">2. GitHub Actions Workflow (<span class="mono">.github/workflows/update_options.yml</span>)</div>
+          <div class="panel-sub">Runs weekdays at 22:15 UTC (after US close) plus manual <span class="mono">workflow_dispatch</span>.</div>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <button class="btn btn-sm" data-download="update_options.yml" data-copy-target="codeYaml" type="button">Download .yml</button>
+          <button class="btn btn-sm btn-primary" data-copy-target="codeYaml" type="button">Copy YAML</button>
+        </div>
+      </div>
+      <pre id="codeYaml" class="code-block"></pre>
+    </div>
+
+    <div class="panel">
+      <div class="panel-header">
+        <div>
+          <div class="panel-title">3. Python Exporter (<span class="mono">scripts/fetch_options.py</span>)</div>
+          <div class="panel-sub">Uses <span class="mono">yfinance</span> (unofficial; may rate-limit or change). Swap in Market Data API, IBKR, or Twelve Data if you need broker-grade chains.</div>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <button class="btn btn-sm" data-download="fetch_options.py" data-copy-target="codePython" type="button">Download .py</button>
+          <button class="btn btn-sm btn-primary" data-copy-target="codePython" type="button">Copy Python</button>
+        </div>
+      </div>
+      <pre id="codePython" class="code-block"></pre>
+    </div>
+  </section>
+</main>
+
+<!-- Hover Tooltip for Earnings SVG Chart -->
+<div id="earningsTooltip" class="chart-tooltip hidden"></div>
+
+<!-- Slide-Over Detail Drawer -->
+<div id="drawerBackdrop" class="drawer-backdrop hidden"></div>
+<aside id="drawer" class="drawer hidden" aria-hidden="true">
+  <div class="drawer-header">
+    <div>
+      <h2 id="drawerTitle" class="drawer-title">&mdash;</h2>
+      <div id="drawerSubtitle" class="drawer-sub">&mdash;</div>
+      <div id="drawerBadges" class="drawer-badges"></div>
+    </div>
+    <button id="btnDrawerClose" class="btn btn-sm" type="button" aria-label="Close drawer">&times; Close</button>
+  </div>
+  <div id="drawerBody" class="drawer-body"></div>
+  <div id="drawerFooter" class="drawer-footer"></div>
+</aside>
+
+<!-- Fetch JSON URL Modal -->
+<div id="fetchModal" class="modal-wrap hidden">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="fetchModalTitle">
+    <div class="modal-head">
+      <h3 id="fetchModalTitle">Fetch JSON URL</h3>
+      <button id="btnModalClose" class="btn btn-ghost btn-sm" type="button">&times;</button>
+    </div>
+    <div class="modal-body">
+      <p>Enter a same-origin path (e.g. <span class="mono">./options-earnings-screener.json</span> on GitHub Pages) or a CORS-enabled HTTPS endpoint returning the screener schema.</p>
+      <div class="field">
+        <label for="fetchUrlInput">JSON URL</label>
+        <input id="fetchUrlInput" class="text-input" type="text" value="./options-earnings-screener.json" placeholder="./options-earnings-screener.json" />
+      </div>
+      <div id="fetchError" class="err-msg hidden"></div>
+    </div>
+    <div class="modal-foot">
+      <button id="btnModalCancel" class="btn" type="button">Cancel</button>
+      <button id="btnModalFetch" class="btn btn-primary" type="button">Load Data</button>
+    </div>
+  </div>
+</div>
+
+<!-- Drag & Drop Overlay -->
+<div id="dropOverlay" class="drop-overlay hidden">
+  <div>
+    <h2>Drop data.json to Load</h2>
+    <p>Missing Greeks are computed client-side via Black-Scholes automatically.</p>
+  </div>
+</div>
+
+<!-- Toast -->
+<div id="toast" class="toast hidden"></div>
+
+<script>
+(() => {
+  "use strict";
+
+  /* ==================== EMBEDDED DEMO & PIPELINE ASSETS ==================== */
+  const DEMO_DATA = {
+  "schema_version": "1.0",
+  "as_of": "2026-12-24",
+  "generated_at": "2026-12-24T21:50:00Z",
+  "source": "demo-illustrative",
+  "risk_free_rate": 0.0425,
+  "tickers": {
+    "NVDA": {
+      "name": "NVIDIA Corp.",
+      "sector": "Semiconductors",
+      "spot": 146.8,
+      "hv30": 0.43,
+      "iv_rank": 46,
+      "dividend_yield": 0.0003,
+      "earnings_date": "2027-02-24",
+      "earnings_session": "AMC",
+      "implied_move_pct": 8.4,
+      "straddle_est": 12.33,
+      "hist_moves": [
+        {
+          "quarter": "Q3 FY27",
+          "date": "2026-11-19",
+          "move_pct": -3.8
+        },
+        {
+          "quarter": "Q2 FY27",
+          "date": "2026-08-26",
+          "move_pct": 5.6
+        },
+        {
+          "quarter": "Q1 FY27",
+          "date": "2026-05-27",
+          "move_pct": 7.9
+        },
+        {
+          "quarter": "Q4 FY26",
+          "date": "2026-02-25",
+          "move_pct": -6.1
+        }
+      ]
+    },
+    "AAPL": {
+      "name": "Apple Inc.",
+      "sector": "Technology",
+      "spot": 238.4,
+      "hv30": 0.21,
+      "iv_rank": 54,
+      "dividend_yield": 0.0044,
+      "earnings_date": "2027-01-28",
+      "earnings_session": "AMC",
+      "implied_move_pct": 4.9,
+      "straddle_est": 11.68,
+      "hist_moves": [
+        {
+          "quarter": "Q4 FY26",
+          "date": "2026-10-29",
+          "move_pct": 3.4
+        },
+        {
+          "quarter": "Q3 FY26",
+          "date": "2026-07-30",
+          "move_pct": 4.1
+        },
+        {
+          "quarter": "Q2 FY26",
+          "date": "2026-04-30",
+          "move_pct": -2.6
+        },
+        {
+          "quarter": "Q1 FY26",
+          "date": "2026-01-29",
+          "move_pct": 3.9
+        }
+      ]
+    },
+    "MSFT": {
+      "name": "Microsoft Corp.",
+      "sector": "Technology",
+      "spot": 442.2,
+      "hv30": 0.22,
+      "iv_rank": 49,
+      "dividend_yield": 0.0075,
+      "earnings_date": "2027-01-27",
+      "earnings_session": "AMC",
+      "implied_move_pct": 5.1,
+      "straddle_est": 22.55,
+      "hist_moves": [
+        {
+          "quarter": "Q1 FY27",
+          "date": "2026-10-28",
+          "move_pct": -4.7
+        },
+        {
+          "quarter": "Q4 FY26",
+          "date": "2026-07-29",
+          "move_pct": 4.2
+        },
+        {
+          "quarter": "Q3 FY26",
+          "date": "2026-04-29",
+          "move_pct": 6.0
+        },
+        {
+          "quarter": "Q2 FY26",
+          "date": "2026-01-28",
+          "move_pct": -3.1
+        }
+      ]
+    },
+    "META": {
+      "name": "Meta Platforms",
+      "sector": "Comm. Services",
+      "spot": 612.5,
+      "hv30": 0.3,
+      "iv_rank": 62,
+      "dividend_yield": 0.0034,
+      "earnings_date": "2027-02-03",
+      "earnings_session": "AMC",
+      "implied_move_pct": 7.8,
+      "straddle_est": 47.78,
+      "hist_moves": [
+        {
+          "quarter": "Q3 2026",
+          "date": "2026-10-28",
+          "move_pct": 6.2
+        },
+        {
+          "quarter": "Q2 2026",
+          "date": "2026-07-29",
+          "move_pct": -4.9
+        },
+        {
+          "quarter": "Q1 2026",
+          "date": "2026-04-29",
+          "move_pct": 8.4
+        },
+        {
+          "quarter": "Q4 2025",
+          "date": "2026-01-28",
+          "move_pct": 5.5
+        }
+      ]
+    },
+    "AMZN": {
+      "name": "Amazon.com Inc.",
+      "sector": "Consumer Disc.",
+      "spot": 224.6,
+      "hv30": 0.27,
+      "iv_rank": 57,
+      "dividend_yield": 0.0,
+      "earnings_date": "2027-02-04",
+      "earnings_session": "AMC",
+      "implied_move_pct": 6.6,
+      "straddle_est": 14.82,
+      "hist_moves": [
+        {
+          "quarter": "Q3 2026",
+          "date": "2026-10-29",
+          "move_pct": 5.8
+        },
+        {
+          "quarter": "Q2 2026",
+          "date": "2026-07-30",
+          "move_pct": -7.1
+        },
+        {
+          "quarter": "Q1 2026",
+          "date": "2026-04-30",
+          "move_pct": 4.2
+        },
+        {
+          "quarter": "Q4 2025",
+          "date": "2026-02-05",
+          "move_pct": -3.9
+        }
+      ]
+    },
+    "TSLA": {
+      "name": "Tesla Inc.",
+      "sector": "Auto / EV",
+      "spot": 368.0,
+      "hv30": 0.56,
+      "iv_rank": 71,
+      "dividend_yield": 0.0,
+      "earnings_date": "2027-01-27",
+      "earnings_session": "AMC",
+      "implied_move_pct": 10.6,
+      "straddle_est": 39.01,
+      "hist_moves": [
+        {
+          "quarter": "Q3 2026",
+          "date": "2026-10-21",
+          "move_pct": 12.4
+        },
+        {
+          "quarter": "Q2 2026",
+          "date": "2026-07-22",
+          "move_pct": -8.7
+        },
+        {
+          "quarter": "Q1 2026",
+          "date": "2026-04-22",
+          "move_pct": 9.3
+        },
+        {
+          "quarter": "Q4 2025",
+          "date": "2026-01-28",
+          "move_pct": -6.8
+        }
+      ]
+    },
+    "GOOGL": {
+      "name": "Alphabet Inc.",
+      "sector": "Comm. Services",
+      "spot": 192.4,
+      "hv30": 0.25,
+      "iv_rank": 51,
+      "dividend_yield": 0.0042,
+      "earnings_date": "2027-02-02",
+      "earnings_session": "AMC",
+      "implied_move_pct": 6.1,
+      "straddle_est": 11.74,
+      "hist_moves": [
+        {
+          "quarter": "Q3 2026",
+          "date": "2026-10-27",
+          "move_pct": 4.4
+        },
+        {
+          "quarter": "Q2 2026",
+          "date": "2026-07-28",
+          "move_pct": -3.6
+        },
+        {
+          "quarter": "Q1 2026",
+          "date": "2026-04-28",
+          "move_pct": 5.1
+        },
+        {
+          "quarter": "Q4 2025",
+          "date": "2026-02-03",
+          "move_pct": -4.2
+        }
+      ]
+    },
+    "AMD": {
+      "name": "Advanced Micro Devices",
+      "sector": "Semiconductors",
+      "spot": 134.5,
+      "hv30": 0.45,
+      "iv_rank": 64,
+      "dividend_yield": 0.0,
+      "earnings_date": "2027-02-02",
+      "earnings_session": "AMC",
+      "implied_move_pct": 9.2,
+      "straddle_est": 12.37,
+      "hist_moves": [
+        {
+          "quarter": "Q3 2026",
+          "date": "2026-11-03",
+          "move_pct": -7.8
+        },
+        {
+          "quarter": "Q2 2026",
+          "date": "2026-08-04",
+          "move_pct": 6.5
+        },
+        {
+          "quarter": "Q1 2026",
+          "date": "2026-05-05",
+          "move_pct": -5.4
+        },
+        {
+          "quarter": "Q4 2025",
+          "date": "2026-02-03",
+          "move_pct": -8.2
+        }
+      ]
+    },
+    "NFLX": {
+      "name": "Netflix Inc.",
+      "sector": "Comm. Services",
+      "spot": 925.0,
+      "hv30": 0.29,
+      "iv_rank": 59,
+      "dividend_yield": 0.0,
+      "earnings_date": "2027-01-21",
+      "earnings_session": "AMC",
+      "implied_move_pct": 8.1,
+      "straddle_est": 74.93,
+      "hist_moves": [
+        {
+          "quarter": "Q3 2026",
+          "date": "2026-10-20",
+          "move_pct": 9.6
+        },
+        {
+          "quarter": "Q2 2026",
+          "date": "2026-07-16",
+          "move_pct": -5.1
+        },
+        {
+          "quarter": "Q1 2026",
+          "date": "2026-04-16",
+          "move_pct": 7.8
+        },
+        {
+          "quarter": "Q4 2025",
+          "date": "2026-01-20",
+          "move_pct": 10.2
+        }
+      ]
+    },
+    "JPM": {
+      "name": "JPMorgan Chase",
+      "sector": "Financials",
+      "spot": 248.1,
+      "hv30": 0.19,
+      "iv_rank": 42,
+      "dividend_yield": 0.021,
+      "earnings_date": "2027-01-15",
+      "earnings_session": "BMO",
+      "implied_move_pct": 3.8,
+      "straddle_est": 9.43,
+      "hist_moves": [
+        {
+          "quarter": "Q3 2026",
+          "date": "2026-10-13",
+          "move_pct": 2.9
+        },
+        {
+          "quarter": "Q2 2026",
+          "date": "2026-07-14",
+          "move_pct": -1.8
+        },
+        {
+          "quarter": "Q1 2026",
+          "date": "2026-04-14",
+          "move_pct": 3.2
+        },
+        {
+          "quarter": "Q4 2025",
+          "date": "2026-01-14",
+          "move_pct": 2.1
+        }
+      ]
+    },
+    "SPY": {
+      "name": "SPDR S&P 500 ETF",
+      "sector": "Index ETF",
+      "spot": 602.3,
+      "hv30": 0.125,
+      "iv_rank": 31,
+      "dividend_yield": 0.0124,
+      "earnings_date": null,
+      "earnings_session": null,
+      "implied_move_pct": null,
+      "straddle_est": null,
+      "hist_moves": []
+    },
+    "QQQ": {
+      "name": "Invesco QQQ Trust",
+      "sector": "Index ETF",
+      "spot": 524.8,
+      "hv30": 0.175,
+      "iv_rank": 35,
+      "dividend_yield": 0.0056,
+      "earnings_date": null,
+      "earnings_session": null,
+      "implied_move_pct": null,
+      "straddle_est": null,
+      "hist_moves": []
+    }
+  },
+  "contracts": [
+    {
+      "symbol": "NVDA270115P00135000",
+      "ticker": "NVDA",
+      "type": "PUT",
+      "expiration": "2027-01-15",
+      "strike": 135,
+      "bid": 2.41,
+      "ask": 2.49,
+      "iv": 0.5,
+      "volume": 6420,
+      "open_interest": 24100,
+      "delta": -0.2222,
+      "gamma": 0.0165,
+      "theta": -0.1179,
+      "vega": 0.1073
+    },
+    {
+      "symbol": "NVDA270219P00130000",
+      "ticker": "NVDA",
+      "type": "PUT",
+      "expiration": "2027-02-19",
+      "strike": 130,
+      "bid": 4.48,
+      "ask": 4.68,
+      "iv": 0.52,
+      "volume": 4180,
+      "open_interest": 19800,
+      "delta": -0.2338,
+      "gamma": 0.0102,
+      "theta": -0.0766,
+      "vega": 0.1778
+    },
+    {
+      "symbol": "NVDA270115C00160000",
+      "ticker": "NVDA",
+      "type": "CALL",
+      "expiration": "2027-01-15",
+      "strike": 160,
+      "bid": 2.49,
+      "ask": 2.59,
+      "iv": 0.48,
+      "volume": 8250,
+      "open_interest": 31200,
+      "delta": 0.2578,
+      "gamma": 0.0187,
+      "theta": -0.131,
+      "vega": 0.1164
+    },
+    {
+      "symbol": "NVDA270219C00165000",
+      "ticker": "NVDA",
+      "type": "CALL",
+      "expiration": "2027-02-19",
+      "strike": 165,
+      "bid": 5.39,
+      "ask": 5.65,
+      "iv": 0.5,
+      "volume": 3690,
+      "open_interest": 15400,
+      "delta": null,
+      "gamma": null,
+      "theta": null,
+      "vega": null
+    },
+    {
+      "symbol": "AAPL270115P00225000",
+      "ticker": "AAPL",
+      "type": "PUT",
+      "expiration": "2027-01-15",
+      "strike": 225,
+      "bid": 0.94,
+      "ask": 0.98,
+      "iv": 0.23,
+      "volume": 5120,
+      "open_interest": 22400,
+      "delta": -0.1371,
+      "gamma": 0.0163,
+      "theta": -0.0636,
+      "vega": 0.1284
+    },
+    {
+      "symbol": "AAPL270129P00220000",
+      "ticker": "AAPL",
+      "type": "PUT",
+      "expiration": "2027-01-29",
+      "strike": 220,
+      "bid": 1.77,
+      "ask": 1.87,
+      "iv": 0.28,
+      "volume": 3840,
+      "open_interest": 14600,
+      "delta": -0.1586,
+      "gamma": 0.0115,
+      "theta": -0.0663,
+      "vega": 0.1811
+    },
+    {
+      "symbol": "AAPL270219C00255000",
+      "ticker": "AAPL",
+      "type": "CALL",
+      "expiration": "2027-02-19",
+      "strike": 255,
+      "bid": 4.16,
+      "ask": 4.38,
+      "iv": 0.26,
+      "volume": 2910,
+      "open_interest": 16800,
+      "delta": 0.2924,
+      "gamma": 0.014,
+      "theta": -0.0806,
+      "vega": 0.3236
+    },
+    {
+      "symbol": "MSFT270115P00420000",
+      "ticker": "MSFT",
+      "type": "PUT",
+      "expiration": "2027-01-15",
+      "strike": 420,
+      "bid": 2.44,
+      "ask": 2.56,
+      "iv": 0.24,
+      "volume": 2450,
+      "open_interest": 11800,
+      "delta": -0.1737,
+      "gamma": 0.0098,
+      "theta": -0.1442,
+      "vega": 0.2785
+    },
+    {
+      "symbol": "MSFT270129P00410000",
+      "ticker": "MSFT",
+      "type": "PUT",
+      "expiration": "2027-01-29",
+      "strike": 410,
+      "bid": 4.34,
+      "ask": 4.62,
+      "iv": 0.3,
+      "volume": 1980,
+      "open_interest": 9200,
+      "delta": -0.1876,
+      "gamma": 0.0065,
+      "theta": -0.1473,
+      "vega": 0.3738
+    },
+    {
+      "symbol": "MSFT270219C00470000",
+      "ticker": "MSFT",
+      "type": "CALL",
+      "expiration": "2027-02-19",
+      "strike": 470,
+      "bid": 9.62,
+      "ask": 10.2,
+      "iv": 0.28,
+      "volume": 1740,
+      "open_interest": 8900,
+      "delta": 0.3273,
+      "gamma": 0.0074,
+      "theta": -0.1675,
+      "vega": 0.6303
+    },
+    {
+      "symbol": "META270115P00575000",
+      "ticker": "META",
+      "type": "PUT",
+      "expiration": "2027-01-15",
+      "strike": 575,
+      "bid": 5.53,
+      "ask": 5.83,
+      "iv": 0.33,
+      "volume": 2110,
+      "open_interest": 9400,
+      "delta": -0.1978,
+      "gamma": 0.0056,
+      "theta": -0.3,
+      "vega": 0.4181
+    },
+    {
+      "symbol": "META270219P00550000",
+      "ticker": "META",
+      "type": "PUT",
+      "expiration": "2027-02-19",
+      "strike": 550,
+      "bid": 12.87,
+      "ask": 13.77,
+      "iv": 0.41,
+      "volume": 1640,
+      "open_interest": 7850,
+      "delta": null,
+      "gamma": null,
+      "theta": null,
+      "vega": null
+    },
+    {
+      "symbol": "META270219C00670000",
+      "ticker": "META",
+      "type": "CALL",
+      "expiration": "2027-02-19",
+      "strike": 670,
+      "bid": 17.59,
+      "ask": 18.75,
+      "iv": 0.39,
+      "volume": 1520,
+      "open_interest": 6900,
+      "delta": 0.3206,
+      "gamma": 0.0038,
+      "theta": -0.3152,
+      "vega": 0.866
+    },
+    {
+      "symbol": "AMZN270115P00210000",
+      "ticker": "AMZN",
+      "type": "PUT",
+      "expiration": "2027-01-15",
+      "strike": 210,
+      "bid": 1.44,
+      "ask": 1.5,
+      "iv": 0.3,
+      "volume": 4390,
+      "open_interest": 18200,
+      "delta": -0.1625,
+      "gamma": 0.0149,
+      "theta": -0.088,
+      "vega": 0.1355
+    },
+    {
+      "symbol": "AMZN270219P00200000",
+      "ticker": "AMZN",
+      "type": "PUT",
+      "expiration": "2027-02-19",
+      "strike": 200,
+      "bid": 3.14,
+      "ask": 3.32,
+      "iv": 0.36,
+      "volume": 2870,
+      "open_interest": 13400,
+      "delta": -0.1754,
+      "gamma": 0.0081,
+      "theta": -0.0674,
+      "vega": 0.2291
+    },
+    {
+      "symbol": "AMZN270129C00240000",
+      "ticker": "AMZN",
+      "type": "CALL",
+      "expiration": "2027-01-29",
+      "strike": 240,
+      "bid": 3.48,
+      "ask": 3.66,
+      "iv": 0.31,
+      "volume": 3260,
+      "open_interest": 15100,
+      "delta": 0.2778,
+      "gamma": 0.0153,
+      "theta": -0.1087,
+      "vega": 0.2365
+    },
+    {
+      "symbol": "TSLA270115P00320000",
+      "ticker": "TSLA",
+      "type": "PUT",
+      "expiration": "2027-01-15",
+      "strike": 320,
+      "bid": 4.61,
+      "ask": 4.77,
+      "iv": 0.61,
+      "volume": 9840,
+      "open_interest": 29600,
+      "delta": -0.1526,
+      "gamma": 0.0043,
+      "theta": -0.2883,
+      "vega": 0.2131
+    },
+    {
+      "symbol": "TSLA270129P00300000",
+      "ticker": "TSLA",
+      "type": "PUT",
+      "expiration": "2027-01-29",
+      "strike": 300,
+      "bid": 6.26,
+      "ask": 6.56,
+      "iv": 0.69,
+      "volume": 6120,
+      "open_interest": 17500,
+      "delta": -0.1422,
+      "gamma": 0.0028,
+      "theta": -0.2423,
+      "vega": 0.26
+    },
+    {
+      "symbol": "TSLA270129C00430000",
+      "ticker": "TSLA",
+      "type": "CALL",
+      "expiration": "2027-01-29",
+      "strike": 430,
+      "bid": 10.85,
+      "ask": 11.39,
+      "iv": 0.66,
+      "volume": 7450,
+      "open_interest": 22800,
+      "delta": 0.2652,
+      "gamma": 0.0043,
+      "theta": -0.3572,
+      "vega": 0.3787
+    },
+    {
+      "symbol": "TSLA270219C00440000",
+      "ticker": "TSLA",
+      "type": "CALL",
+      "expiration": "2027-02-19",
+      "strike": 440,
+      "bid": 15.02,
+      "ask": 15.82,
+      "iv": 0.65,
+      "volume": 4880,
+      "open_interest": 16200,
+      "delta": 0.2941,
+      "gamma": 0.0036,
+      "theta": -0.2965,
+      "vega": 0.5011
+    },
+    {
+      "symbol": "GOOGL270115P00180000",
+      "ticker": "GOOGL",
+      "type": "PUT",
+      "expiration": "2027-01-15",
+      "strike": 180,
+      "bid": 0.93,
+      "ask": 0.97,
+      "iv": 0.27,
+      "volume": 3920,
+      "open_interest": 16400,
+      "delta": -0.1416,
+      "gamma": 0.0176,
+      "theta": -0.062,
+      "vega": 0.1059
+    },
+    {
+      "symbol": "GOOGL270219P00172500",
+      "ticker": "GOOGL",
+      "type": "PUT",
+      "expiration": "2027-02-19",
+      "strike": 172.5,
+      "bid": 2.55,
+      "ask": 2.73,
+      "iv": 0.34,
+      "volume": 2140,
+      "open_interest": 10200,
+      "delta": -0.1776,
+      "gamma": 0.0101,
+      "theta": -0.0551,
+      "vega": 0.1977
+    },
+    {
+      "symbol": "GOOGL270219C00210000",
+      "ticker": "GOOGL",
+      "type": "CALL",
+      "expiration": "2027-02-19",
+      "strike": 210,
+      "bid": 3.84,
+      "ask": 4.08,
+      "iv": 0.32,
+      "volume": 2580,
+      "open_interest": 11900,
+      "delta": 0.2802,
+      "gamma": 0.0138,
+      "theta": -0.077,
+      "vega": 0.2559
+    },
+    {
+      "symbol": "AMD270115P00122000",
+      "ticker": "AMD",
+      "type": "PUT",
+      "expiration": "2027-01-15",
+      "strike": 122,
+      "bid": 1.62,
+      "ask": 1.7,
+      "iv": 0.48,
+      "volume": 5340,
+      "open_interest": 21500,
+      "delta": -0.1818,
+      "gamma": 0.0167,
+      "theta": -0.0921,
+      "vega": 0.0872
+    },
+    {
+      "symbol": "AMD270219P00115000",
+      "ticker": "AMD",
+      "type": "PUT",
+      "expiration": "2027-02-19",
+      "strike": 115,
+      "bid": 3.55,
+      "ask": 3.77,
+      "iv": 0.56,
+      "volume": 3490,
+      "open_interest": 14800,
+      "delta": -0.1981,
+      "gamma": 0.0094,
+      "theta": -0.0691,
+      "vega": 0.148
+    },
+    {
+      "symbol": "AMD270219C00155000",
+      "ticker": "AMD",
+      "type": "CALL",
+      "expiration": "2027-02-19",
+      "strike": 155,
+      "bid": 4.91,
+      "ask": 5.23,
+      "iv": 0.55,
+      "volume": 4120,
+      "open_interest": 17300,
+      "delta": 0.3038,
+      "gamma": 0.012,
+      "theta": -0.0938,
+      "vega": 0.1859
+    },
+    {
+      "symbol": "NFLX270115P00875000",
+      "ticker": "NFLX",
+      "type": "PUT",
+      "expiration": "2027-01-15",
+      "strike": 875,
+      "bid": 8.43,
+      "ask": 9.07,
+      "iv": 0.31,
+      "volume": 820,
+      "open_interest": 3650,
+      "delta": -0.2113,
+      "gamma": 0.0041,
+      "theta": -0.439,
+      "vega": 0.6569
+    },
+    {
+      "symbol": "NFLX270129P00830000",
+      "ticker": "NFLX",
+      "type": "PUT",
+      "expiration": "2027-01-29",
+      "strike": 830,
+      "bid": 11.99,
+      "ask": 13.19,
+      "iv": 0.42,
+      "volume": 1150,
+      "open_interest": 4920,
+      "delta": null,
+      "gamma": null,
+      "theta": null,
+      "vega": null
+    },
+    {
+      "symbol": "NFLX270129C01020000",
+      "ticker": "NFLX",
+      "type": "CALL",
+      "expiration": "2027-01-29",
+      "strike": 1020,
+      "bid": 16.07,
+      "ask": 17.97,
+      "iv": 0.41,
+      "volume": 940,
+      "open_interest": 4110,
+      "delta": 0.2539,
+      "gamma": 0.0027,
+      "theta": -0.5553,
+      "vega": 0.9307
+    },
+    {
+      "symbol": "JPM270115P00235000",
+      "ticker": "JPM",
+      "type": "PUT",
+      "expiration": "2027-01-15",
+      "strike": 235,
+      "bid": 1.59,
+      "ask": 1.67,
+      "iv": 0.26,
+      "volume": 2760,
+      "open_interest": 11200,
+      "delta": -0.1833,
+      "gamma": 0.0167,
+      "theta": -0.0926,
+      "vega": 0.1616
+    },
+    {
+      "symbol": "JPM270219P00230000",
+      "ticker": "JPM",
+      "type": "PUT",
+      "expiration": "2027-02-19",
+      "strike": 230,
+      "bid": 2.22,
+      "ask": 2.36,
+      "iv": 0.23,
+      "volume": 1890,
+      "open_interest": 8400,
+      "delta": -0.1793,
+      "gamma": 0.0116,
+      "theta": -0.0488,
+      "vega": 0.2563
+    },
+    {
+      "symbol": "JPM270129C00262500",
+      "ticker": "JPM",
+      "type": "CALL",
+      "expiration": "2027-01-29",
+      "strike": 262.5,
+      "bid": 2.55,
+      "ask": 2.75,
+      "iv": 0.24,
+      "volume": 1620,
+      "open_interest": 6800,
+      "delta": 0.2469,
+      "gamma": 0.0169,
+      "theta": -0.0852,
+      "vega": 0.2457
+    },
+    {
+      "symbol": "SPY270115P00585000",
+      "ticker": "SPY",
+      "type": "PUT",
+      "expiration": "2027-01-15",
+      "strike": 585,
+      "bid": 2.22,
+      "ask": 2.26,
+      "iv": 0.145,
+      "volume": 28400,
+      "open_interest": 94200,
+      "delta": -0.1873,
+      "gamma": 0.0125,
+      "theta": -0.1215,
+      "vega": 0.3976
+    },
+    {
+      "symbol": "SPY270219P00575000",
+      "ticker": "SPY",
+      "type": "PUT",
+      "expiration": "2027-02-19",
+      "strike": 575,
+      "bid": 4.02,
+      "ask": 4.1,
+      "iv": 0.155,
+      "volume": 16200,
+      "open_interest": 68500,
+      "delta": -0.1932,
+      "gamma": 0.0074,
+      "theta": -0.0786,
+      "vega": 0.6521
+    },
+    {
+      "symbol": "SPY270129C00620000",
+      "ticker": "SPY",
+      "type": "CALL",
+      "expiration": "2027-01-29",
+      "strike": 620,
+      "bid": 4.04,
+      "ask": 4.12,
+      "iv": 0.132,
+      "volume": 19800,
+      "open_interest": 74100,
+      "delta": 0.2718,
+      "gamma": 0.0133,
+      "theta": -0.128,
+      "vega": 0.6271
+    },
+    {
+      "symbol": "QQQ270115P00505000",
+      "ticker": "QQQ",
+      "type": "PUT",
+      "expiration": "2027-01-15",
+      "strike": 505,
+      "bid": 2.68,
+      "ask": 2.74,
+      "iv": 0.195,
+      "volume": 21500,
+      "open_interest": 71800,
+      "delta": -0.1911,
+      "gamma": 0.0108,
+      "theta": -0.145,
+      "vega": 0.3508
+    },
+    {
+      "symbol": "QQQ270219P00495000",
+      "ticker": "QQQ",
+      "type": "PUT",
+      "expiration": "2027-02-19",
+      "strike": 495,
+      "bid": 4.94,
+      "ask": 5.08,
+      "iv": 0.205,
+      "volume": 12900,
+      "open_interest": 52400,
+      "delta": -0.2022,
+      "gamma": 0.0066,
+      "theta": -0.0937,
+      "vega": 0.5842
+    },
+    {
+      "symbol": "QQQ270219C00550000",
+      "ticker": "QQQ",
+      "type": "CALL",
+      "expiration": "2027-02-19",
+      "strike": 550,
+      "bid": 6.91,
+      "ask": 7.11,
+      "iv": 0.185,
+      "volume": 14100,
+      "open_interest": 48900,
+      "delta": 0.2991,
+      "gamma": 0.009,
+      "theta": -0.1319,
+      "vega": 0.7198
+    }
+  ]
+};
+  const SCHEMA_EXAMPLE_STR = "{\n  \"schema_version\": \"1.0\",\n  \"as_of\": \"2026-12-24\",\n  \"generated_at\": \"2026-12-24T21:50:00Z\",\n  \"source\": \"yfinance-github-actions\",\n  \"risk_free_rate\": 0.0425,\n  \"tickers\": {\n    \"NVDA\": {\n      \"name\": \"NVIDIA Corp.\",\n      \"sector\": \"Semiconductors\",\n      \"spot\": 146.8,\n      \"hv30\": 0.43,\n      \"iv_rank\": 46,\n      \"dividend_yield\": 0.0003,\n      \"earnings_date\": \"2027-02-24\",\n      \"earnings_session\": \"AMC\",\n      \"implied_move_pct\": 8.4,\n      \"straddle_est\": 12.33,\n      \"hist_moves\": [\n        {\n          \"quarter\": \"Q3 FY27\",\n          \"date\": \"2026-11-19\",\n          \"move_pct\": -3.8\n        }\n      ]\n    }\n  },\n  \"contracts\": [\n    {\n      \"symbol\": \"NVDA270115P00135000\",\n      \"ticker\": \"NVDA\",\n      \"type\": \"PUT\",\n      \"expiration\": \"2027-01-15\",\n      \"strike\": 135.0,\n      \"bid\": 2.4,\n      \"ask\": 2.48,\n      \"iv\": 0.5,\n      \"volume\": 6420,\n      \"open_interest\": 24100,\n      \"delta\": null,\n      \"gamma\": null,\n      \"theta\": null,\n      \"vega\": null\n    }\n  ]\n}";
+  const WORKFLOW_YAML_STR = "name: Update Options & Earnings Data\n\non:\n  schedule:\n    # Weekdays 22:15 UTC (after US equity close; adjust for DST if desired)\n    - cron: '15 22 * * 1-5'\n  workflow_dispatch:\n\npermissions:\n  contents: write\n\njobs:\n  update-data:\n    runs-on: ubuntu-latest\n    steps:\n      - name: Checkout repository\n        uses: actions/checkout@v4\n\n      - name: Set up Python\n        uses: actions/setup-python@v5\n        with:\n          python-version: '3.12'\n\n      - name: Install dependencies\n        run: pip install --no-cache-dir yfinance pandas numpy\n\n      - name: Run options exporter\n        run: python scripts/fetch_options.py\n\n      - name: Commit updated data.json\n        run: |\n          git config user.name \"github-actions[bot]\"\n          git config user.email \"41898282+github-actions[bot]@users.noreply.github.com\"\n          git add data.json\n          if git diff --cached --quiet; then\n            echo \"No changes to data.json.\"\n          else\n            git commit -m \"Update options data.json ($(date -u +'%Y-%m-%d %H:%M UTC'))\"\n            git push\n          fi\n";
+  const FETCH_PY_STR = "#!/usr/bin/env python3\n\"\"\"\nOptions & Earnings Screener \u2014 Automated yfinance Exporter\nNOTE: yfinance is an unofficial library and can break or hit rate limits.\nRun via GitHub Actions (see .github/workflows/update_options.yml) to commit\ndata.json into your GitHub Pages repo so the frontend loads ./data.json with zero CORS errors.\n\nDependencies: pip install yfinance pandas numpy\n\"\"\"\nfrom __future__ import annotations\n\nimport json\nimport math\nfrom datetime import date, datetime, timezone\nfrom pathlib import Path\n\nimport numpy as np\nimport pandas as pd\nimport yfinance as yf\n\nWATCHLIST = [\n    (\"NVDA\", \"Semiconductors\"),\n    (\"AAPL\", \"Technology\"),\n    (\"MSFT\", \"Technology\"),\n    (\"META\", \"Comm. Services\"),\n    (\"AMZN\", \"Consumer Disc.\"),\n    (\"TSLA\", \"Auto / EV\"),\n    (\"GOOGL\", \"Comm. Services\"),\n    (\"AMD\", \"Semiconductors\"),\n    (\"NFLX\", \"Comm. Services\"),\n    (\"JPM\", \"Financials\"),\n    (\"SPY\", \"Index ETF\"),\n    (\"QQQ\", \"Index ETF\"),\n]\n\nRISK_FREE_RATE = 0.0425  # Adjust periodically to ~3M US Treasury yield\nMIN_DTE = 10\nMAX_DTE = 65\nMAX_EXPIRATIONS_PER_TICKER = 3\nSTRIKE_BAND_PCT = 0.18   # Keep strikes within +/-18% of spot\nMIN_OPEN_INTEREST = 250\nOUTPUT_PATH = Path(\"data.json\")\n\n\ndef calc_hv30(closes: pd.Series) -> float | None:\n    if len(closes) < 31:\n        return None\n    log_ret = np.log(closes / closes.shift(1)).dropna().tail(30)\n    if len(log_ret) < 20:\n        return None\n    return round(float(log_ret.std(ddof=1) * math.sqrt(252)), 4)\n\n\ndef safe_float(val, default=None):\n    try:\n        f = float(val)\n        return None if (math.isnan(f) or math.isinf(f)) else f\n    except (TypeError, ValueError):\n        return default\n\n\ndef safe_int(val, default=0):\n    f = safe_float(val)\n    return default if f is None else int(round(f))\n\n\ndef get_next_earnings_and_history(tk: yf.Ticker, hist: pd.DataFrame, today: date):\n    next_date = None\n    hist_moves = []\n    try:\n        ed = tk.get_earnings_dates(limit=12)\n        if ed is not None and not ed.empty:\n            idx = pd.to_datetime(ed.index).tz_localize(None)\n            future = sorted(d.date() for d in idx if d.date() >= today)\n            if future:\n                next_date = future[0].isoformat()\n\n            past = sorted((d.date() for d in idx if d.date() < today), reverse=True)\n            close_idx = pd.to_datetime(hist.index).tz_localize(None)\n            close_map = pd.Series(hist[\"Close\"].values, index=close_idx.date)\n            dates_sorted = sorted(close_map.index)\n\n            for p_date in past:\n                if len(hist_moves) >= 4:\n                    break\n                # Approximate 1-session post-event reaction (next close vs prior close)\n                prior = [d for d in dates_sorted if d < p_date]\n                after = [d for d in dates_sorted if d >= p_date]\n                if prior and after:\n                    p0 = float(close_map[prior[-1]])\n                    p1 = float(close_map[after[0]])\n                    if len(after) > 1:\n                        # Use larger absolute move between day-0 and day+1 close (handles BMO vs AMC)\n                        m0 = (p1 / p0 - 1.0) * 100.0\n                        m1 = (float(close_map[after[1]]) / p1 - 1.0) * 100.0\n                        move = m1 if abs(m1) > abs(m0) else m0\n                    else:\n                        move = (p1 / p0 - 1.0) * 100.0\n                    q_num = (p_date.month - 1) // 3 + 1\n                    hist_moves.append({\n                        \"quarter\": f\"Q{q_num} {p_date.year}\",\n                        \"date\": p_date.isoformat(),\n                        \"move_pct\": round(move, 2),\n                    })\n    except Exception as exc:\n        print(f\"  [warn] earnings_dates unavailable: {exc}\")\n    return next_date, hist_moves\n\n\ndef estimate_implied_move(tk: yf.Ticker, spot: float, expirations: list[str], earnings_date: str | None):\n    if not earnings_date or not expirations:\n        return None, None\n    ed = date.fromisoformat(earnings_date)\n    eligible = [e for e in expirations if date.fromisoformat(e) >= ed]\n    if not eligible:\n        return None, None\n    target_exp = eligible[0]\n    try:\n        chain = tk.option_chain(target_exp)\n        calls, puts = chain.calls, chain.puts\n        if calls.empty or puts.empty:\n            return None, None\n        call_row = calls.iloc[(calls[\"strike\"] - spot).abs().argsort()[:1]].iloc[0]\n        put_row = puts.iloc[(puts[\"strike\"] - spot).abs().argsort()[:1]].iloc[0]\n        c_mid = ((safe_float(call_row[\"bid\"], 0) + safe_float(call_row[\"ask\"], 0)) / 2.0) or safe_float(call_row[\"lastPrice\"], 0)\n        p_mid = ((safe_float(put_row[\"bid\"], 0) + safe_float(put_row[\"ask\"], 0)) / 2.0) or safe_float(put_row[\"lastPrice\"], 0)\n        straddle = c_mid + p_mid\n        if straddle <= 0 or spot <= 0:\n            return None, None\n        # Standard ATM straddle * 0.85 rule-of-thumb adjustment for expected move\n        implied_pct = (straddle * 0.85 / spot) * 100.0\n        return round(implied_pct, 2), round(straddle, 2)\n    except Exception as exc:\n        print(f\"  [warn] straddle calc failed: {exc}\")\n        return None, None\n\n\ndef main():\n    today = date.today()\n    tickers_out: dict = {}\n    contracts_out: list = []\n\n    for symbol, sector in WATCHLIST:\n        print(f\"Fetching {symbol}...\")\n        try:\n            tk = yf.Ticker(symbol)\n            hist = tk.history(period=\"18mo\", auto_adjust=True)\n            if hist.empty:\n                print(f\"  [skip] empty history for {symbol}\")\n                continue\n            spot = round(float(hist[\"Close\"].iloc[-1]), 2)\n            hv30 = calc_hv30(hist[\"Close\"])\n\n            info = {}\n            try:\n                info = tk.fast_info or {}\n            except Exception:\n                info = {}\n\n            long_name = symbol\n            div_yield = 0.0\n            try:\n                full_info = tk.info or {}\n                long_name = full_info.get(\"shortName\") or full_info.get(\"longName\") or symbol\n                dy = safe_float(full_info.get(\"dividendYield\"), 0.0) or 0.0\n                # yfinance occasionally returns % (e.g. 0.44) vs decimal (0.0044)\n                div_yield = round(dy / 100.0 if dy > 0.15 else dy, 5)\n            except Exception:\n                pass\n\n            all_exps = list(tk.options or [])\n            next_earn, hist_moves = get_next_earnings_and_history(tk, hist, today)\n            imp_pct, straddle_est = estimate_implied_move(tk, spot, all_exps, next_earn)\n\n            tickers_out[symbol] = {\n                \"name\": long_name,\n                \"sector\": sector,\n                \"spot\": spot,\n                \"hv30\": hv30,\n                \"iv_rank\": None,  # Populate from historical IV store if tracked over time\n                \"dividend_yield\": div_yield,\n                \"earnings_date\": next_earn,\n                \"earnings_session\": None,\n                \"implied_move_pct\": imp_pct,\n                \"straddle_est\": straddle_est,\n                \"hist_moves\": hist_moves,\n            }\n\n            target_exps = [\n                e for e in all_exps\n                if MIN_DTE <= (date.fromisoformat(e) - today).days <= MAX_DTE\n            ][:MAX_EXPIRATIONS_PER_TICKER]\n\n            lo_k = spot * (1.0 - STRIKE_BAND_PCT)\n            hi_k = spot * (1.0 + STRIKE_BAND_PCT)\n\n            for exp in target_exps:\n                chain = tk.option_chain(exp)\n                for opt_type, df in ((\"PUT\", chain.puts), (\"CALL\", chain.calls)):\n                    if df.empty:\n                        continue\n                    sub = df[(df[\"strike\"] >= lo_k) & (df[\"strike\"] <= hi_k)].copy()\n                    for _, row in sub.iterrows():\n                        oi = safe_int(row.get(\"openInterest\"), 0)\n                        bid = safe_float(row.get(\"bid\"), 0.0) or 0.0\n                        ask = safe_float(row.get(\"ask\"), 0.0) or 0.0\n                        iv = safe_float(row.get(\"impliedVolatility\"))\n                        if oi < MIN_OPEN_INTEREST or ask <= 0 or iv is None or iv <= 0:\n                            continue\n                        contracts_out.append({\n                            \"symbol\": str(row.get(\"contractSymbol\", \"\")),\n                            \"ticker\": symbol,\n                            \"type\": opt_type,\n                            \"expiration\": exp,\n                            \"strike\": round(float(row[\"strike\"]), 2),\n                            \"bid\": round(bid, 2),\n                            \"ask\": round(ask, 2),\n                            \"iv\": round(iv, 4),\n                            \"volume\": safe_int(row.get(\"volume\"), 0),\n                            \"open_interest\": oi,\n                            # Leave Greeks null -> browser computes Black-Scholes Greeks automatically\n                            \"delta\": None,\n                            \"gamma\": None,\n                            \"theta\": None,\n                            \"vega\": None,\n                        })\n        except Exception as exc:\n            print(f\"  [error] {symbol}: {exc}\")\n\n    payload = {\n        \"schema_version\": \"1.0\",\n        \"as_of\": today.isoformat(),\n        \"generated_at\": datetime.now(timezone.utc).strftime(\"%Y-%m-%dT%H:%M:%SZ\"),\n        \"source\": \"yfinance-github-actions\",\n        \"risk_free_rate\": RISK_FREE_RATE,\n        \"tickers\": tickers_out,\n        \"contracts\": contracts_out,\n    }\n    OUTPUT_PATH.write_text(json.dumps(payload, indent=2), encoding=\"utf-8\")\n    print(f\"Saved {OUTPUT_PATH}: {len(tickers_out)} tickers, {len(contracts_out)} contracts.\")\n\n\nif __name__ == \"__main__\":\n    main()\n";
+
+  /* ==================== STATE ==================== */
+  const state = {
+    raw: null,
+    tickers: {},
+    contracts: [],
+    earningsRows: [],
+    filtered: [],
+    asOf: "2026-12-24",
+    sourceLabel: "DEMO SNAPSHOT",
+    isDemo: true,
+    riskFreeRate: 0.0425,
+    activeTab: "screener",
+    activePreset: "all",
+    presetOnlyPreEarn: false,
+    presetMinBuffer: null,
+    sortKey: "ann_yield_pct",
+    sortDir: "desc",
+    eSortKey: "days_to_earn",
+    eSortDir: "asc",
+    drawerMode: null,      // "contract" | "ticker" | null
+    drawerSymbol: null,
+    drawerTicker: null,
+    payoffStrategy: "short_put",
+    filters: {
+      search: "",
+      type: "ALL",
+      exp: "ALL",
+      dteMin: "",
+      dteMax: "",
+      deltaMin: "",
+      deltaMax: "",
+      minYield: "",
+      maxSpread: "",
+      minIvHv: "",
+      excludeEarn: false,
+    },
+  };
+
+  const PRESETS = {
+    short_put: {
+      // Wheel / cash-secured put per Ricky's notes: |delta| 0.10-0.20, ~30 DTE or longer, avoid earnings
+      type: "PUT", exp: "ALL", dteMin: "30", dteMax: "90",
+      deltaMin: "0.10", deltaMax: "0.20", minYield: "10", maxSpread: "12",
+      minIvHv: "", excludeEarn: true, onlyPreEarn: false, minBuffer: null,
+      sortKey: "ann_yield_pct", sortDir: "desc",
+    },
+    covered_call: {
+      // Covered call per Ricky's notes: 14-30 DTE, |delta| 0.10-0.20, avoid earnings
+      type: "CALL", exp: "ALL", dteMin: "14", dteMax: "30",
+      deltaMin: "0.10", deltaMax: "0.20", minYield: "8", maxSpread: "12",
+      minIvHv: "", excludeEarn: true, onlyPreEarn: false, minBuffer: null,
+      sortKey: "ann_yield_pct", sortDir: "desc",
+    },
+    earnings: {
+      // Limit to |delta| 0.20-0.80 so deep ITM / far OTM contracts (unreliable IV) do not top the list
+      // Near-the-money only (|delta| 0.35-0.65): ITM calls/puts carry little time value for an earnings play
+      type: "ALL", exp: "ALL", dteMin: "", dteMax: "60",
+      deltaMin: "0.35", deltaMax: "0.65", minYield: "", maxSpread: "15",
+      minIvHv: "", excludeEarn: false, onlyPreEarn: true, minBuffer: null,
+      sortKey: "iv_hv_ratio", sortDir: "desc",
+    },
+    rich_iv: {
+      // |delta| 0.10-0.35 keeps out far-OTM wings, where IV is inflated by skew and quotes are pennies
+      type: "ALL", exp: "ALL", dteMin: "", dteMax: "",
+      deltaMin: "0.10", deltaMax: "0.35", minYield: "", maxSpread: "15",
+      minIvHv: "1.15", excludeEarn: false, onlyPreEarn: false, minBuffer: 4.5,
+      sortKey: "iv_hv_ratio", sortDir: "desc",
+    },
+    all: {
+      type: "ALL", exp: "ALL", dteMin: "", dteMax: "",
+      deltaMin: "", deltaMax: "", minYield: "", maxSpread: "",
+      minIvHv: "", excludeEarn: false, onlyPreEarn: false, minBuffer: null,
+      sortKey: "ann_yield_pct", sortDir: "desc",
+    },
+  };
+
+  /* ==================== HELPERS ==================== */
+  const $ = (id) => document.getElementById(id);
+
+  function escHtml(val) {
+    return String(val ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function parseDateUTC(iso) {
+    if (!iso || typeof iso !== "string") return null;
+    const m = iso.match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if (!m) return null;
+    return Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+  }
+
+  function daysBetween(fromIso, toIso) {
+    const a = parseDateUTC(fromIso);
+    const b = parseDateUTC(toIso);
+    if (a === null || b === null) return null;
+    return Math.round((b - a) / 86400000);
+  }
+
+  function isFiniteNum(v) {
+    return typeof v === "number" && Number.isFinite(v);
+  }
+
+  function toNumOrNull(v) {
+    if (v === null || v === undefined || v === "") return null;
+    const n = Number(v);
+    return Number.isFinite(n) ? n : null;
+  }
+
+  function fmtNum(v, dp = 2, fallback = "—") {
+    return isFiniteNum(v) ? v.toFixed(dp) : fallback;
+  }
+
+  function fmtMoney(v, dp = 2, fallback = "—") {
+    if (!isFiniteNum(v)) return fallback;
+    return "$" + v.toLocaleString("en-US", { minimumFractionDigits: dp, maximumFractionDigits: dp });
+  }
+
+  function fmtSignedMoney(v, dp = 0) {
+    if (!isFiniteNum(v)) return "—";
+    const sign = v > 0 ? "+" : v < 0 ? "-" : "";
+    return sign + "$" + Math.abs(v).toLocaleString("en-US", { minimumFractionDigits: dp, maximumFractionDigits: dp });
+  }
+
+  function fmtPct(v, dp = 1, signed = false) {
+    if (!isFiniteNum(v)) return "—";
+    const s = signed && v > 0 ? "+" : "";
+    return s + v.toFixed(dp) + "%";
+  }
+
+  let toastTimer = null;
+  function showToast(msg, kind = "") {
+    const el = $("toast");
+    el.textContent = msg;
+    el.className = "toast" + (kind ? " " + kind : "");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.add("hidden"), 2600);
+  }
+
+  function copyText(text, successMsg = "Copied to clipboard") {
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(
+        () => showToast(successMsg, "ok"),
+        () => fallbackCopy(text, successMsg)
+      );
+    } else {
+      fallbackCopy(text, successMsg);
+    }
+  }
+
+  function fallbackCopy(text, successMsg) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand("copy");
+      showToast(successMsg, "ok");
+    } catch (_e) {
+      showToast("Copy failed — select manually", "err");
+    } finally {
+      document.body.removeChild(ta);
+    }
+  }
+
+  function downloadFile(filename, content, mime = "text/plain;charset=utf-8") {
+    const blob = new Blob([content], { type: mime });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  /* ==================== BLACK-SCHOLES ENGINE ==================== */
+  function normPDF(x) {
+    return Math.exp(-0.5 * x * x) / Math.sqrt(2 * Math.PI);
+  }
+
+  // Abramowitz & Stegun 26.2.17 approximation (max error ~7.5e-8)
+  function normCDF(x) {
+    const sign = x < 0 ? -1 : 1;
+    const absX = Math.abs(x) / Math.SQRT2;
+    const t = 1 / (1 + 0.3275911 * absX);
+    const a1 = 0.254829592, a2 = -0.284496736, a3 = 1.421413741;
+    const a4 = -1.453152027, a5 = 1.061405429;
+    const y = 1 - (((((a5 * t + a4) * t) + a3) * t + a2) * t + a1) * t * Math.exp(-absX * absX);
+    return 0.5 * (1 + sign * y);
+  }
+
+  function computeBSGreeks(spot, strike, dte, r, q, iv, optType) {
+    if (!(spot > 0 && strike > 0 && iv > 0)) {
+      return { delta: null, gamma: null, theta: null, vega: null };
+    }
+    const T = Math.max(dte ?? 1, 0.5) / 365;
+    const sqrtT = Math.sqrt(T);
+    const d1 = (Math.log(spot / strike) + (r - q + 0.5 * iv * iv) * T) / (iv * sqrtT);
+    const d2 = d1 - iv * sqrtT;
+    const discQ = Math.exp(-q * T);
+    const discR = Math.exp(-r * T);
+    const nd1 = normPDF(d1);
+
+    let delta, theta;
+    if (optType === "CALL") {
+      delta = discQ * normCDF(d1);
+      theta = (-(spot * discQ * nd1 * iv) / (2 * sqrtT)
+        - r * strike * discR * normCDF(d2)
+        + q * spot * discQ * normCDF(d1)) / 365;
+    } else {
+      delta = discQ * (normCDF(d1) - 1);
+      theta = (-(spot * discQ * nd1 * iv) / (2 * sqrtT)
+        + r * strike * discR * normCDF(-d2)
+        - q * spot * discQ * normCDF(-d1)) / 365;
+    }
+    const gamma = (discQ * nd1) / (spot * iv * sqrtT);
+    const vega = (spot * discQ * nd1 * sqrtT) / 100; // per +1% IV
+    return {
+      delta: Number(delta.toFixed(4)),
+      gamma: Number(gamma.toFixed(4)),
+      theta: Number(theta.toFixed(4)),
+      vega: Number(vega.toFixed(4)),
+    };
+  }
+
+  /* ==================== DATASET NORMALIZATION ==================== */
+  function loadDataset(payload, isDemo = false, customLabel = null) {
+    if (!payload || typeof payload !== "object") {
+      throw new Error("JSON root must be an object.");
+    }
+    if (!Array.isArray(payload.contracts) || payload.contracts.length === 0) {
+      throw new Error("Missing non-empty 'contracts' array.");
+    }
+
+    // Normalize tickers dict (supports object map or array)
+    const tkMap = {};
+    if (Array.isArray(payload.tickers)) {
+      payload.tickers.forEach((t) => {
+        if (t && t.ticker) tkMap[String(t.ticker).toUpperCase()] = t;
+      });
+    } else if (payload.tickers && typeof payload.tickers === "object") {
+      Object.entries(payload.tickers).forEach(([k, v]) => {
+        tkMap[String(k).toUpperCase()] = v || {};
+      });
+    }
+
+    const asOf = payload.as_of || new Date().toISOString().slice(0, 10);
+    const rfr = isFiniteNum(Number(payload.risk_free_rate)) ? Number(payload.risk_free_rate) : 0.0425;
+
+    const enrichedContracts = payload.contracts.map((c, idx) => {
+      const ticker = String(c.ticker || "").toUpperCase();
+      const tk = tkMap[ticker] || {};
+      const type = String(c.type || "PUT").toUpperCase() === "CALL" ? "CALL" : "PUT";
+      const spot = toNumOrNull(c.spot ?? tk.spot) ?? 0;
+      const strike = toNumOrNull(c.strike) ?? 0;
+      const bid = toNumOrNull(c.bid) ?? 0;
+      const ask = toNumOrNull(c.ask) ?? bid;
+      const mid = bid > 0 && ask > 0 ? (bid + ask) / 2 : (toNumOrNull(c.mid) ?? Math.max(bid, ask));
+      const spread = Math.max(0, ask - bid);
+      const spreadPct = mid > 0 ? (spread / mid) * 100 : 999;
+      const exp = String(c.expiration || "");
+      const dte = toNumOrNull(c.dte) ?? daysBetween(asOf, exp) ?? 0;
+      const iv = toNumOrNull(c.iv) ?? 0;
+      const hv30 = toNumOrNull(c.hv30 ?? tk.hv30);
+      const divYield = toNumOrNull(tk.dividend_yield) ?? 0;
+
+      // Greeks fallback check
+      const rawDelta = toNumOrNull(c.delta);
+      const rawGamma = toNumOrNull(c.gamma);
+      const rawTheta = toNumOrNull(c.theta);
+      const rawVega = toNumOrNull(c.vega);
+      const missingGreeks = (rawDelta === null || rawGamma === null || rawTheta === null || rawVega === null);
+      const bs = missingGreeks ? computeBSGreeks(spot, strike, dte, rfr, divYield, iv, type) : null;
+
+      const delta = rawDelta ?? (bs ? bs.delta : null);
+      const gamma = rawGamma ?? (bs ? bs.gamma : null);
+      const theta = rawTheta ?? (bs ? bs.theta : null);
+      const vega = rawVega ?? (bs ? bs.vega : null);
+
+      const intrinsic = type === "CALL" ? Math.max(0, spot - strike) : Math.max(0, strike - spot);
+      const extrinsic = Math.max(0, mid - intrinsic);
+      const moneyness = spot > 0 ? (type === "CALL" ? (spot - strike) / spot : (strike - spot) / spot) : 0;
+      const isDeepItm = moneyness > 0.05;
+
+      const effDte = Math.max(dte, 1);
+      let breakeven, cushionPct, upsideCapPct, annYieldPct;
+      if (type === "PUT") {
+        breakeven = strike - mid;
+        cushionPct = spot > 0 ? ((spot - breakeven) / spot) * 100 : null;
+        upsideCapPct = null;
+        annYieldPct = strike > 0 ? (extrinsic / strike) * (365 / effDte) * 100 : null;
+      } else {
+        breakeven = spot - mid; // Covered call breakeven
+        cushionPct = spot > 0 ? ((spot - breakeven) / spot) * 100 : null;
+        upsideCapPct = spot > 0 ? ((strike - spot) / spot) * 100 : null;
+        annYieldPct = spot > 0 ? (extrinsic / spot) * (365 / effDte) * 100 : null;
+      }
+
+      const ivHvRatio = (iv > 0 && hv30 && hv30 > 0) ? iv / hv30 : null;
+      const earnDate = tk.earnings_date || null;
+      const daysToEarn = earnDate ? daysBetween(asOf, earnDate) : null;
+      // AFTER-close report on date E: contracts expiring on E do not span it; BEFORE-open: expiry on E spans it.
+      const earnSess = String(tk.earnings_session || "").toUpperCase();
+      const earnBeforeExp = Boolean(
+        earnDate && daysToEarn !== null && daysToEarn >= 0 && exp &&
+        (earnSess.startsWith("AFTER") || earnSess === "AMC" ? earnDate < exp : earnDate <= exp)
+      );
+
+      return {
+        id: c.symbol || `${ticker}_${exp}_${type}_${strike}_${idx}`,
+        symbol: c.symbol || `${ticker} ${exp} ${strike}${type[0]}`,
+        ticker,
+        name: tk.name || ticker,
+        sector: tk.sector || "—",
+        spot,
+        type,
+        expiration: exp,
+        dte,
+        strike,
+        bid,
+        ask,
+        mid: Number(mid.toFixed(4)),
+        intrinsic: Number(intrinsic.toFixed(3)),
+        extrinsic: Number(extrinsic.toFixed(3)),
+        expiry_cycle: c.expiry_cycle || null,
+        is_deep_itm: isDeepItm,
+        spread: Number(spread.toFixed(4)),
+        spread_pct: Number(spreadPct.toFixed(2)),
+        iv,
+        hv30,
+        iv_rank: toNumOrNull(tk.iv_rank),
+        iv_hv_ratio: ivHvRatio !== null ? Number(ivHvRatio.toFixed(2)) : null,
+        dividend_yield: divYield,
+        delta,
+        gamma,
+        theta,
+        vega,
+        is_bs_greeks: missingGreeks,
+        breakeven: Number(breakeven.toFixed(2)),
+        cushion_pct: cushionPct !== null ? Number(cushionPct.toFixed(2)) : null,
+        upside_cap_pct: upsideCapPct !== null ? Number(upsideCapPct.toFixed(2)) : null,
+        ann_yield_pct: annYieldPct !== null ? Number(annYieldPct.toFixed(2)) : null,
+        volume: toNumOrNull(c.volume) ?? 0,
+        open_interest: toNumOrNull(c.open_interest) ?? 0,
+        earnings_date: earnDate,
+        earnings_session: tk.earnings_session || null,
+        days_to_earn: daysToEarn,
+        earn_before_exp: earnBeforeExp,
+      };
+    });
+
+    // Build Earnings Move Lab rows
+    const earningsRows = Object.entries(tkMap)
+      .filter(([, tk]) => tk && tk.earnings_date)
+      .map(([ticker, tk]) => {
+        const hist = Array.isArray(tk.hist_moves) ? tk.hist_moves : [];
+        const absMoves = hist.map((m) => Math.abs(Number(m.move_pct))).filter(Number.isFinite);
+        const avgHist = absMoves.length ? absMoves.reduce((a, b) => a + b, 0) / absMoves.length : null;
+        const maxHist = absMoves.length ? Math.max(...absMoves) : null;
+        const impPct = toNumOrNull(tk.implied_move_pct);
+        const spot = toNumOrNull(tk.spot) ?? 0;
+        const straddle = toNumOrNull(tk.straddle_est);
+        const impDollar = impPct !== null && spot > 0 ? spot * (impPct / 100) : null;
+        const ratio = (impPct !== null && avgHist && avgHist > 0) ? impPct / avgHist : null;
+        let verdict = "N/A";
+        if (ratio !== null) {
+          verdict = ratio >= 1.15 ? "RICH" : ratio < 0.90 ? "CHEAP" : "FAIR";
+        }
+        return {
+          ticker,
+          implied_move: tk.implied_move || null,
+          earnings_date_source: tk.earnings_date_source || "",
+          expiry_used: tk.implied_move ? tk.implied_move.post_expiry : null,
+          name: tk.name || ticker,
+          sector: tk.sector || "—",
+          spot,
+          hv30: toNumOrNull(tk.hv30),
+          iv_rank: toNumOrNull(tk.iv_rank),
+          earnings_date: String(tk.earnings_date),
+          earnings_session: tk.earnings_session || "",
+          days_to_earn: daysBetween(asOf, String(tk.earnings_date)),
+          implied_move_pct: impPct,
+          implied_dollar: impDollar,
+          straddle_est: straddle,
+          avg_hist_move_pct: avgHist,
+          max_hist_move_pct: maxHist,
+          move_ratio: ratio,
+          verdict,
+          hist_moves: hist,
+        };
+      });
+
+    state.raw = payload;
+    state.tickers = tkMap;
+    state.contracts = enrichedContracts;
+    state.earningsRows = earningsRows;
+    state.asOf = asOf;
+    state.riskFreeRate = rfr;
+    state.isDemo = isDemo;
+    state.sourceLabel = customLabel || (isDemo ? "DEMO SNAPSHOT" : (payload.source || "CUSTOM JSON").toUpperCase());
+
+    // Update topbar status
+    const badge = $("sourceBadge");
+    badge.className = "source-pill " + (isDemo ? "demo" : "live");
+    badge.innerHTML = `<span class="dot"></span><span>${escHtml(state.sourceLabel)} &middot; ${escHtml(payload.as_of_time || state.asOf)}</span>`;
+    $("demoNotice").classList.toggle("hidden", !isDemo);
+
+    // Populate expiration dropdown dynamically
+    const exps = [...new Set(enrichedContracts.map((c) => c.expiration).filter(Boolean))].sort();
+    const sel = $("fExp");
+    const prev = sel.value;
+    sel.innerHTML = `<option value="ALL">All Expirations (${exps.length})</option>` +
+      exps.map((e) => {
+        const d = daysBetween(asOf, e);
+        const cyc = (enrichedContracts.find((c) => c.expiration === e) || {}).expiry_cycle;
+        const tag = cyc === "MONTH" ? " · Monthly" : cyc === "WEEK" ? " · Weekly" : "";
+        return `<option value="${escHtml(e)}">${escHtml(e)} (${d ?? "?"}d)${tag}</option>`;
+      }).join("");
+    if (exps.includes(prev)) sel.value = prev;
+    else state.filters.exp = "ALL";
+
+    $("tabCountEarnings").textContent = String(earningsRows.length);
+    renderScreener();
+    renderEarnings();
+    if (state.drawerMode) closeDrawer();
+  }
+
+  /* ==================== SCREENER FILTERING & RENDERING ==================== */
+  function readFiltersFromUI() {
+    state.filters.search = $("fSearch").value.trim().toUpperCase();
+    state.filters.type = $("fType").value;
+    state.filters.exp = $("fExp").value;
+    state.filters.dteMin = $("fDteMin").value;
+    state.filters.dteMax = $("fDteMax").value;
+    state.filters.deltaMin = $("fDeltaMin").value;
+    state.filters.deltaMax = $("fDeltaMax").value;
+    state.filters.minYield = $("fMinYield").value;
+    state.filters.maxSpread = $("fMaxSpread").value;
+    state.filters.minIvHv = $("fMinIvHv").value;
+    state.filters.excludeEarn = $("fExcludeEarn").checked;
+  }
+
+  function writeFiltersToUI(f) {
+    $("fType").value = f.type ?? "ALL";
+    $("fExp").value = f.exp ?? "ALL";
+    $("fDteMin").value = f.dteMin ?? "";
+    $("fDteMax").value = f.dteMax ?? "";
+    $("fDeltaMin").value = f.deltaMin ?? "";
+    $("fDeltaMax").value = f.deltaMax ?? "";
+    $("fMinYield").value = f.minYield ?? "";
+    $("fMaxSpread").value = f.maxSpread ?? "";
+    $("fMinIvHv").value = f.minIvHv ?? "";
+    $("fExcludeEarn").checked = Boolean(f.excludeEarn);
+    readFiltersFromUI();
+  }
+
+  function applyPreset(name) {
+    const p = PRESETS[name] || PRESETS.all;
+    state.activePreset = name;
+    state.presetOnlyPreEarn = Boolean(p.onlyPreEarn);
+    state.presetMinBuffer = isFiniteNum(p.minBuffer) ? p.minBuffer : null;
+    state.sortKey = p.sortKey || "ann_yield_pct";
+    state.sortDir = p.sortDir || "desc";
+    $("fSearch").value = "";
+    writeFiltersToUI(p);
+    document.querySelectorAll("#presetRow .pill").forEach((el) => {
+      el.classList.toggle("active", el.dataset.preset === name);
+    });
+    renderScreener();
+  }
+
+  function getFilteredContracts() {
+    const f = state.filters;
+    const dteMin = toNumOrNull(f.dteMin);
+    const dteMax = toNumOrNull(f.dteMax);
+    const deltaMin = toNumOrNull(f.deltaMin);
+    const deltaMax = toNumOrNull(f.deltaMax);
+    const minYield = toNumOrNull(f.minYield);
+    const maxSpread = toNumOrNull(f.maxSpread);
+    const minIvHv = toNumOrNull(f.minIvHv);
+
+    return state.contracts.filter((c) => {
+      if (f.search) {
+        const hay = `${c.ticker} ${c.name} ${c.sector} ${c.symbol}`.toUpperCase();
+        if (!hay.includes(f.search)) return false;
+      }
+      if (f.type !== "ALL" && c.type !== f.type) return false;
+      if (f.exp !== "ALL" && c.expiration !== f.exp) return false;
+      if (dteMin !== null && c.dte < dteMin) return false;
+      if (dteMax !== null && c.dte > dteMax) return false;
+      const absD = isFiniteNum(c.delta) ? Math.abs(c.delta) : null;
+      if (deltaMin !== null && (absD === null || absD < deltaMin)) return false;
+      if (deltaMax !== null && (absD === null || absD > deltaMax)) return false;
+      if (minYield !== null && (!isFiniteNum(c.ann_yield_pct) || c.ann_yield_pct < minYield)) return false;
+      if (maxSpread !== null && c.spread_pct > maxSpread) return false;
+      if (minIvHv !== null && (!isFiniteNum(c.iv_hv_ratio) || c.iv_hv_ratio < minIvHv)) return false;
+      if (f.excludeEarn && c.earn_before_exp) return false;
+      if (state.presetOnlyPreEarn && !c.earn_before_exp) return false;
+      if (state.presetMinBuffer !== null) {
+        const buf = c.type === "PUT" ? c.cushion_pct : c.upside_cap_pct;
+        if (!isFiniteNum(buf) || buf < state.presetMinBuffer) return false;
+      }
+      return true;
+    });
+  }
+
+  function sortRows(rows, key, dir) {
+    const mul = dir === "asc" ? 1 : -1;
+    return rows.slice().sort((a, b) => {
+      const va = a[key], vb = b[key];
+      if (key === "days_to_earn") {
+        if (va === null && vb === null) return 0;
+        if (va === null) return 1;
+        if (vb === null) return -1;
+      }
+      if (va === null || va === undefined) return 1;
+      if (vb === null || vb === undefined) return -1;
+      if (typeof va === "string" || typeof vb === "string") {
+        return String(va).localeCompare(String(vb)) * mul;
+      }
+      return (va - vb) * mul;
+    });
+  }
+
+  function renderScreener() {
+    const rows = sortRows(getFilteredContracts(), state.sortKey, state.sortDir);
+    state.filtered = rows;
+
+    $("tabCountScreener").textContent = String(rows.length);
+    $("tableCountLabel").textContent = `${rows.length} / ${state.contracts.length} rows`;
+
+    // KPIs
+    const puts = rows.filter((r) => r.type === "PUT").length;
+    const calls = rows.length - puts;
+    const yields = rows.map((r) => r.ann_yield_pct).filter(isFiniteNum);
+    const avgYield = yields.length ? yields.reduce((a, b) => a + b, 0) / yields.length : null;
+    const maxYield = yields.length ? Math.max(...yields) : null;
+    const ivhvs = rows.map((r) => r.iv_hv_ratio).filter(isFiniteNum);
+    const avgIvHv = ivhvs.length ? ivhvs.reduce((a, b) => a + b, 0) / ivhvs.length : null;
+    const richCount = ivhvs.filter((x) => x >= 1.15).length;
+    const preEarn = rows.filter((r) => r.earn_before_exp).length;
+    const spreads = rows.map((r) => r.spread_pct).filter(isFiniteNum);
+    const avgSpread = spreads.length ? spreads.reduce((a, b) => a + b, 0) / spreads.length : null;
+    const bsCount = rows.filter((r) => r.is_bs_greeks).length;
+
+    $("kpiScreener").innerHTML = `
+      <div class="kpi accent-cyan">
+        <div class="kpi-label">Matching Contracts</div>
+        <div class="kpi-val">${rows.length}</div>
+        <div class="kpi-sub">${puts} PUT &middot; ${calls} CALL &middot; ${bsCount} BS-auto</div>
+      </div>
+      <div class="kpi accent-green">
+        <div class="kpi-label">Avg Ann. Yield %</div>
+        <div class="kpi-val">${avgYield !== null ? fmtPct(avgYield, 1) : "—"}</div>
+        <div class="kpi-sub">Max ${maxYield !== null ? fmtPct(maxYield, 1) : "—"} (cash-sec / static CC)</div>
+      </div>
+      <div class="kpi accent-amber">
+        <div class="kpi-label">Avg IV / HV Ratio</div>
+        <div class="kpi-val">${avgIvHv !== null ? avgIvHv.toFixed(2) + "x" : "—"}</div>
+        <div class="kpi-sub">${richCount} contracts &ge; 1.15x rich</div>
+      </div>
+      <div class="kpi accent-red">
+        <div class="kpi-label">Earnings-Exposed</div>
+        <div class="kpi-val">${preEarn}</div>
+        <div class="kpi-sub">Span report &middot; Avg spread ${avgSpread !== null ? fmtPct(avgSpread, 1) : "—"}</div>
+      </div>
+    `;
+
+    // Update header sort arrows
+    document.querySelectorAll("#screenerHead th").forEach((th) => {
+      const k = th.dataset.sort;
+      const base = th.textContent.replace(/[▲▼]/g, "").trim();
+      if (k === state.sortKey) {
+        th.classList.add("sorted");
+        th.innerHTML = `${escHtml(base)} <span class="sort-arrow">${state.sortDir === "asc" ? "▲" : "▼"}</span>`;
+      } else {
+        th.classList.remove("sorted");
+        th.textContent = base;
+      }
+    });
+
+    const tbody = $("screenerBody");
+    $("screenerEmpty").classList.toggle("hidden", rows.length > 0);
+    if (!rows.length) {
+      tbody.innerHTML = "";
+      return;
+    }
+
+    tbody.innerHTML = rows.map((r) => {
+      const spreadCls = r.spread_pct <= 5 ? "c-green" : r.spread_pct <= 10 ? "c-amber" : "c-red";
+      const ivhvCls = !isFiniteNum(r.iv_hv_ratio) ? "c-muted"
+        : r.iv_hv_ratio >= 1.25 ? "c-green" : r.iv_hv_ratio >= 1.0 ? "c-amber" : "c-muted";
+      const typeBadge = r.type === "PUT"
+        ? `<span class="badge b-put">PUT</span>`
+        : `<span class="badge b-call">CALL</span>`;
+      const bsBadge = r.is_bs_greeks ? `<span class="badge b-bs" title="Client-side Black-Scholes Greeks">BS</span>` : "";
+
+      let earnCell = `<span class="badge b-muted">ETF / N/A</span>`;
+      if (r.earnings_date) {
+        if (r.earn_before_exp) {
+          earnCell = `<span class="badge b-amber">PRE-EARN &middot; ${r.days_to_earn}d</span><div class="sub-line mono">${escHtml(r.earnings_date)}</div>`;
+        } else if (r.days_to_earn !== null && r.days_to_earn >= 0) {
+          earnCell = `<span class="badge b-green">SAFE &middot; ${r.days_to_earn}d</span><div class="sub-line mono">${escHtml(r.earnings_date)}</div>`;
+        } else {
+          earnCell = `<span class="badge b-muted">${escHtml(r.earnings_date)}</span>`;
+        }
+      }
+
+      const bufLine = r.type === "PUT"
+        ? `<span class="c-green">${fmtPct(r.cushion_pct, 1)} buf</span><div class="sub-line">BE ${fmtMoney(r.breakeven)}</div>`
+        : `<span class="c-cyan">${fmtPct(r.upside_cap_pct, 1, true)} cap</span><div class="sub-line">BE ${fmtMoney(r.breakeven)}</div>`;
+
+      return `<tr data-symbol="${escHtml(r.id)}">
+        <td>
+          <div class="ticker-cell">
+            <span class="ticker-sym">${escHtml(r.ticker)} <span class="c-muted" style="font-weight:500;">${fmtMoney(r.spot)}</span></span>
+            <span class="ticker-meta">${escHtml(r.sector)}</span>
+          </div>
+        </td>
+        <td>${typeBadge}</td>
+        <td class="mono">${escHtml(r.expiration)}<div class="sub-line">${r.dte}d DTE</div></td>
+        <td class="num">${fmtMoney(r.strike, r.strike % 1 === 0 ? 0 : 2)}</td>
+        <td class="num">
+          <strong>${fmtMoney(r.mid)}</strong>
+          <div class="sub-line">${fmtNum(r.bid)} / ${fmtNum(r.ask)}</div>
+        </td>
+        <td class="num ${spreadCls}"><strong>${fmtPct(r.spread_pct, 1)}</strong></td>
+        <td class="num">${fmtNum(r.delta, 3)}${bsBadge}</td>
+        <td class="num">${fmtPct(r.iv * 100, 1)}<div class="sub-line">HV ${r.hv30 ? fmtPct(r.hv30 * 100, 1) : "—"}</div></td>
+        <td class="num ${ivhvCls}"><strong>${r.iv_hv_ratio !== null ? r.iv_hv_ratio.toFixed(2) + "x" : "—"}</strong></td>
+        <td class="num c-green"><strong>${fmtPct(r.ann_yield_pct, 1)}</strong><div class="sub-line">TV ${fmtMoney(r.extrinsic)}${r.is_deep_itm ? ' · <span class="c-amber">deep ITM</span>' : ""}</div></td>
+        <td class="num">${bufLine}</td>
+        <td>${earnCell}</td>
+        <td class="num">${r.open_interest.toLocaleString("en-US")}<div class="sub-line">Vol ${r.volume.toLocaleString("en-US")}</div></td>
+      </tr>`;
+    }).join("");
+  }
+
+  /* ==================== CSV EXPORT ==================== */
+  function csvCell(v) {
+    const s = String(v ?? "");
+    return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+  }
+
+  function exportScreenerCsv() {
+    if (!state.filtered.length) {
+      showToast("No rows to export", "err");
+      return;
+    }
+    const headers = [
+      "symbol","ticker","sector","spot","type","expiration","dte","strike",
+      "bid","ask","mid","intrinsic","extrinsic","spread_pct","delta","gamma","theta","vega","greeks_source",
+      "iv_pct","hv30_pct","iv_hv_ratio","ann_yield_pct","breakeven","cushion_pct",
+      "upside_cap_pct","earnings_date","days_to_earn","earn_before_exp","open_interest","volume"
+    ];
+    const lines = [headers.join(",")];
+    state.filtered.forEach((r) => {
+      lines.push([
+        r.symbol, r.ticker, r.sector, r.spot.toFixed(2), r.type, r.expiration, r.dte, r.strike,
+        r.bid.toFixed(2), r.ask.toFixed(2), r.mid.toFixed(2), r.intrinsic.toFixed(2), r.extrinsic.toFixed(2), r.spread_pct.toFixed(2),
+        r.delta ?? "", r.gamma ?? "", r.theta ?? "", r.vega ?? "", r.is_bs_greeks ? "BS" : "SRC",
+        (r.iv * 100).toFixed(2), r.hv30 ? (r.hv30 * 100).toFixed(2) : "", r.iv_hv_ratio ?? "",
+        r.ann_yield_pct ?? "", r.breakeven.toFixed(2), r.cushion_pct ?? "",
+        r.upside_cap_pct ?? "", r.earnings_date ?? "", r.days_to_earn ?? "", r.earn_before_exp,
+        r.open_interest, r.volume
+      ].map(csvCell).join(","));
+    });
+    downloadFile(`options_screener_${state.asOf}.csv`, lines.join("\n"), "text/csv;charset=utf-8");
+    showToast(`Exported ${state.filtered.length} rows to CSV`, "ok");
+  }
+
+  /* ==================== EARNINGS MOVE LAB ==================== */
+  function expiryUsedHtml(r) {
+    const im = r.implied_move;
+    if (!im) return '<span class="c-muted">—</span>';
+    const post = `<div class="mono">${escHtml(im.post_expiry)} <span class="c-muted">(${im.post_dte}d)</span></div>`;
+    let sub;
+    if (im.method === "isolated") {
+      sub = `<div class="sub-line">vs pre ${escHtml(im.pre_expiry)} · event straddle ±${fmtNum(im.event_straddle_pct, 1)}%</div>`;
+    } else {
+      sub = `<div class="sub-line">post-earnings straddle only (±${fmtNum(im.post_straddle_move_pct, 1)}%)</div>`;
+    }
+    return post + sub;
+  }
+
+  function renderEarnings() {
+    const rows = sortRows(state.earningsRows, state.eSortKey, state.eSortDir);
+
+    const impVals = rows.map((r) => r.implied_move_pct).filter(isFiniteNum);
+    const histVals = rows.map((r) => r.avg_hist_move_pct).filter(isFiniteNum);
+    const richCnt = rows.filter((r) => r.verdict === "RICH").length;
+    const avgImp = impVals.length ? impVals.reduce((a, b) => a + b, 0) / impVals.length : null;
+    const avgHist = histVals.length ? histVals.reduce((a, b) => a + b, 0) / histVals.length : null;
+
+    $("kpiEarnings").innerHTML = `
+      <div class="kpi accent-cyan">
+        <div class="kpi-label">Upcoming Earnings</div>
+        <div class="kpi-val">${rows.length}</div>
+        <div class="kpi-sub">Tickers with scheduled dates</div>
+      </div>
+      <div class="kpi accent-amber">
+        <div class="kpi-label">Avg Implied Move</div>
+        <div class="kpi-val">${avgImp !== null ? "&plusmn;" + avgImp.toFixed(1) + "%" : "—"}</div>
+        <div class="kpi-sub">ATM straddle proxy</div>
+      </div>
+      <div class="kpi accent-green">
+        <div class="kpi-label">Avg 4Q |Hist Move|</div>
+        <div class="kpi-val">${avgHist !== null ? "&plusmn;" + avgHist.toFixed(1) + "%" : "—"}</div>
+        <div class="kpi-sub">Last 4 reported quarters</div>
+      </div>
+      <div class="kpi accent-red">
+        <div class="kpi-label">RICH Setups (&ge;1.15x)</div>
+        <div class="kpi-val">${richCnt}</div>
+        <div class="kpi-sub">Implied pricing above 4Q avg</div>
+      </div>
+    `;
+
+    // Update headers
+    document.querySelectorAll("#earningsHead th").forEach((th) => {
+      const k = th.dataset.esort;
+      if (!k) return;
+      const base = th.textContent.replace(/[▲▼]/g, "").trim();
+      if (k === state.eSortKey) {
+        th.classList.add("sorted");
+        th.innerHTML = `${escHtml(base)} <span class="sort-arrow">${state.eSortDir === "asc" ? "▲" : "▼"}</span>`;
+      } else {
+        th.classList.remove("sorted");
+        th.textContent = base;
+      }
+    });
+
+    renderEarningsSVG(rows);
+
+    const tbody = $("earningsBody");
+    if (!rows.length) {
+      tbody.innerHTML = `<tr><td colspan="12" style="text-align:center; padding:26px; color:var(--text-muted);">No tickers with upcoming earnings dates in loaded dataset.</td></tr>`;
+      return;
+    }
+
+    tbody.innerHTML = rows.map((r) => {
+      const vBadge = r.verdict === "RICH" ? `<span class="badge b-green">RICH</span>`
+        : r.verdict === "CHEAP" ? `<span class="badge b-cyan">CHEAP</span>`
+        : r.verdict === "FAIR" ? `<span class="badge b-amber">FAIR</span>`
+        : `<span class="badge b-muted">N/A</span>`;
+      const chips = (r.hist_moves || []).slice(0, 4).map((m) => {
+        const mv = Number(m.move_pct);
+        const cls = mv >= 0 ? "up" : "dn";
+        const s = mv >= 0 ? "+" : "";
+        return `<span class="q-chip ${cls}" title="${escHtml(m.quarter)} reported ${escHtml(m.date)} ${escHtml(m.session || "")}, reaction ${escHtml(m.reaction_date || m.date)}">${s}${mv.toFixed(1)}%</span>`;
+      }).join("");
+
+      return `<tr data-ticker="${escHtml(r.ticker)}">
+        <td>
+          <div class="ticker-cell">
+            <span class="ticker-sym">${escHtml(r.ticker)}</span>
+            <span class="ticker-meta">${escHtml(r.sector)}</span>
+          </div>
+        </td>
+        <td class="num">${fmtMoney(r.spot)}</td>
+        <td class="mono" title="${escHtml(r.earnings_date_source)}">${escHtml(r.earnings_date)} <span class="c-muted">${escHtml(r.earnings_session)}</span><div class="sub-line">${escHtml((r.earnings_date_source || "").startsWith("Yahoo") ? "date: Yahoo" : (r.earnings_date_source ? "date: Futu" : ""))}</div></td>
+        <td class="num">${r.days_to_earn !== null ? r.days_to_earn + "d" : "—"}</td>
+        <td class="num c-cyan"><strong>${r.implied_move_pct !== null ? "&plusmn;" + r.implied_move_pct.toFixed(1) + "%" : "—"}</strong><div class="sub-line">&plusmn;${fmtMoney(r.implied_dollar)}</div></td>
+        <td class="num c-amber"><strong>${r.avg_hist_move_pct !== null ? "&plusmn;" + r.avg_hist_move_pct.toFixed(1) + "%" : "—"}</strong></td>
+        <td class="num">${r.max_hist_move_pct !== null ? "&plusmn;" + r.max_hist_move_pct.toFixed(1) + "%" : "—"}</td>
+        <td class="num"><strong>${r.move_ratio !== null ? r.move_ratio.toFixed(2) + "x" : "—"}</strong></td>
+        <td>${vBadge}</td>
+        <td class="num">${fmtMoney(r.straddle_est)}</td>
+        <td>${expiryUsedHtml(r)}</td>
+        <td class="num">${r.iv_rank !== null ? r.iv_rank : "—"}</td>
+        <td><div class="q-chips">${chips || '<span class="c-muted">—</span>'}</div></td>
+      </tr>`;
+    }).join("");
+  }
+
+  function renderEarningsSVG(rows) {
+    const wrap = $("earningsChartWrap");
+    if (!rows.length) {
+      wrap.innerHTML = `<div class="empty-state">No earnings data available to chart.</div>`;
+      return;
+    }
+    const chartRows = rows.slice().sort((a, b) => (b.implied_move_pct ?? 0) - (a.implied_move_pct ?? 0));
+    const maxVal = Math.max(
+      4,
+      ...chartRows.map((r) => Math.max(r.implied_move_pct ?? 0, r.avg_hist_move_pct ?? 0))
+    );
+    const axisMax = Math.ceil(maxVal / 2) * 2 + 1;
+
+    const W = 920;
+    const padL = 104, padR = 112, padT = 18, padB = 34;
+    const rowH = 38;
+    const H = padT + padB + chartRows.length * rowH;
+    const plotW = W - padL - padR;
+    const xScale = (v) => padL + (Math.max(0, v) / axisMax) * plotW;
+
+    const ticks = [];
+    const step = axisMax <= 16 ? 2 : 4;
+    for (let t = 0; t <= axisMax; t += step) ticks.push(t);
+
+    const gridSvg = ticks.map((t) => {
+      const x = xScale(t).toFixed(1);
+      return `<line x1="${x}" y1="${padT}" x2="${x}" y2="${H - padB}" stroke="#1c2a3c" stroke-dasharray="${t === 0 ? "" : "3,3"}" />
+              <text x="${x}" y="${H - padB + 16}" fill="#6b809c" font-size="11" font-family="ui-monospace, monospace" text-anchor="middle">${t}%</text>`;
+    }).join("");
+
+    const barsSvg = chartRows.map((r, i) => {
+      const y0 = padT + i * rowH;
+      const imp = r.implied_move_pct ?? 0;
+      const hist = r.avg_hist_move_pct ?? 0;
+      const impW = Math.max(0, xScale(imp) - padL);
+      const histW = Math.max(0, xScale(hist) - padL);
+      const ratioTxt = r.move_ratio !== null ? r.move_ratio.toFixed(2) + "x" : "—";
+      const ratioColor = r.verdict === "RICH" ? "#34d399" : r.verdict === "CHEAP" ? "#38bdf8" : "#fbbf24";
+      return `<g class="earn-group" data-ticker="${escHtml(r.ticker)}" style="cursor:pointer;">
+        <rect x="0" y="${y0}" width="${W}" height="${rowH - 2}" fill="transparent" class="hover-band" />
+        <text x="${padL - 10}" y="${y0 + 16}" fill="#e6edf6" font-size="12" font-weight="700" font-family="ui-monospace, monospace" text-anchor="end">${escHtml(r.ticker)}</text>
+        <text x="${padL - 10}" y="${y0 + 29}" fill="#647892" font-size="10" font-family="ui-monospace, monospace" text-anchor="end">${escHtml(r.earnings_date.slice(5))} (${r.days_to_earn ?? "?"}d)</text>
+        <rect x="${padL}" y="${y0 + 6}" width="${impW.toFixed(1)}" height="11" rx="3" fill="#38bdf8" opacity="0.92" />
+        <text x="${(padL + impW + 5).toFixed(1)}" y="${y0 + 15}" fill="#7dd3fc" font-size="10.5" font-family="ui-monospace, monospace">${imp.toFixed(1)}%</text>
+        <rect x="${padL}" y="${y0 + 20}" width="${histW.toFixed(1)}" height="11" rx="3" fill="#f59e0b" opacity="0.88" />
+        <text x="${(padL + histW + 5).toFixed(1)}" y="${y0 + 29}" fill="#fcd34d" font-size="10.5" font-family="ui-monospace, monospace">${hist.toFixed(1)}%</text>
+        <text x="${W - 14}" y="${y0 + 22}" fill="${ratioColor}" font-size="11.5" font-weight="700" font-family="ui-monospace, monospace" text-anchor="end">${ratioTxt} ${r.verdict !== "N/A" ? r.verdict : ""}</text>
+      </g>`;
+    }).join("");
+
+    wrap.innerHTML = `<svg viewBox="0 0 ${W} ${H}" style="width:100%; min-width:640px; height:auto; display:block;">
+      ${gridSvg}
+      <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${H - padB}" stroke="#334865" />
+      ${barsSvg}
+    </svg>`;
+
+    const tip = $("earningsTooltip");
+    wrap.querySelectorAll(".earn-group").forEach((g) => {
+      const tk = g.dataset.ticker;
+      const row = chartRows.find((r) => r.ticker === tk);
+      if (!row) return;
+      g.addEventListener("mouseenter", () => {
+        const hb = g.querySelector(".hover-band");
+        if (hb) hb.setAttribute("fill", "rgba(56,189,248,0.06)");
+        tip.innerHTML = `
+          <div style="font-family:var(--mono); font-weight:700; margin-bottom:4px;">${escHtml(row.ticker)} &middot; ${escHtml(row.earnings_date)} ${escHtml(row.earnings_session)}</div>
+          <div>Implied Move: <span class="mono c-cyan">&plusmn;${fmtNum(row.implied_move_pct, 1)}%</span> (${fmtMoney(row.implied_dollar)})</div>
+          <div>4Q Avg |Hist|: <span class="mono c-amber">&plusmn;${fmtNum(row.avg_hist_move_pct, 1)}%</span> (Max &plusmn;${fmtNum(row.max_hist_move_pct, 1)}%)</div>
+          <div>Ratio: <span class="mono"><strong>${row.move_ratio !== null ? row.move_ratio.toFixed(2) + "x" : "—"}</strong></span> (${row.verdict})</div>
+          <div style="color:var(--text-muted); margin-top:4px; font-size:10.5px;">Click to open ticker details</div>
+        `;
+        tip.classList.remove("hidden");
+      });
+      g.addEventListener("mousemove", (e) => {
+        tip.style.left = Math.min(window.innerWidth - 270, e.clientX + 14) + "px";
+        tip.style.top = Math.min(window.innerHeight - 130, e.clientY + 14) + "px";
+      });
+      g.addEventListener("mouseleave", () => {
+        const hb = g.querySelector(".hover-band");
+        if (hb) hb.setAttribute("fill", "transparent");
+        tip.classList.add("hidden");
+      });
+      g.addEventListener("click", () => {
+        tip.classList.add("hidden");
+        openTickerDrawer(tk);
+      });
+    });
+  }
+
+  /* ==================== DRAWER (CONTRACT & TICKER MODES) ==================== */
+  function openDrawerShell() {
+    $("drawerBackdrop").classList.remove("hidden");
+    $("drawer").classList.remove("hidden");
+    $("drawer").setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeDrawer() {
+    $("drawerBackdrop").classList.add("hidden");
+    $("drawer").classList.add("hidden");
+    $("drawer").setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+    state.drawerMode = null;
+    state.drawerSymbol = null;
+    state.drawerTicker = null;
+  }
+
+  function buildEarningsHistoryHtml(ticker) {
+    const tk = state.tickers[ticker];
+    if (!tk || !tk.earnings_date) {
+      return `<div class="stat-box" style="color:var(--text-dim);">No scheduled earnings (ETF or date unavailable).</div>`;
+    }
+    const hist = Array.isArray(tk.hist_moves) ? tk.hist_moves : [];
+    const absMoves = hist.map((m) => Math.abs(Number(m.move_pct))).filter(Number.isFinite);
+    const avg = absMoves.length ? absMoves.reduce((a, b) => a + b, 0) / absMoves.length : null;
+    const maxAbs = Math.max(4, ...absMoves, tk.implied_move_pct ?? 0);
+
+    const bars = hist.map((m) => {
+      const mv = Number(m.move_pct);
+      const w = Math.min(100, (Math.abs(mv) / maxAbs) * 100);
+      const color = mv >= 0 ? "#10b981" : "#f43f5e";
+      const s = mv >= 0 ? "+" : "";
+      return `<div style="display:grid; grid-template-columns: 74px 78px 1fr 56px; gap:8px; align-items:center; margin-bottom:6px; font-size:11.5px;">
+        <span class="mono c-muted">${escHtml(m.quarter)}</span>
+        <span class="mono c-muted">${escHtml(m.date)}</span>
+        <div style="height:10px; background:#080d14; border:1px solid var(--border); border-radius:4px; overflow:hidden;">
+          <div style="width:${w.toFixed(1)}%; height:100%; background:${color};"></div>
+        </div>
+        <span class="num" style="color:${color}; font-weight:700;">${s}${mv.toFixed(1)}%</span>
+      </div>`;
+    }).join("");
+
+    return `
+      <div class="stat-box" style="margin-bottom:8px; display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+        <div>
+          <span class="k">Next Earnings</span>
+          <div class="v">${escHtml(tk.earnings_date)} <span class="c-muted" style="font-size:11px;">${escHtml(tk.earnings_session || "")}</span></div>
+        </div>
+        <div style="text-align:right;">
+          <span class="k">Implied vs 4Q Avg</span>
+          <div class="v" style="font-size:12px;">
+            <span class="c-cyan">&plusmn;${fmtNum(tk.implied_move_pct, 1)}%</span>
+            <span class="c-muted"> / </span>
+            <span class="c-amber">&plusmn;${fmtNum(avg, 1)}%</span>
+          </div>
+        </div>
+      </div>
+      ${bars || '<div class="c-muted">No historical quarterly moves supplied.</div>'}
+    `;
+  }
+
+  function calcPayoff(strat, sT, spot, strike, mid) {
+    const intrinsicCall = Math.max(0, sT - strike);
+    const intrinsicPut = Math.max(0, strike - sT);
+    if (strat === "short_put") return 100 * (mid - intrinsicPut);
+    if (strat === "long_put") return 100 * (intrinsicPut - mid);
+    if (strat === "covered_call") return 100 * ((sT - spot) + mid - intrinsicCall);
+    if (strat === "short_call") return 100 * (mid - intrinsicCall);
+    if (strat === "long_call") return 100 * (intrinsicCall - mid);
+    return 0;
+  }
+
+  function stratMeta(strat, c) {
+    const s0 = c.spot, k = c.strike, m = c.mid;
+    if (strat === "short_put") {
+      return {
+        label: "Short Put (Cash-Secured)",
+        capital: 100 * k,
+        be: k - m,
+        maxProfit: fmtSignedMoney(100 * m),
+        maxLoss: fmtSignedMoney(-100 * (k - m)),
+      };
+    }
+    if (strat === "long_put") {
+      return {
+        label: "Long Put",
+        capital: 100 * m,
+        be: k - m,
+        maxProfit: fmtSignedMoney(100 * (k - m)) + " (at $0)",
+        maxLoss: fmtSignedMoney(-100 * m),
+      };
+    }
+    if (strat === "covered_call") {
+      return {
+        label: "Covered Call (100 sh + Short Call)",
+        capital: 100 * (s0 - m),
+        be: s0 - m,
+        maxProfit: fmtSignedMoney(100 * ((k - s0) + m)),
+        maxLoss: fmtSignedMoney(-100 * (s0 - m)),
+      };
+    }
+    if (strat === "short_call") {
+      return {
+        label: "Short Call (Uncovered · ~20% proxy margin)",
+        capital: 100 * s0 * 0.20,
+        be: k + m,
+        maxProfit: fmtSignedMoney(100 * m),
+        maxLoss: "Unlimited",
+      };
+    }
+    return {
+      label: "Long Call",
+      capital: 100 * m,
+      be: k + m,
+      maxProfit: "Unlimited",
+      maxLoss: fmtSignedMoney(-100 * m),
+    };
+  }
+
+  function renderPayoffChart(c, strat) {
+    const host = $("payoffHost");
+    const readout = $("payoffReadout");
+    if (!host || !readout) return;
+
+    const meta = stratMeta(strat, c);
+    const minRef = Math.min(c.spot, c.strike, meta.be);
+    const maxRef = Math.max(c.spot, c.strike, meta.be);
+    const span = Math.max(maxRef - minRef, c.spot * 0.14);
+    const pMin = Math.max(0.01, minRef - span * 0.85);
+    const pMax = maxRef + span * 0.85;
+
+    const steps = 140;
+    const pts = [];
+    let yMin = 0, yMax = 0;
+    for (let i = 0; i <= steps; i++) {
+      const px = pMin + (pMax - pMin) * (i / steps);
+      const pnl = calcPayoff(strat, px, c.spot, c.strike, c.mid);
+      pts.push({ px, pnl });
+      if (pnl < yMin) yMin = pnl;
+      if (pnl > yMax) yMax = pnl;
+    }
+    const yPad = Math.max((yMax - yMin) * 0.14, 60);
+    const domYMin = yMin - yPad;
+    const domYMax = yMax + yPad;
+
+    const W = 500, H = 220;
+    const padL = 56, padR = 16, padT = 18, padB = 30;
+    const plotW = W - padL - padR;
+    const plotH = H - padT - padB;
+    const sx = (p) => padL + ((p - pMin) / (pMax - pMin)) * plotW;
+    const sy = (y) => padT + (1 - (y - domYMin) / (domYMax - domYMin)) * plotH;
+    const y0 = sy(0);
+
+    const lineD = pts.map((p, idx) => `${idx === 0 ? "M" : "L"}${sx(p.px).toFixed(1)},${sy(p.pnl).toFixed(1)}`).join(" ");
+    const areaD = lineD + ` L${sx(pMax).toFixed(1)},${y0.toFixed(1)} L${sx(pMin).toFixed(1)},${y0.toFixed(1)} Z`;
+
+    const clipId = "pf_" + strat;
+    const xTicks = 5;
+    let xGrid = "";
+    for (let i = 0; i <= xTicks; i++) {
+      const val = pMin + (pMax - pMin) * (i / xTicks);
+      const x = sx(val).toFixed(1);
+      xGrid += `<line x1="${x}" y1="${padT}" x2="${x}" y2="${H - padB}" stroke="#182436" stroke-dasharray="2,3" />
+                <text x="${x}" y="${H - 10}" fill="#6b809c" font-size="10" font-family="ui-monospace, monospace" text-anchor="middle">$${val.toFixed(0)}</text>`;
+    }
+    const yTicks = [domYMin + yPad * 0.4, 0, domYMax - yPad * 0.4];
+    const yGrid = yTicks.map((val) => {
+      const y = sy(val).toFixed(1);
+      return `<text x="${padL - 6}" y="${(Number(y) + 3).toFixed(1)}" fill="${val === 0 ? "#94a6be" : "#6b809c"}" font-size="9.5" font-family="ui-monospace, monospace" text-anchor="end">${fmtSignedMoney(val, 0)}</text>`;
+    }).join("");
+
+    const marker = (px, label, color, dy) => {
+      if (px < pMin || px > pMax) return "";
+      const x = sx(px).toFixed(1);
+      return `<line x1="${x}" y1="${padT}" x2="${x}" y2="${H - padB}" stroke="${color}" stroke-dasharray="4,3" opacity="0.85" />
+              <text x="${x}" y="${dy}" fill="${color}" font-size="9.5" font-weight="700" font-family="ui-monospace, monospace" text-anchor="middle">${label}</text>`;
+    };
+
+    host.innerHTML = `<svg id="payoffSvg" viewBox="0 0 ${W} ${H}" style="width:100%; height:auto; display:block; cursor:crosshair; touch-action:none;">
+      <defs>
+        <clipPath id="${clipId}_pos"><rect x="${padL}" y="${padT}" width="${plotW}" height="${Math.max(0, y0 - padT).toFixed(1)}" /></clipPath>
+        <clipPath id="${clipId}_neg"><rect x="${padL}" y="${y0.toFixed(1)}" width="${plotW}" height="${Math.max(0, H - padB - y0).toFixed(1)}" /></clipPath>
+      </defs>
+      ${xGrid}
+      ${yGrid}
+      <line x1="${padL}" y1="${y0.toFixed(1)}" x2="${W - padR}" y2="${y0.toFixed(1)}" stroke="#475f80" stroke-width="1.2" />
+      <path d="${areaD}" fill="rgba(16,185,129,0.22)" clip-path="url(#${clipId}_pos)" />
+      <path d="${areaD}" fill="rgba(244,63,94,0.22)" clip-path="url(#${clipId}_neg)" />
+      <path d="${lineD}" fill="none" stroke="#10b981" stroke-width="2.1" clip-path="url(#${clipId}_pos)" />
+      <path d="${lineD}" fill="none" stroke="#f43f5e" stroke-width="2.1" clip-path="url(#${clipId}_neg)" />
+      ${marker(c.spot, "SPOT", "#38bdf8", 11)}
+      ${marker(c.strike, "STRIKE", "#f59e0b", 11)}
+      ${marker(meta.be, "BE", "#e2e8f0", H - padB - 4)}
+      <g id="pfCursor" class="hidden">
+        <line id="pfCursorLine" x1="0" y1="${padT}" x2="0" y2="${H - padB}" stroke="#94a6be" stroke-width="1" stroke-dasharray="2,2" />
+        <circle id="pfCursorDot" cx="0" cy="0" r="4" fill="#38bdf8" stroke="#080d14" stroke-width="1.5" />
+      </g>
+    </svg>
+    <div style="display:flex; justify-content:space-between; font-size:10.5px; color:var(--text-muted); margin-top:4px; gap:8px; flex-wrap:wrap;">
+      <span>Max Profit: <strong class="c-green mono">${meta.maxProfit}</strong></span>
+      <span>Max Loss: <strong class="c-red mono">${meta.maxLoss}</strong></span>
+      <span>BE: <strong class="mono" style="color:var(--text);">${fmtMoney(meta.be)}</strong></span>
+    </div>`;
+
+    const setReadout = (px) => {
+      const pnl = calcPayoff(strat, px, c.spot, c.strike, c.mid);
+      const pctMove = c.spot > 0 ? ((px - c.spot) / c.spot) * 100 : 0;
+      const roc = meta.capital > 0 ? (pnl / meta.capital) * 100 : 0;
+      const pCls = pnl >= 0 ? "c-green" : "c-red";
+      readout.innerHTML = `
+        <span>Exp Price: <strong style="color:var(--text);">${fmtMoney(px)}</strong> (${fmtPct(pctMove, 1, true)})</span>
+        <span>P&amp;L (1 ct): <strong class="${pCls}">${fmtSignedMoney(pnl, 0)}</strong> (${fmtPct(roc, 1, true)} on cap)</span>
+      `;
+    };
+    setReadout(c.spot);
+
+    const svg = $("payoffSvg");
+    const cur = $("pfCursor");
+    const curLine = $("pfCursorLine");
+    const curDot = $("pfCursorDot");
+
+    const updateFromClientX = (clientX) => {
+      const rect = svg.getBoundingClientRect();
+      const vx = ((clientX - rect.left) / rect.width) * W;
+      const clampedX = Math.max(padL, Math.min(W - padR, vx));
+      const px = pMin + ((clampedX - padL) / plotW) * (pMax - pMin);
+      const pnl = calcPayoff(strat, px, c.spot, c.strike, c.mid);
+      const py = Math.max(padT, Math.min(H - padB, sy(pnl)));
+      cur.classList.remove("hidden");
+      curLine.setAttribute("x1", clampedX.toFixed(1));
+      curLine.setAttribute("x2", clampedX.toFixed(1));
+      curDot.setAttribute("cx", clampedX.toFixed(1));
+      curDot.setAttribute("cy", py.toFixed(1));
+      curDot.setAttribute("fill", pnl >= 0 ? "#10b981" : "#f43f5e");
+      setReadout(px);
+    };
+
+    svg.addEventListener("mousemove", (e) => updateFromClientX(e.clientX));
+    svg.addEventListener("touchmove", (e) => {
+      if (e.touches && e.touches[0]) updateFromClientX(e.touches[0].clientX);
+    }, { passive: true });
+    svg.addEventListener("mouseleave", () => {
+      cur.classList.add("hidden");
+      setReadout(c.spot);
+    });
+  }
+
+  function openContractDrawer(symbolId) {
+    const c = state.contracts.find((x) => x.id === symbolId);
+    if (!c) return;
+    state.drawerMode = "contract";
+    state.drawerSymbol = symbolId;
+    state.payoffStrategy = c.type === "PUT" ? "short_put" : "covered_call";
+
+    $("drawerTitle").textContent = `${c.ticker} ${c.expiration} $${c.strike} ${c.type}`;
+    $("drawerSubtitle").textContent = `${c.name} · ${c.sector} · OCC: ${c.symbol} · Spot ${fmtMoney(c.spot)}`;
+    $("drawerBadges").innerHTML = `
+      <span class="badge ${c.type === "PUT" ? "b-put" : "b-call"}">${c.type}</span>
+      <span class="badge b-cyan">${c.dte}d DTE</span>
+      ${c.is_bs_greeks ? '<span class="badge b-bs">BS MODEL GREEKS</span>' : '<span class="badge b-src">SOURCE GREEKS</span>'}
+      ${c.earn_before_exp ? `<span class="badge b-amber">PRE-EARN (${c.days_to_earn}d)</span>` : c.earnings_date ? `<span class="badge b-green">SAFE vs EARN</span>` : ""}
+    `;
+
+    const strats = c.type === "PUT"
+      ? [["short_put", "Short Put"], ["long_put", "Long Put"]]
+      : [["covered_call", "Covered Call"], ["long_call", "Long Call"]];
+
+    const toggleHtml = strats.map(([k, lbl]) =>
+      `<button class="strat-btn ${state.payoffStrategy === k ? "active" : ""}" data-strat="${k}" type="button">${lbl}</button>`
+    ).join("");
+
+    const collateral = c.type === "PUT" ? c.strike * 100 : c.spot * 100;
+    const ifCalledPct = c.type === "CALL" && c.spot > 0
+      ? (((c.strike - c.spot + c.mid) / c.spot) * (365 / Math.max(c.dte, 1)) * 100)
+      : null;
+
+    $("drawerBody").innerHTML = `
+      <div class="drawer-section">
+        <div class="drawer-section-title">
+          <span>Expiration P&amp;L Payoff (1 Contract)</span>
+          <div id="stratToggle" class="strat-toggle">${toggleHtml}</div>
+        </div>
+        <div class="payoff-card">
+          <div id="payoffReadout" class="payoff-readout"></div>
+          <div id="payoffHost"></div>
+        </div>
+      </div>
+
+      <div class="drawer-section">
+        <div class="drawer-section-title">
+          <span>Pricing &amp; Yield Metrics</span>
+          <span class="mono" style="font-size:10px;">r=${(state.riskFreeRate * 100).toFixed(2)}% &middot; q=${(c.dividend_yield * 100).toFixed(2)}%</span>
+        </div>
+        <div class="metrics-grid">
+          <div class="stat-box"><div class="k">Bid / Ask</div><div class="v">${fmtNum(c.bid)} / ${fmtNum(c.ask)}</div></div>
+          <div class="stat-box"><div class="k">Mid Price</div><div class="v c-cyan">${fmtMoney(c.mid)}</div></div>
+          <div class="stat-box"><div class="k">Spread %</div><div class="v ${c.spread_pct <= 5 ? "c-green" : c.spread_pct <= 10 ? "c-amber" : "c-red"}">${fmtPct(c.spread_pct, 1)}</div></div>
+          <div class="stat-box"><div class="k">Breakeven</div><div class="v">${fmtMoney(c.breakeven)}</div></div>
+          <div class="stat-box"><div class="k">${c.type === "PUT" ? "Downside Buffer" : "Upside to Strike"}</div><div class="v c-green">${c.type === "PUT" ? fmtPct(c.cushion_pct, 1) : fmtPct(c.upside_cap_pct, 1, true)}</div></div>
+          <div class="stat-box"><div class="k">Ann. Yield %</div><div class="v c-green">${fmtPct(c.ann_yield_pct, 1)}</div></div>
+          <div class="stat-box"><div class="k">IV / HV30</div><div class="v">${fmtPct(c.iv * 100, 1)} / ${c.hv30 ? fmtPct(c.hv30 * 100, 1) : "—"}</div></div>
+          <div class="stat-box"><div class="k">IV / HV Ratio</div><div class="v c-amber">${c.iv_hv_ratio !== null ? c.iv_hv_ratio.toFixed(2) + "x" : "—"}</div></div>
+          <div class="stat-box"><div class="k">Collateral (1 ct)</div><div class="v">${fmtMoney(collateral, 0)}</div></div>
+          <div class="stat-box"><div class="k">Open Interest</div><div class="v">${c.open_interest.toLocaleString("en-US")}</div></div>
+          <div class="stat-box"><div class="k">Volume</div><div class="v">${c.volume.toLocaleString("en-US")}</div></div>
+          <div class="stat-box"><div class="k">${c.type === "CALL" ? "If-Called Ann." : "IV Rank"}</div><div class="v">${c.type === "CALL" ? fmtPct(ifCalledPct, 1) : (c.iv_rank ?? "—")}</div></div>
+        </div>
+      </div>
+
+      <div class="drawer-section">
+        <div class="drawer-section-title">
+          <span>Greeks</span>
+          <span>${c.is_bs_greeks ? '<span class="badge b-bs">BS COMPUTED</span>' : '<span class="badge b-src">SUPPLIED BY JSON</span>'}</span>
+        </div>
+        <div class="greeks-grid">
+          <div class="stat-box"><div class="k">Delta (&Delta;)</div><div class="v">${fmtNum(c.delta, 4)}</div></div>
+          <div class="stat-box"><div class="k">Gamma (&Gamma;)</div><div class="v">${fmtNum(c.gamma, 4)}</div></div>
+          <div class="stat-box"><div class="k">Theta (&Theta; / day)</div><div class="v">${fmtNum(c.theta, 4)}</div></div>
+          <div class="stat-box"><div class="k">Vega (&nu; / 1% IV)</div><div class="v">${fmtNum(c.vega, 4)}</div></div>
+        </div>
+      </div>
+
+      <div class="drawer-section">
+        <div class="drawer-section-title"><span>Quarterly Post-Earnings Moves (${escHtml(c.ticker)})</span></div>
+        ${buildEarningsHistoryHtml(c.ticker)}
+      </div>
+    `;
+
+    $("drawerFooter").innerHTML = `
+      <button id="btnCopyTicket" class="btn btn-primary" type="button">Copy Ticket Summary</button>
+      <button id="btnCopyJsonLeg" class="btn" type="button">Copy JSON Leg</button>
+    `;
+
+    openDrawerShell();
+    renderPayoffChart(c, state.payoffStrategy);
+
+    $("stratToggle").querySelectorAll(".strat-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.payoffStrategy = btn.dataset.strat;
+        $("stratToggle").querySelectorAll(".strat-btn").forEach((b) => b.classList.toggle("active", b === btn));
+        renderPayoffChart(c, state.payoffStrategy);
+      });
+    });
+
+    $("btnCopyTicket").addEventListener("click", () => {
+      const action = c.type === "PUT" ? "SELL TO OPEN (Cash-Secured)" : "SELL TO OPEN (Covered Call)";
+      const text = [
+        `${c.ticker} ${c.expiration} $${c.strike} ${c.type} (${c.symbol})`,
+        `Action: ${action} | Spot: ${fmtMoney(c.spot)} | DTE: ${c.dte}d`,
+        `Bid/Ask/Mid: ${fmtNum(c.bid)} / ${fmtNum(c.ask)} / ${fmtNum(c.mid)} (Spread ${fmtPct(c.spread_pct, 1)})`,
+        `Delta: ${fmtNum(c.delta, 3)}${c.is_bs_greeks ? " (BS)" : ""} | Theta: ${fmtNum(c.theta, 3)} | Vega: ${fmtNum(c.vega, 3)} | IV: ${fmtPct(c.iv * 100, 1)} (IV/HV ${c.iv_hv_ratio ?? "—"}x)`,
+        `Ann Yield: ${fmtPct(c.ann_yield_pct, 1)} | BE: ${fmtMoney(c.breakeven)} | ${c.earn_before_exp ? "WARNING: Spans earnings " + c.earnings_date : "Earnings: " + (c.earnings_date || "N/A")}`,
+      ].join("\n");
+      copyText(text, "Ticket summary copied");
+    });
+
+    $("btnCopyJsonLeg").addEventListener("click", () => {
+      const leg = {
+        symbol: c.symbol,
+        ticker: c.ticker,
+        spot: c.spot,
+        side: "SELL",
+        qty: 1,
+        type: c.type,
+        expiration: c.expiration,
+        strike: c.strike,
+        bid: c.bid,
+        ask: c.ask,
+        mid: c.mid,
+        iv: c.iv,
+        delta: c.delta,
+        gamma: c.gamma,
+        theta: c.theta,
+        vega: c.vega,
+        greeks_source: c.is_bs_greeks ? "black-scholes" : "feed",
+      };
+      copyText(JSON.stringify(leg, null, 2), "JSON leg copied");
+    });
+  }
+
+  function openTickerDrawer(ticker) {
+    const tk = state.tickers[ticker];
+    if (!tk) return;
+    state.drawerMode = "ticker";
+    state.drawerTicker = ticker;
+
+    const eRow = state.earningsRows.find((r) => r.ticker === ticker);
+    const list = state.contracts.filter((c) => c.ticker === ticker)
+      .sort((a, b) => a.expiration.localeCompare(b.expiration) || a.strike - b.strike);
+
+    $("drawerTitle").textContent = `${ticker} · ${fmtMoney(tk.spot)}`;
+    $("drawerSubtitle").textContent = `${tk.name || ticker} · ${tk.sector || "—"}`;
+    $("drawerBadges").innerHTML = `
+      ${eRow && eRow.verdict !== "N/A" ? `<span class="badge ${eRow.verdict === "RICH" ? "b-green" : eRow.verdict === "CHEAP" ? "b-cyan" : "b-amber"}">${eRow.verdict} (${eRow.move_ratio.toFixed(2)}x)</span>` : ""}
+      ${tk.iv_rank !== null && tk.iv_rank !== undefined ? `<span class="badge b-muted">IV Rank ${tk.iv_rank}</span>` : ""}
+      ${tk.hv30 ? `<span class="badge b-muted">HV30 ${(tk.hv30 * 100).toFixed(1)}%</span>` : ""}
+    `;
+
+    const contractListHtml = list.length
+      ? list.map((c) => `
+          <div class="stat-box" data-open-contract="${escHtml(c.id)}" style="cursor:pointer; display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; gap:10px;">
+            <div>
+              <span class="badge ${c.type === "PUT" ? "b-put" : "b-call"}">${c.type}</span>
+              <span class="mono" style="font-weight:700; margin-left:6px;">${escHtml(c.expiration)} $${c.strike}</span>
+              <span class="c-muted mono" style="font-size:11px; margin-left:4px;">${c.dte}d</span>
+            </div>
+            <div class="num" style="font-size:11.5px;">
+              <strong>${fmtMoney(c.mid)}</strong>
+              <span class="c-green" style="margin-left:8px;">${fmtPct(c.ann_yield_pct, 1)}</span>
+              <span class="c-muted" style="margin-left:8px;">&Delta; ${fmtNum(c.delta, 2)}</span>
+            </div>
+          </div>`).join("")
+      : `<div class="c-muted">No contracts for this ticker in the loaded dataset.</div>`;
+
+    $("drawerBody").innerHTML = `
+      <div class="drawer-section">
+        <div class="drawer-section-title"><span>Earnings Move Breakdown</span></div>
+        ${buildEarningsHistoryHtml(ticker)}
+      </div>
+      <div class="drawer-section">
+        <div class="drawer-section-title"><span>Loaded Option Contracts (${list.length})</span><span style="font-size:10px;">Click to open payoff</span></div>
+        ${contractListHtml}
+      </div>
+    `;
+
+    $("drawerFooter").innerHTML = `
+      <button id="btnFilterThisTicker" class="btn btn-primary" type="button">Filter Screener to ${escHtml(ticker)}</button>
+    `;
+
+    openDrawerShell();
+    $("drawerBody").querySelectorAll("[data-open-contract]").forEach((el) => {
+      el.addEventListener("click", () => openContractDrawer(el.dataset.openContract));
+    });
+    $("btnFilterThisTicker").addEventListener("click", () => {
+      closeDrawer();
+      switchTab("screener");
+      applyPreset("all");
+      $("fSearch").value = ticker;
+      readFiltersFromUI();
+      renderScreener();
+    });
+  }
+
+  /* ==================== TAB NAVIGATION ==================== */
+  function switchTab(tab) {
+    state.activeTab = tab;
+    $("viewScreener").classList.toggle("hidden", tab !== "screener");
+    $("viewEarnings").classList.toggle("hidden", tab !== "earnings");
+    $("viewPipeline").classList.toggle("hidden", tab !== "pipeline");
+    $("tabBtnScreener").classList.toggle("active", tab === "screener");
+    $("tabBtnEarnings").classList.toggle("active", tab === "earnings");
+    $("tabBtnPipeline").classList.toggle("active", tab === "pipeline");
+    $("earningsTooltip").classList.add("hidden");
+  }
+
+  /* ==================== FILE & URL LOADING ==================== */
+  function handleJsonFile(file) {
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(String(reader.result));
+        loadDataset(parsed, false, file.name.replace(/\.json$/i, "").toUpperCase());
+        showToast(`Loaded ${state.contracts.length} contracts from ${file.name}`, "ok");
+      } catch (err) {
+        showToast(`Invalid JSON: ${err.message}`, "err");
+      }
+    };
+    reader.onerror = () => showToast("Could not read file", "err");
+    reader.readAsText(file);
+  }
+
+  function openFetchModal() {
+    $("fetchError").classList.add("hidden");
+    $("fetchModal").classList.remove("hidden");
+    $("fetchUrlInput").focus();
+  }
+
+  function closeFetchModal() {
+    $("fetchModal").classList.add("hidden");
+  }
+
+  async function fetchJsonFromUrl() {
+    const url = $("fetchUrlInput").value.trim();
+    const errEl = $("fetchError");
+    errEl.classList.add("hidden");
+    if (!url) {
+      errEl.textContent = "Please enter a JSON URL or relative path like ./options-earnings-screener.json.";
+      errEl.classList.remove("hidden");
+      return;
+    }
+    const btn = $("btnModalFetch");
+    btn.disabled = true;
+    btn.textContent = "Loading...";
+    try {
+      const res = await fetch(url, { cache: "no-store" });
+      if (!res.ok) throw new Error(`HTTP ${res.status} ${res.statusText}`);
+      const parsed = await res.json();
+      loadDataset(parsed, false, "FETCHED JSON");
+      closeFetchModal();
+      showToast(`Loaded ${state.contracts.length} contracts from URL`, "ok");
+    } catch (err) {
+      errEl.textContent = `Fetch failed: ${err.message}. (On local file://, browsers block fetch; use Load data.json or host on GitHub Pages.)`;
+      errEl.classList.remove("hidden");
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "Load Data";
+    }
+  }
+
+  /* ==================== EVENT WIRING ==================== */
+  function init() {
+    // Populate Pipeline code blocks safely
+    $("codeSchema").textContent = SCHEMA_EXAMPLE_STR;
+    $("codeYaml").textContent = WORKFLOW_YAML_STR;
+    $("codePython").textContent = FETCH_PY_STR;
+
+    // Tabs
+    $("tabBtnScreener").addEventListener("click", () => switchTab("screener"));
+    $("tabBtnEarnings").addEventListener("click", () => switchTab("earnings"));
+    $("tabBtnPipeline").addEventListener("click", () => switchTab("pipeline"));
+    $("btnJumpPipeline").addEventListener("click", () => switchTab("pipeline"));
+
+    // Topbar file controls
+    $("btnLoadFile").addEventListener("click", () => $("fileInput").click());
+    $("fileInput").addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      handleJsonFile(file);
+      e.target.value = "";
+    });
+    $("btnFetchUrl").addEventListener("click", openFetchModal);
+    $("btnResetDemo").addEventListener("click", () => {
+      loadDataset(DEMO_DATA, true, "DEMO SNAPSHOT");
+      applyPreset("all");
+      showToast("Reset to demo snapshot", "ok");
+    });
+
+    // Modal controls
+    $("btnModalClose").addEventListener("click", closeFetchModal);
+    $("btnModalCancel").addEventListener("click", closeFetchModal);
+    $("btnModalFetch").addEventListener("click", fetchJsonFromUrl);
+    $("fetchUrlInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") fetchJsonFromUrl();
+    });
+    $("fetchModal").addEventListener("click", (e) => {
+      if (e.target === $("fetchModal")) closeFetchModal();
+    });
+
+    // Presets
+    document.querySelectorAll("#presetRow .pill").forEach((btn) => {
+      btn.addEventListener("click", () => applyPreset(btn.dataset.preset));
+    });
+
+    // Reactive filters
+    const filterIds = ["fSearch","fType","fExp","fDteMin","fDteMax","fDeltaMin","fDeltaMax","fMinYield","fMaxSpread","fMinIvHv","fExcludeEarn"];
+    filterIds.forEach((id) => {
+      const el = $(id);
+      const evt = (el.tagName === "SELECT" || el.type === "checkbox") ? "change" : "input";
+      el.addEventListener(evt, () => {
+        if (id !== "fSearch") {
+          state.activePreset = "custom";
+          state.presetOnlyPreEarn = false;
+          state.presetMinBuffer = null;
+          document.querySelectorAll("#presetRow .pill").forEach((p) => p.classList.remove("active"));
+        }
+        readFiltersFromUI();
+        renderScreener();
+      });
+    });
+
+    $("btnResetFilters").addEventListener("click", () => applyPreset("all"));
+    $("btnEmptyReset").addEventListener("click", () => applyPreset("all"));
+    $("btnExportCsv").addEventListener("click", exportScreenerCsv);
+
+    // Table sorting — Screener
+    $("screenerHead").querySelectorAll("th[data-sort]").forEach((th) => {
+      th.addEventListener("click", () => {
+        const k = th.dataset.sort;
+        if (state.sortKey === k) {
+          state.sortDir = state.sortDir === "asc" ? "desc" : "asc";
+        } else {
+          state.sortKey = k;
+          state.sortDir = (k === "ticker" || k === "type" || k === "days_to_earn" || k === "dte") ? "asc" : "desc";
+        }
+        renderScreener();
+      });
+    });
+
+    // Table sorting — Earnings
+    $("earningsHead").querySelectorAll("th[data-esort]").forEach((th) => {
+      th.addEventListener("click", () => {
+        const k = th.dataset.esort;
+        if (state.eSortKey === k) {
+          state.eSortDir = state.eSortDir === "asc" ? "desc" : "asc";
+        } else {
+          state.eSortKey = k;
+          state.eSortDir = (k === "ticker" || k === "earnings_date" || k === "days_to_earn") ? "asc" : "desc";
+        }
+        renderEarnings();
+      });
+    });
+
+    // Row clicks (delegated)
+    $("screenerBody").addEventListener("click", (e) => {
+      const tr = e.target.closest("tr[data-symbol]");
+      if (tr) openContractDrawer(tr.dataset.symbol);
+    });
+    $("earningsBody").addEventListener("click", (e) => {
+      const tr = e.target.closest("tr[data-ticker]");
+      if (tr) openTickerDrawer(tr.dataset.ticker);
+    });
+
+    // Pipeline copy / download buttons
+    document.querySelectorAll("[data-copy-target]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = $(btn.dataset.copyTarget);
+        if (!target) return;
+        const dlName = btn.dataset.download;
+        if (dlName) {
+          downloadFile(dlName, target.textContent, "text/plain;charset=utf-8");
+          showToast(`Downloaded ${dlName}`, "ok");
+        } else {
+          copyText(target.textContent, "Copied snippet to clipboard");
+        }
+      });
+    });
+
+    // Drawer close
+    $("btnDrawerClose").addEventListener("click", closeDrawer);
+    $("drawerBackdrop").addEventListener("click", closeDrawer);
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        if (!$("fetchModal").classList.contains("hidden")) closeFetchModal();
+        else if (state.drawerMode) closeDrawer();
+      }
+    });
+
+    // Global drag & drop for data.json
+    let dragDepth = 0;
+    window.addEventListener("dragenter", (e) => {
+      if (e.dataTransfer && Array.from(e.dataTransfer.types || []).includes("Files")) {
+        e.preventDefault();
+        dragDepth++;
+        $("dropOverlay").classList.remove("hidden");
+      }
+    });
+    window.addEventListener("dragover", (e) => {
+      e.preventDefault();
+    });
+    window.addEventListener("dragleave", () => {
+      dragDepth = Math.max(0, dragDepth - 1);
+      if (dragDepth === 0) $("dropOverlay").classList.add("hidden");
+    });
+    window.addEventListener("drop", (e) => {
+      e.preventDefault();
+      dragDepth = 0;
+      $("dropOverlay").classList.add("hidden");
+      const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+      if (file) handleJsonFile(file);
+    });
+
+    // Initial load: auto-load same-origin ./options-earnings-screener.json; fall back to demo if missing
+    loadDataset(DEMO_DATA, true, "DEMO SNAPSHOT");
+    if (location.protocol === "http:" || location.protocol === "https:") {
+      fetch("./options-earnings-screener.json", { cache: "no-store" })
+        .then((res) => { if (!res.ok) throw new Error("HTTP " + res.status); return res.json(); })
+        .then((payload) => { loadDataset(payload, false, null); applyPreset("all"); })
+        .catch(() => { /* keep demo snapshot with demo notice */ });
+    }
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>
